@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, Noto Sans SC, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset="1" stop-color="#131126"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <text x="64" y="72" fill="#7dd3fc" font-size="19" letter-spacing="3">JDK 17 / JSR 390 / 14 JEPs</text>
+  <text x="64" y="140" fill="#e2e8f0" font-size="40" font-weight="700">17 是 11 之后第一个 LTS</text>
+  <text x="64" y="182" fill="#94a3b8" font-size="17">六个知识点：一项总览 + 五个真正改变写法的特性</text>
+  <rect x="64" y="212" width="368" height="180" rx="14" fill="#0e1b33" stroke="#38bdf8" stroke-width="2"/>
+  <text x="86" y="250" fill="#7dd3fc" font-size="18" font-weight="700">M1 版本与语法</text>
+  <text x="86" y="288" fill="#e2e8f0" font-size="16">01 JDK 17 与 14 项 JEP 总览</text>
+  <text x="86" y="318" fill="#e2e8f0" font-size="16">02 文本块</text>
+  <text x="86" y="358" fill="#94a3b8" font-size="14">版本模型 / 三引号与缩进</text>
+  <rect x="456" y="212" width="368" height="180" rx="14" fill="#141026" stroke="#a855f7" stroke-width="2"/>
+  <text x="478" y="250" fill="#c084fc" font-size="18" font-weight="700">M2 类型系统</text>
+  <text x="478" y="288" fill="#e2e8f0" font-size="16">03 记录类 record</text>
+  <text x="478" y="318" fill="#e2e8f0" font-size="16">04 密封类 sealed</text>
+  <text x="478" y="358" fill="#94a3b8" font-size="14">值语义 / 受限继承</text>
+  <rect x="848" y="212" width="368" height="180" rx="14" fill="#0c1b1a" stroke="#34d399" stroke-width="2"/>
+  <text x="870" y="250" fill="#34d399" font-size="18" font-weight="700">M3 模式与封装</text>
+  <text x="870" y="288" fill="#e2e8f0" font-size="16">05 模式匹配 instanceof</text>
+  <text x="870" y="318" fill="#e2e8f0" font-size="16">06 强封装 JDK 内部 API</text>
+  <text x="870" y="358" fill="#94a3b8" font-size="14">绑定变量作用域 / add-opens</text>
+  <text x="64" y="452" fill="#e2e8f0" font-size="20" font-weight="700">依赖关系</text>
+  <text x="64" y="488" fill="#94a3b8" font-size="17">05 依赖 03 与 04：模式匹配的穷尽性检查要有 record / sealed 作语法基础</text>
+  <text x="64" y="518" fill="#94a3b8" font-size="17">02、06 相对独立：文本块改写法，强封装改的是升级与运维</text>
+  <text x="64" y="548" fill="#94a3b8" font-size="17">01 建议先读：14 项 JEP 的处置分类决定后面哪几篇必读</text>
+  <rect x="64" y="578" width="1152" height="56" rx="12" fill="#0e1b33" stroke="#38bdf8"/>
+  <text x="86" y="614" fill="#7dd3fc" font-size="16">基准：JSR 390、openjdk.org/projects/jdk/17、JEP 378 / 394 / 395 / 403 / 409</text>
+  <text x="64" y="700" fill="#64748b" font-size="15">依据 openjdk.org/projects/jdk/17 的 14 项 JEP 清单与 JSR 390｜自绘</text>
+</svg>
