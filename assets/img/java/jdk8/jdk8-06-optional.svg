@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, Noto Sans SC, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset="1" stop-color="#131022"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <text x="64" y="72" fill="#7dd3fc" font-size="19" letter-spacing="3">OPTIONAL / VALUE CONTAINER</text>
+  <text x="64" y="140" fill="#e2e8f0" font-size="40" font-weight="700">Optional 是「可能没有值」的类型记号</text>
+  <text x="64" y="182" fill="#94a3b8" font-size="17">它替代不了 null 检查，只是把「可能为空」写进返回类型</text>
+  <rect x="64" y="212" width="360" height="120" rx="12" fill="#0e1b33" stroke="#38bdf8" stroke-width="2"/>
+  <text x="86" y="248" fill="#7dd3fc" font-size="17" font-weight="700">Optional.of(v)</text>
+  <text x="86" y="278" fill="#e2e8f0" font-size="15">v 为 null 立即抛 NPE</text>
+  <text x="86" y="306" fill="#94a3b8" font-size="14">用在「确定有值」的地方</text>
+  <rect x="460" y="212" width="360" height="120" rx="12" fill="#141026" stroke="#a855f7" stroke-width="2"/>
+  <text x="482" y="248" fill="#c084fc" font-size="17" font-weight="700">Optional.ofNullable(v)</text>
+  <text x="482" y="278" fill="#e2e8f0" font-size="15">v 为 null 得到 empty</text>
+  <text x="482" y="306" fill="#94a3b8" font-size="14">包装外部输入的常规入口</text>
+  <rect x="856" y="212" width="360" height="120" rx="12" fill="#0c1b1a" stroke="#34d399" stroke-width="2"/>
+  <text x="878" y="248" fill="#34d399" font-size="17" font-weight="700">Optional.empty()</text>
+  <text x="878" y="278" fill="#e2e8f0" font-size="15">单例，没有值</text>
+  <text x="878" y="306" fill="#94a3b8" font-size="14">get() 这里抛 NoSuchElement</text>
+  <text x="64" y="384" fill="#e2e8f0" font-size="20" font-weight="700">两个 orElse 差在哪</text>
+  <rect x="64" y="404" width="560" height="170" rx="12" fill="#231a0c" stroke="#fbbf24" stroke-width="2"/>
+  <text x="88" y="440" fill="#fbbf24" font-size="18" font-weight="700">orElse(T other)</text>
+  <text x="88" y="474" fill="#e2e8f0" font-size="15">other 是「值」，调用前就已求值</text>
+  <text x="88" y="504" fill="#f87171" font-size="15">即使有值也会执行一遍构造逻辑</text>
+  <text x="88" y="536" fill="#94a3b8" font-size="14">典型坑：orElse(loadFromDb())</text>
+  <text x="88" y="562" fill="#94a3b8" font-size="14">每次调用都查库</text>
+  <rect x="656" y="404" width="560" height="170" rx="12" fill="#0c1b1a" stroke="#34d399" stroke-width="2"/>
+  <text x="680" y="440" fill="#34d399" font-size="18" font-weight="700">orElseGet(Supplier)</text>
+  <text x="680" y="474" fill="#e2e8f0" font-size="15">传的是「怎么得到值」，懒执行</text>
+  <text x="680" y="504" fill="#e2e8f0" font-size="15">只有 empty 时才调用 Supplier</text>
+  <text x="680" y="536" fill="#94a3b8" font-size="14">有副作用或开销大时只能用这个</text>
+  <text x="680" y="562" fill="#94a3b8" font-size="14">orElseThrow 同理，Java 10 起有无参版</text>
+  <text x="64" y="620" fill="#e2e8f0" font-size="17">链式：map 做值变换（结果为 null 会变 empty）；flatMap 摊平嵌套 Optional；filter 不满足直接清空</text>
+  <text x="64" y="648" fill="#f87171" font-size="17">不要用 Optional 做字段、方法参数或集合元素：它没有实现 Serializable，且会多一层包装</text>
+  <text x="64" y="676" fill="#94a3b8" font-size="17">推荐替代 isPresent(): ifPresent / map / orElseGet / stream（Java 9 起）</text>
+  <text x="64" y="700" fill="#64748b" font-size="15">依据 Optional javadoc（Java SE 8 / 17）｜自绘</text>
+</svg>

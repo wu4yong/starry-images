@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, Noto Sans SC, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset="1" stop-color="#131022"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <text x="64" y="72" fill="#7dd3fc" font-size="19" letter-spacing="3">LAMBDA / SAM / TARGET TYPING</text>
+  <text x="64" y="140" fill="#e2e8f0" font-size="40" font-weight="700">Lambda 没有类型，靠目标类型定型</text>
+  <rect x="64" y="190" width="520" height="120" rx="12" fill="#0e1b33" stroke="#38bdf8" stroke-width="2"/>
+  <text x="88" y="228" fill="#7dd3fc" font-size="17" font-weight="700">函数的形状</text>
+  <text x="88" y="266" fill="#e2e8f0" font-size="18">(Integer a, Integer b) -&gt; a + b</text>
+  <text x="88" y="294" fill="#94a3b8" font-size="15">参数列表 + 箭头 + 表达式体或语句块</text>
+  <rect x="620" y="190" width="596" height="120" rx="12" fill="#141026" stroke="#a855f7" stroke-width="2"/>
+  <text x="644" y="228" fill="#c084fc" font-size="17" font-weight="700">目标类型决定它实现哪个接口</text>
+  <text x="644" y="266" fill="#e2e8f0" font-size="16">BiFunction&lt;Integer,Integer,Integer&gt; f = ...</text>
+  <text x="644" y="294" fill="#94a3b8" font-size="15">同一个 lambda 赋给不同 SAM 接口，行为签名不同</text>
+  <g stroke="#38bdf8" stroke-width="2" fill="none"><line x1="588" y1="250" x2="616" y2="250"/><path d="M608 244 l10 6 l-10 6z" fill="#38bdf8"/></g>
+  <text x="64" y="368" fill="#e2e8f0" font-size="20" font-weight="700">函数式接口的三个硬条件</text>
+  <rect x="64" y="388" width="368" height="150" rx="12" fill="#0c1b1a" stroke="#34d399" stroke-width="2"/>
+  <text x="88" y="424" fill="#34d399" font-size="18" font-weight="700">唯一抽象方法</text>
+  <text x="88" y="458" fill="#94a3b8" font-size="15">除 Object 公有方法外只能有一个</text>
+  <text x="88" y="486" fill="#94a3b8" font-size="15">abstract 方法才计数，default/static 不算</text>
+  <rect x="456" y="388" width="368" height="150" rx="12" fill="#141026" stroke="#a855f7" stroke-width="2"/>
+  <text x="480" y="424" fill="#c084fc" font-size="18" font-weight="700">@FunctionalInterface</text>
+  <text x="480" y="458" fill="#94a3b8" font-size="15">只是编译期断言，不改变语义</text>
+  <text x="480" y="486" fill="#94a3b8" font-size="15">多一个抽象方法直接编译报错</text>
+  <rect x="848" y="388" width="368" height="150" rx="12" fill="#231a0c" stroke="#fbbf24" stroke-width="2"/>
+  <text x="872" y="424" fill="#fbbf24" font-size="18" font-weight="700">捕获变量必须 effectively final</text>
+  <text x="872" y="458" fill="#94a3b8" font-size="15">lambda 只能捕获 final 或事实上 final</text>
+  <text x="872" y="486" fill="#94a3b8" font-size="15">捕获的是值拷贝，不是引用</text>
+  <text x="64" y="590" fill="#e2e8f0" font-size="20" font-weight="700">实现层：不是匿名类的语法糖</text>
+  <text x="64" y="626" fill="#94a3b8" font-size="17">编译期生成 invokedynamic + LambdaMetafactory，运行时由 LambdaForm 生成调用点</text>
+  <text x="64" y="654" fill="#94a3b8" font-size="17">结果：不产生 .class 文件、无需实例化匿名对象；首个调用点有引导开销，之后等同直接调用</text>
+  <text x="64" y="700" fill="#64748b" font-size="15">依据 JSR 335、JLS SE 8 §15.27、@FunctionalInterface javadoc｜自绘</text>
+</svg>

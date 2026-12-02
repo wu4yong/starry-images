@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, Noto Sans SC, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset="1" stop-color="#131022"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <text x="64" y="72" fill="#7dd3fc" font-size="19" letter-spacing="3">STREAM / LAZY PIPELINE</text>
+  <text x="64" y="140" fill="#e2e8f0" font-size="40" font-weight="700">中间操作只登记，不执行</text>
+  <rect x="64" y="190" width="240" height="90" rx="10" fill="#0e1b33" stroke="#38bdf8" stroke-width="2"/>
+  <text x="84" y="228" fill="#7dd3fc" font-size="16" font-weight="700">数据源</text>
+  <text x="84" y="258" fill="#94a3b8" font-size="14">集合 / 数组 / 文件 / 生成器</text>
+  <rect x="344" y="190" width="256" height="90" rx="10" fill="#141026" stroke="#a855f7" stroke-width="2"/>
+  <text x="364" y="228" fill="#c084fc" font-size="16" font-weight="700">中间操作 ×  N</text>
+  <text x="364" y="258" fill="#94a3b8" font-size="14">filter / map / sorted / limit</text>
+  <rect x="640" y="190" width="256" height="90" rx="10" fill="#0c1b1a" stroke="#34d399" stroke-width="2"/>
+  <text x="660" y="228" fill="#34d399" font-size="16" font-weight="700">终端操作 ×  1</text>
+  <text x="660" y="258" fill="#94a3b8" font-size="14">触发整条流水线执行</text>
+  <rect x="936" y="190" width="280" height="90" rx="10" fill="#231a0c" stroke="#fbbf24" stroke-width="2"/>
+  <text x="956" y="228" fill="#fbbf24" font-size="16" font-weight="700">结果</text>
+  <text x="956" y="258" fill="#94a3b8" font-size="14">值 / 集合 / Optional / 副作用</text>
+  <g stroke="#38bdf8" stroke-width="2" fill="none">
+    <line x1="306" y1="235" x2="340" y2="235"/><path d="M332 229 l10 6 l-10 6z" fill="#38bdf8"/>
+    <line x1="602" y1="235" x2="636" y2="235"/><path d="M628 229 l10 6 l-10 6z" fill="#38bdf8"/>
+    <line x1="898" y1="235" x2="932" y2="235"/><path d="M924 229 l10 6 l-10 6z" fill="#38bdf8"/>
+  </g>
+  <text x="64" y="330" fill="#e2e8f0" font-size="20" font-weight="700">创建入口</text>
+  <rect x="64" y="350" width="560" height="196" rx="12" fill="#0e1b33" stroke="#38bdf8"/>
+  <text x="88" y="386" fill="#7dd3fc" font-size="16" font-weight="700">从容器</text>
+  <text x="88" y="418" fill="#e2e8f0" font-size="15">collection.stream() / parallelStream()</text>
+  <text x="88" y="446" fill="#e2e8f0" font-size="15">Arrays.stream(arr) / Stream.of(a, b, c)</text>
+  <text x="88" y="474" fill="#7dd3fc" font-size="16" font-weight="700">从 IO 与文件</text>
+  <text x="88" y="506" fill="#e2e8f0" font-size="15">Files.lines(path) / BufferedReader.lines()</text>
+  <text x="88" y="534" fill="#94a3b8" font-size="14">记得用 try-with-resources 关闭</text>
+  <rect x="656" y="350" width="560" height="196" rx="12" fill="#141026" stroke="#a855f7"/>
+  <text x="680" y="386" fill="#c084fc" font-size="16" font-weight="700">无源生成</text>
+  <text x="680" y="418" fill="#e2e8f0" font-size="15">Stream.iterate(seed, f) / Stream.generate(s)</text>
+  <text x="680" y="446" fill="#e2e8f0" font-size="15">IntStream.range / rangeClosed</text>
+  <text x="680" y="474" fill="#c084fc" font-size="16" font-weight="700">注意事项</text>
+  <text x="680" y="506" fill="#e2e8f0" font-size="15">generate / iterate 在 Java 8 是无界的</text>
+  <text x="680" y="534" fill="#94a3b8" font-size="14">必须配 limit，否则终端操作永不结束</text>
+  <text x="64" y="594" fill="#e2e8f0" font-size="17">无状态：filter / map / flatMap，元素独立；有状态：sorted / distinct / limit，需要跨元素记忆</text>
+  <text x="64" y="622" fill="#94a3b8" font-size="17">有状态操作会阻断短路与并行分段（如 limit 在有序流里必须顺序消费）</text>
+  <text x="64" y="650" fill="#f87171" font-size="17">一个 Stream 只能消费一次，终端操作后再用会抛 IllegalStateException</text>
+  <text x="64" y="700" fill="#64748b" font-size="15">依据 java.util.stream 包说明与 Stream javadoc｜自绘</text>
+</svg>

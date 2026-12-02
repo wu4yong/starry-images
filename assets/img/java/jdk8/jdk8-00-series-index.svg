@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, Noto Sans SC, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset="1" stop-color="#131022"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <text x="64" y="72" fill="#7dd3fc" font-size="19" letter-spacing="3">JDK 8 / JSR 335 / JSR 310</text>
+  <text x="64" y="140" fill="#e2e8f0" font-size="40" font-weight="700">JDK 8 的驱动特性是 Project Lambda</text>
+  <text x="64" y="182" fill="#94a3b8" font-size="17">其余特性按「改变编码习惯的程度」排序，八个知识点分四个模块</text>
+  <rect x="64" y="212" width="290" height="200" rx="14" fill="#0e1b33" stroke="#38bdf8" stroke-width="2"/>
+  <text x="86" y="250" fill="#7dd3fc" font-size="18" font-weight="700">M1 函数式基础</text>
+  <text x="86" y="288" fill="#e2e8f0" font-size="16">01 Lambda 与函数式接口</text>
+  <text x="86" y="318" fill="#e2e8f0" font-size="16">02 方法引用与构造器引用</text>
+  <text x="86" y="348" fill="#e2e8f0" font-size="16">03 默认方法与静态方法</text>
+  <text x="86" y="388" fill="#94a3b8" font-size="14">目标类型 / 四种引用 / 冲突裁决</text>
+  <rect x="380" y="212" width="290" height="200" rx="14" fill="#141026" stroke="#a855f7" stroke-width="2"/>
+  <text x="402" y="250" fill="#c084fc" font-size="18" font-weight="700">M2 Stream 流水线</text>
+  <text x="402" y="288" fill="#e2e8f0" font-size="16">04 创建与中间操作</text>
+  <text x="402" y="318" fill="#e2e8f0" font-size="16">05 终端操作与收集器</text>
+  <text x="402" y="358" fill="#94a3b8" font-size="14">惰性求值 / 短路 / Collectors</text>
+  <rect x="696" y="212" width="270" height="200" rx="14" fill="#0c1b1a" stroke="#34d399" stroke-width="2"/>
+  <text x="718" y="250" fill="#34d399" font-size="18" font-weight="700">M3 空值与时间</text>
+  <text x="718" y="288" fill="#e2e8f0" font-size="16">06 Optional</text>
+  <text x="718" y="318" fill="#e2e8f0" font-size="16">07 日期时间 API</text>
+  <text x="718" y="358" fill="#94a3b8" font-size="14">容器语义 / 不可变与线程安全</text>
+  <rect x="992" y="212" width="224" height="200" rx="14" fill="#231a0c" stroke="#fbbf24" stroke-width="2"/>
+  <text x="1014" y="250" fill="#fbbf24" font-size="18" font-weight="700">M4 注解能力</text>
+  <text x="1014" y="288" fill="#e2e8f0" font-size="16">08 重复注解</text>
+  <text x="1014" y="318" fill="#e2e8f0" font-size="16">与类型注解</text>
+  <text x="1014" y="358" fill="#94a3b8" font-size="14">容器 / TYPE_USE</text>
+  <text x="64" y="474" fill="#e2e8f0" font-size="20" font-weight="700">阅读顺序依赖</text>
+  <text x="64" y="512" fill="#94a3b8" font-size="17">01 是整组前置：02 方法引用、04/05 Stream、06 Optional 都以函数式接口为目标类型</text>
+  <text x="64" y="542" fill="#94a3b8" font-size="17">03 默认方法解释了「为什么接口能承载 Stream 与 Optional 的默认实现」</text>
+  <text x="64" y="572" fill="#94a3b8" font-size="17">07 与 08 相对独立，可以跳读，但都改变了日常写法</text>
+  <rect x="64" y="600" width="1152" height="56" rx="12" fill="#0e1b33" stroke="#38bdf8"/>
+  <text x="86" y="636" fill="#7dd3fc" font-size="16">基准：JSR 335（Lambda）、JSR 310（日期时间）、JLS SE 8 §9.4/§15.27/§15.13</text>
+  <text x="64" y="700" fill="#64748b" font-size="15">依据 openjdk.org/projects/jdk8、JSR 335、JSR 310 与 JLS SE 8｜自绘</text>
+</svg>
