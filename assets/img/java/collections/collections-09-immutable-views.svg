@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs><linearGradient id="bg9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08121a"/><stop offset="1" stop-color="#0d1b22"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg9)"/>
+  <text x="80" y="88" fill="#e8f6f8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="40" font-weight="700">不可变视图：四种“不能改”并不一样</text>
+  <text x="80" y="126" fill="#7ba9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20">同样报 UnsupportedOperationException，背后的语义、代价与风险完全不同</text>
+
+  <rect x="80" y="160" width="1120" height="52" rx="8" fill="#0c2129" stroke="#2c8f9e"/>
+  <text x="100" y="194" fill="#7fa9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">写法　　　　　　　　　　可改元素　　是视图还是副本　　改原集合是否可见　　典型用途</text>
+
+  <rect x="80" y="222" width="1120" height="58" rx="8" fill="#102c35" stroke="#2c8f9e"/>
+  <text x="100" y="258" fill="#9fd8e4" font-family="Consolas, monospace" font-size="15">List.of(a, b)</text>
+  <text x="380" y="258" fill="#9fc7d6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">否</text>
+  <text x="520" y="258" fill="#9fc7d6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">独立不可变副本</text>
+  <text x="760" y="258" fill="#9fc7d6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">无原集合</text>
+  <text x="920" y="258" fill="#9fc7d6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">常量配置、返回值兜底</text>
+
+  <rect x="80" y="286" width="1120" height="58" rx="8" fill="#12241d" stroke="#3f8f6f"/>
+  <text x="100" y="322" fill="#a8d2c2" font-family="Consolas, monospace" font-size="15">unmodifiableList(l)</text>
+  <text x="380" y="322" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">否（经视图）</text>
+  <text x="520" y="322" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">只读视图</text>
+  <text x="760" y="322" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">是，原集合变了视图也变</text>
+  <text x="920" y="322" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">对外只读、内部可改</text>
+
+  <rect x="80" y="350" width="1120" height="58" rx="8" fill="#231d10" stroke="#8a6f33"/>
+  <text x="100" y="386" fill="#e3d2a8" font-family="Consolas, monospace" font-size="15">Arrays.asList(…)</text>
+  <text x="380" y="386" fill="#c9b385" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">是（set 可以）</text>
+  <text x="520" y="386" fill="#c9b385" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">固定长度的包装</text>
+  <text x="760" y="386" fill="#c9b385" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">是，回写原数组</text>
+  <text x="920" y="386" fill="#c9b385" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">临时把数组当 List</text>
+
+  <rect x="80" y="414" width="1120" height="58" rx="8" fill="#2a1320" stroke="#a05070"/>
+  <text x="100" y="450" fill="#e8b4c6" font-family="Consolas, monospace" font-size="15">subList(from, to)</text>
+  <text x="380" y="450" fill="#d9b1bf" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">是</text>
+  <text x="520" y="450" fill="#d9b1bf" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">原 List 的区间视图</text>
+  <text x="760" y="450" fill="#d9b1bf" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">是，双向生效</text>
+  <text x="920" y="450" fill="#d9b1bf" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">分批处理区间数据</text>
+
+  <text x="80" y="508" fill="#7ba9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">List.of 连 null 都不接受，传 null 直接抛 NPE；它的不可变是“结构 + 元素引用”都不可变</text>
+  <text x="80" y="536" fill="#7ba9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">Arrays.asList 返回的是固定大小列表：add/remove 抛 UnsupportedOperationException，set 却能改</text>
+  <text x="80" y="564" fill="#7ba9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">subList 用完就扔：持有它等于间接持有原 List，原 List 结构一改，旧视图再操作就抛 ConcurrentModificationException</text>
+  <text x="80" y="592" fill="#7ba9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">真正要“只读且安全”给外部，用 List.copyOf(…) 生成独立副本，而不是 unmodifiableList 包一层</text>
+
+  <text x="80" y="664" fill="#4d7b86" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">依据：Java SE 17 java.util.List / Collections / Arrays 类文档｜自绘</text>
+</svg>

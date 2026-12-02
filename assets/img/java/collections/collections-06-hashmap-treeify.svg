@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="b6c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#080d19"/><stop offset="1" stop-color="#0e1622"/></linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#b6c)"/>
+  <g stroke="#f0a83c" stroke-opacity="0.12"><path d="M0 112 H1280"/><path d="M0 612 H1280"/></g>
+  <text x="80" y="88" fill="#f6efe2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="40" font-weight="700">HashMap 树化：阈值与顺序</text>
+  <text x="80" y="126" fill="#b2a08a" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20">桶内到 8 且容量到 64 才转红黑树；容量不足先扩容；减到 6 退回链表</text>
+  <rect x="80" y="168" width="348" height="132" rx="12" fill="#12100c" stroke="#6f5c33"/>
+  <text x="100" y="200" fill="#e6c98a" font-family="Consolas, monospace" font-size="18" font-weight="700">step 1：链表</text>
+  <text x="100" y="230" fill="#c0ae8c" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">桶内节点少，查找 O(n)</text>
+  <text x="100" y="258" fill="#8a7a5f" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">哈希分散良好时不会变长</text>
+  <rect x="466" y="168" width="348" height="132" rx="12" fill="#1b1512" stroke="#c0653f"/>
+  <text x="486" y="200" fill="#f0a482" font-family="Consolas, monospace" font-size="18" font-weight="700">step 2：先扩容</text>
+  <text x="486" y="230" fill="#d0ab99" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">长度超 8 但容量不足 64</text>
+  <text x="486" y="258" fill="#a08472" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">resize 后元素摊到更多桶</text>
+  <rect x="852" y="168" width="348" height="132" rx="12" fill="#12180f" stroke="#5f8f3f"/>
+  <text x="872" y="200" fill="#b8dd8a" font-family="Consolas, monospace" font-size="18" font-weight="700">step 3：建树</text>
+  <text x="872" y="230" fill="#a9c98c" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">容量够且长度仍超 8</text>
+  <text x="872" y="258" fill="#7c9a63" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">链表转红黑树，查找 O(log n)</text>
+  <rect x="80" y="336" width="1120" height="126" rx="12" fill="#131118" stroke="#7a6bd0" stroke-opacity="0.45"/>
+  <text x="102" y="368" fill="#b3a8f0" font-family="Consolas, monospace" font-size="17" font-weight="700">三个阈值（实现常量，不是 API 契约）</text>
+  <text x="102" y="400" fill="#d5d0ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">TREEIFY_THRESHOLD = 8    长度达到 8 才考虑树化</text>
+  <text x="102" y="426" fill="#d5d0ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">UNTREEIFY_THRESHOLD = 6  降到 6 退回链表，与 8 留缓冲抗抖动</text>
+  <text x="102" y="452" fill="#d5d0ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">MIN_TREEIFY_CAPACITY = 64  容量不足时优先扩容而不是建树</text>
+  <text x="80" y="500" fill="#b2a08a" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">为什么要树化：哈希被集中构造时链表退化为 O(n)，树化把桶内查找压到 O(log n)</text>
+  <text x="80" y="528" fill="#b2a08a" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">为什么阈值是 8：源码注释说随机哈希下桶内节点数近似泊松分布，长度到 8 的概率极低</text>
+  <text x="80" y="556" fill="#b2a08a" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">正常业务几乎碰不到树桶，真正该做的是把 hashCode 写分散</text>
+  <text x="80" y="664" fill="#6a5c46" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">依据：OpenJDK HashMap 源码注释 · Java SE 17 HashMap 类文档（仅承诺平均常数时间）｜自绘</text>
+</svg>

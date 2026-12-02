@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070f18"/><stop offset="1" stop-color="#0c1822"/></linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#b2)"/>
+  <g stroke="#14b8a6" stroke-opacity="0.12"><path d="M0 112 H1280"/><path d="M0 610 H1280"/></g>
+
+  <text x="80" y="88" fill="#e6f4f1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="40" font-weight="700">ArrayList：容量、size 与一次扩容</text>
+  <text x="80" y="126" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20">size 是"装了多少"，capacity 是"数组多长"；扩容 = 新建更大数组 + 整体复制 + 换引用</text>
+
+  <rect x="80" y="170" width="520" height="150" rx="12" fill="#0b2429" stroke="#2a7d76"/>
+  <text x="100" y="202" fill="#2fd6c0" font-family="Consolas, monospace" font-size="18" font-weight="700">扩容前：size = 8, capacity = 8</text>
+  <g>
+    <rect x="100" y="218" width="44" height="56" fill="#123a3f" stroke="#2a7d76"/>
+    <rect x="144" y="218" width="44" height="56" fill="#123a3f" stroke="#2a7d76"/>
+    <rect x="188" y="218" width="44" height="56" fill="#123a3f" stroke="#2a7d76"/>
+    <rect x="232" y="218" width="44" height="56" fill="#123a3f" stroke="#2a7d76"/>
+    <rect x="276" y="218" width="44" height="56" fill="#123a3f" stroke="#2a7d76"/>
+    <rect x="320" y="218" width="44" height="56" fill="#123a3f" stroke="#2a7d76"/>
+    <rect x="364" y="218" width="44" height="56" fill="#123a3f" stroke="#2a7d76"/>
+    <rect x="408" y="218" width="44" height="56" fill="#123a3f" stroke="#2a7d76"/>
+    <text x="100" y="294" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">data[0..7] 已满，再 add 就要扩容</text>
+  </g>
+
+  <rect x="80" y="356" width="520" height="150" rx="12" fill="#1d2410" stroke="#7fae46"/>
+  <text x="100" y="388" fill="#c9e68a" font-family="Consolas, monospace" font-size="18" font-weight="700">扩容后：capacity = 12（旧容量 + 一半）</text>
+  <g>
+    <rect x="100" y="404" width="26" height="56" fill="#2b3a12" stroke="#7fae46"/>
+    <rect x="126" y="404" width="26" height="56" fill="#2b3a12" stroke="#7fae46"/>
+    <rect x="152" y="404" width="26" height="56" fill="#2b3a12" stroke="#7fae46"/>
+    <rect x="178" y="404" width="26" height="56" fill="#2b3a12" stroke="#7fae46"/>
+    <rect x="204" y="404" width="26" height="56" fill="#2b3a12" stroke="#7fae46"/>
+    <rect x="230" y="404" width="26" height="56" fill="#2b3a12" stroke="#7fae46"/>
+    <rect x="256" y="404" width="26" height="56" fill="#2b3a12" stroke="#7fae46"/>
+    <rect x="282" y="404" width="26" height="56" fill="#2b3a12" stroke="#7fae46"/>
+    <rect x="308" y="404" width="26" height="56" fill="#3d5419" stroke="#7fae46"/>
+    <rect x="334" y="404" width="26" height="56" fill="#3d5419" stroke="#7fae46"/>
+    <rect x="360" y="404" width="26" height="56" fill="#3d5419" stroke="#7fae46"/>
+    <rect x="386" y="404" width="26" height="56" fill="#3d5419" stroke="#7fae46"/>
+    <text x="100" y="482" fill="#94a878" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">前 8 个元素被 Arrays.copyOf 整体搬过来，后 4 个是空位</text>
+  </g>
+
+  <rect x="640" y="170" width="562" height="336" rx="12" fill="#0a1520" stroke="#3f7f9b" stroke-opacity="0.5"/>
+  <text x="662" y="204" fill="#9fc7d6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">官方复杂度口径（类文档原文）</text>
+  <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">
+    <text x="662" y="238" fill="#d3e6ee">size · isEmpty · get · set · iterator · listIterator → 常数时间</text>
+    <text x="662" y="266" fill="#d3e6ee">add → 均摊常数时间（摊的是扩容复制）</text>
+    <text x="662" y="294" fill="#d3e6ee">其余操作（含 contains、add(index)、remove(index)）→ 线性时间</text>
+    <text x="662" y="330" fill="#8fb0bd" font-size="14">允许 null；not synchronized；迭代器 fail-fast</text>
+    <text x="662" y="358" fill="#8fb0bd" font-size="14">容量总是 ≥ size；trimToSize 可把容量收到 size</text>
+    <text x="662" y="386" fill="#8fb0bd" font-size="14">ensureCapacity 只增大不缩小，省的是复制不是内存</text>
+  </g>
+
+  <rect x="640" y="402" width="562" height="104" rx="12" fill="#0b2429" stroke="#2a7d76"/>
+  <text x="662" y="432" fill="#2fd6c0" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15" font-weight="700">均摊直线：复制总量 1 + 1.5 + 1.5² … 与 n 同阶</text>
+  <text x="662" y="458" fill="#8fb0bd" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">n 次追加总代价 O(n) → 每次摊到 O(1)</text>
+  <text x="662" y="484" fill="#8fb0bd" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">默认容量 10、增长 1.5 倍属实现细节（工程结论，非官方原文）</text>
+
+  <text x="80" y="600" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">头插与中间插入是 O(n)：每插一次都要把后面的元素整体后移，n 次头插就是 O(n²)</text>
+  <text x="80" y="628" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">预分配（new ArrayList&lt;&gt;(n) 或 ensureCapacity(n)）只消除"多次扩容"，不改变单次追加的语义</text>
+
+  <text x="80" y="668" fill="#4a6d69" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">依据：Java SE 17 ArrayList 类文档（复杂度与容量段落）｜自绘</text>
+</svg>

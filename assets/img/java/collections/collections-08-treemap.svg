@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs><linearGradient id="bg8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08121a"/><stop offset="1" stop-color="#0d1b22"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg8)"/>
+  <text x="80" y="88" fill="#e8f6f8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="40" font-weight="700">TreeMap：有序映射与范围视图</text>
+  <text x="80" y="126" fill="#7ba9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20">SortedMap 承诺按键排序；所有导航与范围操作都建立在 compareTo 之上</text>
+
+  <rect x="80" y="164" width="548" height="150" rx="12" fill="#0c2129" stroke="#22c7d6"/>
+  <text x="102" y="196" fill="#48e0ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">四条官方约束</text>
+  <text x="102" y="226" fill="#9fc7d6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">键按 natural ordering 或 Comparator 升序</text>
+  <text x="102" y="250" fill="#9fc7d6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">compareTo 必须与 equals 一致，否则违反 Map 契约</text>
+  <text x="102" y="274" fill="#9fc7d6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">非同步；迭代器 fail-fast</text>
+  <text x="102" y="298" fill="#9fc7d6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">不允许 null 键；键必须可比较</text>
+
+  <rect x="652" y="164" width="548" height="150" rx="12" fill="#231d10" stroke="#8a6f33"/>
+  <text x="674" y="196" fill="#f0c46a" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">floor / ceiling 与 lower / higher</text>
+  <text x="674" y="226" fill="#e3d2a8" font-family="Consolas, monospace" font-size="14">floorKey(k) ≤ k　　lowerKey(k) &lt; k</text>
+  <text x="674" y="250" fill="#e3d2a8" font-family="Consolas, monospace" font-size="14">ceilingKey(k) ≥ k　higherKey(k) &gt; k</text>
+  <text x="674" y="274" fill="#c9b385" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">差值就在“含等号”这一位，别记反</text>
+  <text x="674" y="298" fill="#8e7a52" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">查不到返回 null；firstKey/lastKey 空表抛 NoSuchElement</text>
+
+  <rect x="80" y="344" width="1120" height="150" rx="12" fill="#0f2b33" stroke="#2c8f9e"/>
+  <text x="102" y="376" fill="#48e0ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">范围视图：是视图，不是副本</text>
+  <text x="102" y="406" fill="#cfeef4" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">subMap(from, to) / headMap / tailMap 返回的集合与原 map 共享数据</text>
+  <text x="102" y="430" fill="#9fc7d6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">在视图上 put / remove 会写回原 map；原 map 的改动也立刻在视图中可见</text>
+  <text x="102" y="454" fill="#9fc7d6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">视图自身有限制：往越界位置 put 会抛 IllegalArgumentException</text>
+  <text x="102" y="478" fill="#7fa9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">要独立数据就显式 new TreeMap&lt;&gt;(subMap)，不要直接传出去</text>
+
+  <text x="80" y="536" fill="#7ba9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">典型用法：按时间区间取比例、按分数段统计、找最接近的阈值——都是 TreeMap 的主场</text>
+  <text x="80" y="564" fill="#7ba9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">工程结论，非官方原文：TreeMap 的 NavigableMap 导航比手动排序+二分更省事，但对纯插入删除密集的写场景不如 HashMap</text>
+  <text x="80" y="592" fill="#7ba9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">并发场景别直接用 TreeMap，ConcurrentSkipListMap 才是对应的有序并发结构</text>
+
+  <text x="80" y="664" fill="#4d7b86" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">依据：Java SE 17 java.util.SortedMap / NavigableMap / TreeMap 类文档｜自绘</text>
+</svg>

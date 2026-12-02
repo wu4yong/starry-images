@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="b5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070f18"/><stop offset="1" stop-color="#0d1a24"/></linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#b5)"/>
+  <g stroke="#22c7d6" stroke-opacity="0.12"><path d="M0 112 H1280"/><path d="M0 610 H1280"/></g>
+
+  <text x="80" y="88" fill="#e8f6f8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="40" font-weight="700">HashMap：从键到桶，再到扩容</text>
+  <text x="80" y="126" fill="#7ba9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20">取 hashCode → 高位异或 → (n-1) &amp; hash 定位；元素数超过"容量 × 负载因子"就 rehash</text>
+
+  <rect x="80" y="166" width="250" height="76" rx="10" fill="#0c2c35" stroke="#22c7d6"/>
+  <text x="100" y="196" fill="#48e0ee" font-family="Consolas, monospace" font-size="17" font-weight="700">key.hashCode()</text>
+  <text x="100" y="222" fill="#7fa9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">int，可能集中在低位</text>
+
+  <rect x="380" y="166" width="250" height="76" rx="10" fill="#0c2c35" stroke="#22c7d6"/>
+  <text x="400" y="196" fill="#48e0ee" font-family="Consolas, monospace" font-size="17" font-weight="700">h ^ (h &gt;&gt;&gt; 16)</text>
+  <text x="400" y="222" fill="#7fa9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">让高位参与（实现细节）</text>
+
+  <rect x="680" y="166" width="250" height="76" rx="10" fill="#0c2c35" stroke="#22c7d6"/>
+  <text x="700" y="196" fill="#48e0ee" font-family="Consolas, monospace" font-size="17" font-weight="700">(n - 1) &amp; hash</text>
+  <text x="700" y="222" fill="#7fa9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">n 为 2 的幂，等价取模但更快</text>
+
+  <g stroke="#22c7d6" stroke-opacity="0.7" stroke-width="2"><path d="M330 204 H378"/><path d="M630 204 H678"/></g>
+
+  <rect x="980" y="166" width="222" height="76" rx="10" fill="#12241d" stroke="#3f8f6f"/>
+  <text x="1000" y="196" fill="#8fe0be" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16" font-weight="700">落入某个桶</text>
+  <text x="1000" y="222" fill="#7fa79b" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">冲突则挂链，过长再树化</text>
+
+  <text x="80" y="292" fill="#9fc7d6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">桶数组（capacity = 16，threshold = 16 × 0.75 = 12）</text>
+  <g>
+    <rect x="80" y="308" width="64" height="46" fill="#0f2b33" stroke="#2c8f9e"/><text x="104" y="338" fill="#cfeef4" font-family="Consolas" font-size="13">0</text>
+    <rect x="154" y="308" width="64" height="46" fill="#0f2b33" stroke="#2c8f9e"/><text x="178" y="338" fill="#cfeef4" font-family="Consolas" font-size="13">1</text>
+    <rect x="228" y="308" width="64" height="46" fill="#123a3f" stroke="#22c7d6" stroke-width="2"/><text x="252" y="338" fill="#cfeef4" font-family="Consolas" font-size="13">2</text>
+    <rect x="302" y="308" width="64" height="46" fill="#0f2b33" stroke="#2c8f9e"/><text x="326" y="338" fill="#cfeef4" font-family="Consolas" font-size="13">3</text>
+    <rect x="376" y="308" width="64" height="46" fill="#0f2b33" stroke="#2c8f9e"/><text x="400" y="338" fill="#cfeef4" font-family="Consolas" font-size="13">4</text>
+    <rect x="450" y="308" width="64" height="46" fill="#0f2b33" stroke="#2c8f9e"/><text x="474" y="338" fill="#cfeef4" font-family="Consolas" font-size="13">5</text>
+    <rect x="524" y="308" width="64" height="46" fill="#0f2b33" stroke="#2c8f9e"/><text x="548" y="338" fill="#cfeef4" font-family="Consolas" font-size="13">6</text>
+    <rect x="598" y="308" width="64" height="46" fill="#0f2b33" stroke="#2c8f9e"/><text x="622" y="338" fill="#cfeef4" font-family="Consolas" font-size="13">7</text>
+    <text x="690" y="338" fill="#6f97a4" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">… 直到下标 15</text>
+    <path d="M260 354 V378" stroke="#22c7d6" stroke-width="2"/>
+    <rect x="212" y="378" width="96" height="38" rx="6" fill="#14323a" stroke="#22c7d6"/><text x="226" y="403" fill="#aee6ef" font-family="Consolas" font-size="13">k1 → k2</text>
+    <text x="212" y="440" fill="#7fa9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">同一桶里的元素先比 hash 再比 equals</text>
+  </g>
+
+  <rect x="836" y="292" width="366" height="190" rx="12" fill="#231d10" stroke="#8a6f33"/>
+  <text x="858" y="322" fill="#f0c46a" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">扩容：rehash，不是搬家</text>
+  <text x="858" y="350" fill="#c9b385" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">容量翻倍 → 掩码多一位</text>
+  <text x="858" y="374" fill="#c9b385" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">该位为 0 → 留在原位</text>
+  <text x="858" y="398" fill="#c9b385" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">该位为 1 → 移到"原位 + 旧容量"</text>
+  <text x="858" y="426" fill="#8e7a52" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">拆成低位链 / 高位链（实现细节）</text>
+  <text x="858" y="452" fill="#8e7a52" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">初始容量给 100 → 实际 128（2 的幂）</text>
+  <text x="858" y="472" fill="#8e7a52" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">真正建桶在第一次 put（懒初始化）</text>
+
+  <text x="80" y="524" fill="#7ba9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">官方四条承诺：允许 null 键值 · 不保证顺序 · 非同步 · 哈希分散良好时平均常数时间</text>
+  <text x="80" y="552" fill="#7ba9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">键必须不可变：改字段导致 hashCode 变化后，get 会去新桶找，元素还留在旧桶，结果是静默取不到</text>
+  <text x="80" y="580" fill="#7ba9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">负载因子 0.75 是官方给出的时间/空间折中；调小更省冲突但更早扩容，需基准测试验证</text>
+
+  <text x="80" y="664" fill="#4d7b86" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">依据：Java SE 17 HashMap 类文档 · Object.hashCode 契约｜自绘</text>
+</svg>

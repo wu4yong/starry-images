@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="b4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0a12"/><stop offset="1" stop-color="#12101c"/></linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#b4)"/>
+  <g stroke="#c084fc" stroke-opacity="0.12"><path d="M0 112 H1280"/><path d="M0 610 H1280"/></g>
+
+  <text x="80" y="88" fill="#f0eafc" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="40" font-weight="700">迭代器与 fail-fast 的检查点</text>
+  <text x="80" y="126" fill="#9a90b8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20">迭代器持 modCount 快照；集合结构性修改让它加一；下次 next() 比对失败就抛 CME</text>
+
+  <rect x="82" y="170" width="360" height="120" rx="12" fill="#191428" stroke="#7a5fc0"/>
+  <text x="104" y="202" fill="#c9b6f5" font-family="Consolas, monospace" font-size="17" font-weight="700">集合 list</text>
+  <text x="104" y="232" fill="#a99cc9" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">size = 3　modCount = 3</text>
+  <text x="104" y="262" fill="#7d729b" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">add / remove / clear 会 +1，set 不变</text>
+
+  <rect x="500" y="170" width="360" height="120" rx="12" fill="#161d28" stroke="#3f7fa8"/>
+  <text x="522" y="202" fill="#9dd0ea" font-family="Consolas, monospace" font-size="17" font-weight="700">迭代器 it</text>
+  <text x="522" y="232" fill="#98b4c6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">expectedModCount = 3</text>
+  <text x="522" y="262" fill="#69839a" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">创建时复制一份，之后只读</text>
+
+  <path d="M444 230 H498" stroke="#c084fc" stroke-width="2"/>
+
+  <rect x="920" y="170" width="290" height="120" rx="12" fill="#2a121a" stroke="#d0536b"/>
+  <text x="942" y="202" fill="#f3a9b6" font-family="Consolas, monospace" font-size="16" font-weight="700">next() 处比对</text>
+  <text x="942" y="232" fill="#d3a4ae" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">不等 → ConcurrentModificationException</text>
+  <text x="942" y="258" fill="#a37b85" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">相等 → 返回元素</text>
+
+  <rect x="82" y="330" width="560" height="196" rx="12" fill="#141118" stroke="#8f6f33" stroke-opacity="0.6"/>
+  <text x="104" y="362" fill="#e0b865" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">正确写法（官方授权）</text>
+  <g font-family="Consolas, monospace" font-size="15" fill="#cdbb93">
+    <text x="104" y="394">while (it.hasNext()) {</text>
+    <text x="120" y="418">if (need(it.next())) it.remove();</text>
+    <text x="104" y="442">}</text>
+    <text x="104" y="472">list.removeIf(predicate);</text>
+    <text x="104" y="500">// 或收集后统一 removeAll</text>
+  </g>
+
+  <rect x="676" y="330" width="534" height="196" rx="12" fill="#101a14" stroke="#3f8f6f" stroke-opacity="0.6"/>
+  <text x="698" y="362" fill="#83d0b0" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">弱一致：ConcurrentHashMap 的换法</text>
+  <text x="698" y="394" fill="#a7c8ba" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">迭代器不抛 CME，遍历期间的并发修改</text>
+  <text x="698" y="418" fill="#a7c8ba" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">可能看到、也可能看不到</text>
+  <text x="698" y="448" fill="#7fa192" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">保证：不因并发修改失败</text>
+  <text x="698" y="472" fill="#7fa192" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">不保证：某一瞬间的完整快照</text>
+  <text x="698" y="500" fill="#7fa192" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">迭代器本身仍要求"一次只被一个线程使用"</text>
+
+  <text x="82" y="566" fill="#9a90b8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">官方限定：fail-fast 只用于"检测 bug"，行为不保证发生——修改后若不再调 next()，异常就不会出现</text>
+  <text x="82" y="594" fill="#9a90b8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">增强 for 编译后就是迭代器，所以"遍历中改集合"必然走同一套检查</text>
+
+  <text x="80" y="664" fill="#5f5678" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">依据：Java SE 17 Iterator（remove 的 unspecified 原文）· ArrayList（fail-fast 段落）· ConcurrentHashMap（弱一致）｜自绘</text>
+</svg>

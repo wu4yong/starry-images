@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs><linearGradient id="bg7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08121a"/><stop offset="1" stop-color="#0d1b22"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg7)"/>
+  <text x="80" y="88" fill="#e8f6f8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="40" font-weight="700">Set：契约只有一个，实现有三种</text>
+  <text x="80" y="126" fill="#7ba9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20">Set 只承诺“无重复、最多一个 null”，顺序与去重依据由具体实现决定</text>
+
+  <rect x="80" y="164" width="1120" height="96" rx="10" fill="#0c2129" stroke="#2c8f9e"/>
+  <text x="104" y="196" fill="#48e0ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">Collection 契约之上，Set 额外只加一条</text>
+  <text x="104" y="226" fill="#9fc7d6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">不允许 e1.equals(e2) 的两个元素同时存在；add 返回 false 表示“已存在、未改变”</text>
+  <text x="104" y="250" fill="#7fa9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">去重看 equals，排序看 compareTo——两者不一致时行为由实现决定，不能想当然</text>
+
+  <rect x="80" y="290" width="356" height="196" rx="12" fill="#0f2b33" stroke="#2c8f9e"/>
+  <text x="102" y="322" fill="#48e0ee" font-family="Consolas, monospace" font-size="17" font-weight="700">HashSet</text>
+  <text x="102" y="350" fill="#cfeef4" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">底层就是一个 HashMap</text>
+  <text x="102" y="374" fill="#9fc7d6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">元素当 key，value 用占位对象</text>
+  <text x="102" y="398" fill="#9fc7d6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">顺序：不保证，迭代序会随扩容变</text>
+  <text x="102" y="422" fill="#9fc7d6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">允许一个 null</text>
+  <text x="102" y="450" fill="#7fa9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">复杂度跟随 HashMap：平均 O(1)</text>
+
+  <rect x="462" y="290" width="356" height="196" rx="12" fill="#12241d" stroke="#3f8f6f"/>
+  <text x="484" y="322" fill="#8fe0be" font-family="Consolas, monospace" font-size="17" font-weight="700">LinkedHashSet</text>
+  <text x="484" y="350" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">HashSet 加一条双向链表</text>
+  <text x="484" y="374" fill="#a8d2c2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">顺序：插入序（可指定 accessOrder）</text>
+  <text x="484" y="398" fill="#a8d2c2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">比 HashSet 略慢，迭代时省一次哈希</text>
+  <text x="484" y="422" fill="#a8d2c2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">允许一个 null</text>
+  <text x="484" y="450" fill="#7fa79b" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">要“去重且保序”就选它</text>
+
+  <rect x="844" y="290" width="356" height="196" rx="12" fill="#231d10" stroke="#8a6f33"/>
+  <text x="866" y="322" fill="#f0c46a" font-family="Consolas, monospace" font-size="17" font-weight="700">TreeSet</text>
+  <text x="866" y="350" fill="#f5e6c2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">底层 TreeMap，红黑树</text>
+  <text x="866" y="374" fill="#c9b385" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">顺序：自然序或 Comparator</text>
+  <text x="866" y="398" fill="#c9b385" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">去重看 compareTo 返回 0，不看 equals</text>
+  <text x="866" y="422" fill="#c9b385" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">不允许 null（除非 Comparator 自己处理）</text>
+  <text x="866" y="450" fill="#8e7a52" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">add/contains O(log n)</text>
+
+  <text x="80" y="524" fill="#7ba9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">选型口径：只去重不关心顺序 → HashSet；要稳定可复现的迭代序 → LinkedHashSet；要排序与范围检索 → TreeSet</text>
+  <text x="80" y="552" fill="#7ba9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">陷阱：可变对象放进 HashSet 后修改参与 equals/hashCode 的字段，再 contains 就找不到它</text>
+  <text x="80" y="580" fill="#7ba9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">陷阱：用 TreeSet 存“只实现 equals 没实现 Comparable”的类型，add 时直接抛 ClassCastException</text>
+
+  <text x="80" y="664" fill="#4d7b86" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">依据：Java SE 17 java.util.Set / HashSet / LinkedHashSet / TreeSet 类文档｜自绘</text>
+</svg>

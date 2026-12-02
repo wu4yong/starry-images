@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs><linearGradient id="bg11" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08121a"/><stop offset="1" stop-color="#0d1b22"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg11)"/>
+  <text x="80" y="88" fill="#e8f6f8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="40" font-weight="700">并发集合：写时复制与阻塞队列</text>
+  <text x="80" y="126" fill="#7ba9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20">一个用空间换读性能，一个用阻塞换生产者消费者解耦</text>
+
+  <rect x="80" y="164" width="548" height="230" rx="12" fill="#0f2b33" stroke="#2c8f9e"/>
+  <text x="102" y="196" fill="#48e0ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">CopyOnWriteArrayList</text>
+  <text x="102" y="226" fill="#cfeef4" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">add/set/remove：复制整个数组，改完替换引用</text>
+  <text x="102" y="250" fill="#9fc7d6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">读：不加锁，读的是当时那个数组快照</text>
+  <text x="102" y="274" fill="#9fc7d6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">迭代器不支持 remove/set，也不会抛 CME</text>
+  <text x="102" y="298" fill="#9fc7d6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">写成本 O(n) 复制，内存峰值翻倍</text>
+  <text x="102" y="322" fill="#7fa9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">适合：监听器列表、配置快照、读远多于写</text>
+  <text x="102" y="348" fill="#7fa9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">不适合：高频写、大集合、要求实时可见</text>
+  <text x="102" y="374" fill="#7fa9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">批量写请用 addAll，避免逐条复制</text>
+
+  <rect x="652" y="164" width="548" height="230" rx="12" fill="#231d10" stroke="#8a6f33"/>
+  <text x="674" y="196" fill="#f0c46a" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">BlockingQueue 四组方法</text>
+  <text x="674" y="228" fill="#e3d2a8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">操作　　抛异常　　特殊值　　阻塞　　超时</text>
+  <text x="674" y="256" fill="#c9b385" font-family="Consolas, monospace" font-size="14">插入　　add　　　offer　　 put　　offer(e, t, u)</text>
+  <text x="674" y="282" fill="#c9b385" font-family="Consolas, monospace" font-size="14">取出　　remove   poll　　  take　 poll(t, u)</text>
+  <text x="674" y="308" fill="#c9b385" font-family="Consolas, monospace" font-size="14">查看　　element  peek　　 —— 　　——</text>
+  <text x="674" y="338" fill="#8e7a52" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">阻塞方法会响应中断，抛 InterruptedException</text>
+  <text x="674" y="362" fill="#8e7a52" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">队列本身线程安全，但不等于业务原子</text>
+
+  <rect x="80" y="424" width="1120" height="112" rx="12" fill="#102c35" stroke="#2c8f9e"/>
+  <text x="102" y="456" fill="#48e0ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">常用实现的有界性，这是最容易踩的坑</text>
+  <text x="102" y="486" fill="#cfeef4" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">ArrayBlockingQueue 必须有界　·　LinkedBlockingQueue 不指定容量则近似无界</text>
+  <text x="102" y="510" fill="#9fc7d6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">SynchronousQueue 容量为 0，必须有人接手　·　PriorityBlockingQueue 无界，按优先级出队</text>
+  <text x="102" y="530" fill="#7fa9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">无界队列 = 把 OOM 风险挪到内存里，生产必须显式给容量</text>
+
+  <text x="80" y="576" fill="#7ba9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">官方口径：BlockingQueue 用于生产者-消费者；入队与出队各自阻塞，天然提供背压</text>
+  <text x="80" y="602" fill="#7ba9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">工程结论，非官方原文：线程池选队列先定容量再定拒绝策略，否则“无界 + 不限速”等于延迟崩溃</text>
+
+  <text x="80" y="664" fill="#4d7b86" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">依据：Java SE 17 java.util.concurrent 包 · CopyOnWriteArrayList / BlockingQueue 类文档｜自绘</text>
+</svg>

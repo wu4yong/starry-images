@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#080f19"/><stop offset="1" stop-color="#0d1a26"/></linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#b1)"/>
+  <g stroke="#22c7d6" stroke-opacity="0.12"><path d="M0 112 H1280"/><path d="M0 610 H1280"/></g>
+
+  <text x="80" y="88" fill="#e8f6f8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="40" font-weight="700">集合框架：两条主线，一套契约</text>
+  <text x="80" y="126" fill="#7ba9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20">接口承诺语义（顺序 · 唯一性 · 平均复杂度），实现类决定用数组、链表、哈希还是红黑树</text>
+
+  <rect x="86" y="164" width="250" height="70" rx="10" fill="#0c2c35" stroke="#22c7d6" stroke-width="2"/>
+  <text x="104" y="206" fill="#48e0ee" font-family="Consolas, monospace" font-size="20" font-weight="700">Collection</text>
+
+  <rect x="86" y="270" width="250" height="60" rx="10" fill="#0b2430" stroke="#2c8f9e"/>
+  <text x="104" y="306" fill="#cfeef4" font-family="Consolas, monospace" font-size="18">List</text>
+  <text x="216" y="306" fill="#7fa9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">有序可重复</text>
+
+  <rect x="86" y="344" width="250" height="60" rx="10" fill="#0b2430" stroke="#2c8f9e"/>
+  <text x="104" y="380" fill="#cfeef4" font-family="Consolas, monospace" font-size="18">Set</text>
+  <text x="216" y="380" fill="#7fa9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">不重复</text>
+
+  <rect x="86" y="418" width="250" height="60" rx="10" fill="#0b2430" stroke="#2c8f9e"/>
+  <text x="104" y="454" fill="#cfeef4" font-family="Consolas, monospace" font-size="18">Queue / Deque</text>
+
+  <g stroke="#22c7d6" stroke-opacity="0.6" stroke-width="2" fill="none">
+    <path d="M211 234 V268"/><path d="M211 330 V342"/><path d="M211 404 V416"/>
+  </g>
+
+  <rect x="470" y="164" width="250" height="70" rx="10" fill="#2b2110" stroke="#e0a83c" stroke-width="2"/>
+  <text x="488" y="206" fill="#f0c46a" font-family="Consolas, monospace" font-size="20" font-weight="700">Map</text>
+  <text x="572" y="206" fill="#bda87f" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">不继承 Collection</text>
+
+  <rect x="470" y="270" width="250" height="60" rx="10" fill="#231d10" stroke="#8a6f33"/>
+  <text x="488" y="306" fill="#f3e3bd" font-family="Consolas, monospace" font-size="16">SortedMap</text>
+  <rect x="470" y="344" width="250" height="60" rx="10" fill="#231d10" stroke="#8a6f33"/>
+  <text x="488" y="380" fill="#f3e3bd" font-family="Consolas, monospace" font-size="16">NavigableMap</text>
+  <rect x="470" y="418" width="250" height="60" rx="10" fill="#231d10" stroke="#8a6f33"/>
+  <text x="488" y="454" fill="#f3e3bd" font-family="Consolas, monospace" font-size="16">ConcurrentMap</text>
+
+  <g stroke="#e0a83c" stroke-opacity="0.6" stroke-width="2" fill="none">
+    <path d="M595 234 V268"/><path d="M595 330 V342"/><path d="M595 404 V416"/>
+  </g>
+
+  <rect x="806" y="164" width="396" height="314" rx="14" fill="#0b1a22" stroke="#3f7f9b" stroke-opacity="0.5"/>
+  <text x="828" y="198" fill="#9fc7d6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">三个层级，别混着背</text>
+  <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">
+    <text x="828" y="232" fill="#48e0ee">契约级</text>
+    <text x="828" y="254" fill="#a9c3cd" font-size="14">键唯一 · 允许 null · 平均复杂度 · 负载因子 0.75</text>
+    <text x="828" y="286" fill="#e0a83c">实现级</text>
+    <text x="828" y="308" fill="#a9c3cd" font-size="14">扩容 1.5 倍 · 树化阈值 8 / 6（工程结论）</text>
+    <text x="828" y="340" fill="#8fc7ab">使用级</text>
+    <text x="828" y="362" fill="#a9c3cd" font-size="14">初始容量怎么估 · 操作配比怎么选型</text>
+    <text x="828" y="396" fill="#6f97a4" font-size="14">视图不是副本：keySet / subList / unmodifiable</text>
+    <text x="828" y="420" fill="#6f97a4" font-size="14">java.util 容器默认 not synchronized</text>
+  </g>
+
+  <text x="86" y="540" fill="#7ba9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">复杂度是接口给出的"平均值"，不是每次运行都达标的保证：HashMap 哈希集中时会退化，TreeMap 恒定 O(log n)</text>
+  <text x="86" y="568" fill="#7ba9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">Map 通过 keySet / values / entrySet 三个视图与 Collection 交互，它本身不是 Collection 的子类型</text>
+  <text x="86" y="596" fill="#7ba9b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">默认非线程安全：并发共享请走 java.util.concurrent，而不是"加锁再用 HashMap"</text>
+
+  <text x="80" y="660" fill="#4d7b86" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">依据：Java SE 17 java.util 包说明 · Collection / Map / List / Set javadoc｜自绘</text>
+</svg>

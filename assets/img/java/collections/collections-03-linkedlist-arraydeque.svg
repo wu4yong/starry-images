@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="b3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#080d14"/><stop offset="1" stop-color="#0d1722"/></linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#b3)"/>
+  <g stroke="#8fb6ff" stroke-opacity="0.12"><path d="M0 112 H1280"/><path d="M0 610 H1280"/></g>
+
+  <text x="80" y="88" fill="#e9f0fc" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="40" font-weight="700">双向链表 与 循环数组</text>
+  <text x="80" y="126" fill="#8195b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20">链表的 O(1) 前提是"已定位到节点"；ArrayDeque 头尾都在均摊 O(1)，且没有节点开销</text>
+
+  <rect x="72" y="160" width="560" height="196" rx="14" fill="#0c1622" stroke="#4f7fc0" stroke-opacity="0.5"/>
+  <text x="94" y="192" fill="#8fb6ff" font-family="Consolas, monospace" font-size="18" font-weight="700">LinkedList：节点存前后引用</text>
+  <g>
+    <rect x="96" y="214" width="108" height="62" fill="#122036" stroke="#4f7fc0"/>
+    <text x="106" y="252" fill="#cfe0f6" font-family="Consolas, monospace" font-size="15">prev|data|next</text>
+    <rect x="238" y="214" width="108" height="62" fill="#122036" stroke="#4f7fc0"/>
+    <text x="248" y="252" fill="#cfe0f6" font-family="Consolas, monospace" font-size="15">prev|data|next</text>
+    <rect x="380" y="214" width="108" height="62" fill="#122036" stroke="#4f7fc0"/>
+    <text x="390" y="252" fill="#cfe0f6" font-family="Consolas, monospace" font-size="15">prev|data|next</text>
+    <path d="M204 240 H236" stroke="#4f7fc0" stroke-width="2"/>
+    <path d="M346 240 H378" stroke="#4f7fc0" stroke-width="2"/>
+    <text x="96" y="300" fill="#7c93b3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">每个节点多两个引用；按索引访问从较近一端开始走（官方原文）</text>
+    <text x="96" y="326" fill="#7c93b3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">持有节点时插入删除 O(1)，外部按索引插入仍 O(n)</text>
+  </g>
+
+  <rect x="660" y="160" width="542" height="196" rx="14" fill="#0c1d1a" stroke="#3f9c7f" stroke-opacity="0.5"/>
+  <text x="682" y="192" fill="#5fd3b0" font-family="Consolas, monospace" font-size="18" font-weight="700">ArrayDeque：循环数组 + head / tail</text>
+  <g>
+    <rect x="682" y="212" width="52" height="56" fill="#133029" stroke="#3f9c7f"/>
+    <rect x="734" y="212" width="52" height="56" fill="#133029" stroke="#3f9c7f"/>
+    <rect x="786" y="212" width="52" height="56" fill="#1b231a" stroke="#55603f"/>
+    <rect x="838" y="212" width="52" height="56" fill="#1b231a" stroke="#55603f"/>
+    <rect x="890" y="212" width="52" height="56" fill="#133029" stroke="#3f9c7f"/>
+    <rect x="942" y="212" width="52" height="56" fill="#133029" stroke="#3f9c7f"/>
+    <text x="682" y="196" fill="#5fd3b0" font-family="Consolas, monospace" font-size="13">head</text>
+    <text x="962" y="196" fill="#5fd3b0" font-family="Consolas, monospace" font-size="13">tail</text>
+    <text x="682" y="296" fill="#7fa79b" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">到边界绕回数组开头；不允许 null（null 无法当空位标记）</text>
+    <text x="682" y="322" fill="#7fa79b" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">官方：作栈比 Stack 快，作队列比 LinkedList 快</text>
+  </g>
+
+  <rect x="72" y="386" width="1130" height="140" rx="14" fill="#141220" stroke="#7a6bd0" stroke-opacity="0.45"/>
+  <text x="94" y="418" fill="#b3a8f0" font-family="Consolas, monospace" font-size="18" font-weight="700">Deque 的三组方法</text>
+  <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">
+    <text x="94" y="450" fill="#d5d0ee">抛异常：addFirst / addLast / removeFirst / removeLast / getFirst / getLast</text>
+    <text x="94" y="476" fill="#d5d0ee">返回特殊值：offerFirst / offerLast / pollFirst / pollLast / peekFirst / peekLast</text>
+    <text x="94" y="502" fill="#8f8ab2" font-size="14">栈用 push / pop / peek，队列用 offer / poll / peek；混用容易把栈写成队列</text>
+  </g>
+
+  <text x="80" y="572" fill="#8195b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">顺序遍历：数组连续、缓存命中高；链表节点分散、每次解引用，n 越大差距越明显（工程结论）</text>
+  <text x="80" y="600" fill="#8195b2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">并发队列不要加锁包 ArrayDeque，直接用 BlockingQueue 实现类</text>
+
+  <text x="80" y="664" fill="#50637f" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">依据：Java SE 17 LinkedList / Deque / ArrayDeque 类文档｜自绘</text>
+</svg>
