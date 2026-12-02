@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"><defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070d18"/><stop offset="1" stop-color="#0f1b2d"/></linearGradient>
+<radialGradient id="gl1" cx="12%" cy="6%" r="68%"><stop offset="0" stop-color="rgba(124,196,255,0.14)"/><stop offset="1" stop-color="rgba(124,196,255,0)"/></radialGradient>
+<radialGradient id="gl2" cx="94%" cy="94%" r="60%"><stop offset="0" stop-color="rgba(240,180,41,0.12)"/><stop offset="1" stop-color="rgba(240,180,41,0)"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 0H40V40" fill="none" stroke="rgba(124,196,255,0.07)" stroke-width="1"/></pattern>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/><rect width="1280" height="720" fill="url(#grid)"/>
+<rect width="1280" height="720" fill="url(#gl1)"/><rect width="1280" height="720" fill="url(#gl2)"/>
+<text x="56" y="52" font-family="Consolas,'Courier New',monospace" font-size="15" fill="#9fb6cd" letter-spacing="2">JAVA SE 17 · 22 长期支持版</text>
+<line x1="56" y1="66" x2="1224" y2="66" stroke="rgba(124,196,255,0.20)" stroke-width="1"/>
+<text x="56" y="108" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="26" fill="#f2f8ff" font-weight="600">17 是 LTS 分界线：先看版本模型，再看变更清单</text>
+<rect x="56" y="142" width="280" height="80" rx="10" fill="rgba(9,16,27,0.9)" stroke="#7cc4ff" stroke-width="1.2" stroke-opacity="0.65"/>
+<text x="196" y="176" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#7cc4ff" font-weight="600" text-anchor="middle">2021-09-14 · GA</text>
+<text x="196" y="204" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#9fb6cd" text-anchor="middle">JSR 390 正式发布</text>
+<rect x="356" y="142" width="280" height="80" rx="10" fill="rgba(9,16,27,0.9)" stroke="#4fd1c5" stroke-width="1.2" stroke-opacity="0.65"/>
+<text x="496" y="176" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#4fd1c5" font-weight="600" text-anchor="middle">LTS 长期支持</text>
+<text x="496" y="204" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#9fb6cd" text-anchor="middle">多数厂商提供长期维护</text>
+<rect x="656" y="142" width="280" height="80" rx="10" fill="rgba(9,16,27,0.9)" stroke="#f0b429" stroke-width="1.2" stroke-opacity="0.65"/>
+<text x="796" y="176" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#f0b429" font-weight="600" text-anchor="middle">14 项 JEP</text>
+<text x="796" y="204" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#9fb6cd" text-anchor="middle">17 正式特性条目数</text>
+<rect x="956" y="142" width="268" height="80" rx="10" fill="rgba(9,16,27,0.9)" stroke="#c792ea" stroke-width="1.2" stroke-opacity="0.65"/>
+<text x="1090" y="176" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#c792ea" font-weight="600" text-anchor="middle">11 → 17 → 21</text>
+<text x="1090" y="204" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#9fb6cd" text-anchor="middle">LTS 之间的跨度</text>
+<rect x="56" y="258" width="600" height="392" rx="12" fill="rgba(11,20,33,0.95)" stroke="#7cc4ff" stroke-width="1.4" stroke-opacity="0.55"/>
+<rect x="56" y="258" width="4" height="392" rx="2" fill="#7cc4ff" fill-opacity="0.85"/>
+<text x="80" y="296" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="17" fill="#7cc4ff" font-weight="600">版本模型：为什么只盯 LTS</text>
+<line x1="80" y1="316" x2="632" y2="316" stroke="rgba(124,196,255,0.18)"/>
+<circle cx="80" cy="321" r="4" fill="#7cc4ff" fill-opacity="0.85"/>
+<text x="94" y="326" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#f2f8ff">JEP 322：每 6 个月一个特性版本（3 月 / 9 月）</text>
+<circle cx="80" cy="367" r="4" fill="#7cc4ff" fill-opacity="0.85"/>
+<text x="94" y="372" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#f2f8ff">特性版本很快停更，只有 LTS 拿到多年维护</text>
+<circle cx="80" cy="413" r="4" fill="#7cc4ff" fill-opacity="0.85"/>
+<text x="94" y="418" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#f2f8ff">17 是 11 之后第一个 LTS，跨 6 个特性版本</text>
+<circle cx="80" cy="459" r="4" fill="#7cc4ff" fill-opacity="0.85"/>
+<text x="94" y="464" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#f2f8ff">升级判断依据是官方 JEP 清单，不是宣传语</text>
+<circle cx="80" cy="505" r="4" fill="#7cc4ff" fill-opacity="0.85"/>
+<text x="94" y="510" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#f2f8ff">Preview 默认关闭，不属于 SE 17 规范正文</text>
+<circle cx="80" cy="551" r="4" fill="#7cc4ff" fill-opacity="0.85"/>
+<text x="94" y="556" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#f2f8ff">厂商策略不同：Oracle 每 2 年一个 LTS（工程结论）</text>
+<rect x="680" y="258" width="544" height="392" rx="12" fill="rgba(11,20,33,0.95)" stroke="#f0b429" stroke-width="1.4" stroke-opacity="0.55"/>
+<rect x="680" y="258" width="4" height="392" rx="2" fill="#f0b429" fill-opacity="0.85"/>
+<text x="704" y="296" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="17" fill="#f0b429" font-weight="600">升级三扇门（官方明确限制）</text>
+<line x1="704" y1="316" x2="1200" y2="316" stroke="rgba(124,196,255,0.18)"/>
+<circle cx="704" cy="321" r="4" fill="#f0b429" fill-opacity="0.85"/>
+<text x="718" y="326" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#f2f8ff">403 强封装内部 API，默认拒绝非法反射</text>
+<circle cx="704" cy="367" r="4" fill="#f0b429" fill-opacity="0.85"/>
+<text x="718" y="372" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#f2f8ff">--illegal-access 失效，只能显式 --add-opens</text>
+<circle cx="704" cy="413" r="4" fill="#f0b429" fill-opacity="0.85"/>
+<text x="718" y="418" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#f2f8ff">411 Security Manager 弃用，待后续移除</text>
+<circle cx="704" cy="459" r="4" fill="#f0b429" fill-opacity="0.85"/>
+<text x="718" y="464" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#f2f8ff">407 移除 RMI Activation，RMI 本体仍在</text>
+<circle cx="704" cy="505" r="4" fill="#f0b429" fill-opacity="0.85"/>
+<text x="718" y="510" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#f2f8ff">410 移除实验性 AOT 与 Graal JIT</text>
+<circle cx="704" cy="551" r="4" fill="#f0b429" fill-opacity="0.85"/>
+<text x="718" y="556" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#f2f8ff">398 Applet 弃用；415 反序列化过滤可配置</text>
+<line x1="56" y1="674" x2="1224" y2="674" stroke="rgba(124,196,255,0.20)"/>
+<text x="56" y="698" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#9fb6cd">依据 openjdk.org/projects/jdk/17 官方特性表与 JEP 原文自绘</text>
+<text x="1224" y="698" font-family="Consolas,'Courier New',monospace" font-size="13" fill="#9fb6cd" text-anchor="end">JAVA SE · 22</text></svg>
