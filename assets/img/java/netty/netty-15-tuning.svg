@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080d18"/><stop offset="1" stop-color="#101a2e"/></linearGradient>
+<marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#22d3ee"/></marker></defs>
+<rect width="960" height="460" fill="url(#bg)"/>
+<text x="30" y="42" fill="#e2e8f0" font-size="18" font-weight="700" font-family="Segoe UI, Microsoft YaHei, sans-serif">15 性能调优与背压</text>
+<line x1="30" y1="56" x2="930" y2="56" stroke="#22d3ee" stroke-width="1" opacity="0.35"/>
+<line x1="0" y1="60" x2="0" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="48" y1="60" x2="48" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="96" y1="60" x2="96" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="144" y1="60" x2="144" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="192" y1="60" x2="192" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="240" y1="60" x2="240" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="288" y1="60" x2="288" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="336" y1="60" x2="336" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="384" y1="60" x2="384" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="432" y1="60" x2="432" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="480" y1="60" x2="480" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="528" y1="60" x2="528" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="576" y1="60" x2="576" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="624" y1="60" x2="624" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="672" y1="60" x2="672" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="720" y1="60" x2="720" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="768" y1="60" x2="768" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="816" y1="60" x2="816" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="864" y1="60" x2="864" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="912" y1="60" x2="912" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="0" y1="60" x2="960" y2="60" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="0" y1="108" x2="960" y2="108" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="0" y1="156" x2="960" y2="156" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="0" y1="204" x2="960" y2="204" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="0" y1="252" x2="960" y2="252" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="0" y1="300" x2="960" y2="300" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="0" y1="348" x2="960" y2="348" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="0" y1="396" x2="960" y2="396" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="0" y1="444" x2="960" y2="444" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<rect x="80" y="120" width="800" height="60" rx="6" fill="#0e1a2b" stroke="#334155"/><rect x="80" y="120" width="300" height="60" fill="#164e63" opacity="0.6"/><line x1="380" y1="112" x2="380" y2="188" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 4"/><line x1="650" y1="112" x2="650" y2="188" stroke="#fb7185" stroke-width="2" stroke-dasharray="5 4"/><text x="380" y="106" fill="#fbbf24" font-size="12" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">LOW_WATERMARK（默认 32KB）</text><text x="650" y="106" fill="#fb7185" font-size="12" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">HIGH_WATERMARK（默认 64KB）</text><text x="230" y="205" fill="#67e8f9" font-size="12" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">可写</text><text x="515" y="205" fill="#94a3b8" font-size="12" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">缓冲</text><rect x="80" y="240" width="240" height="110" rx="10" fill="#0d1826" stroke="#34d399" stroke-width="1.6"/><text x="200.0" y="278.6" fill="#34d399" font-size="13" font-weight="700" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">isWritable()</text><text x="200.0" y="299.6" fill="#cbd5e1" font-size="13" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">false 时停止读</text><text x="200.0" y="320.6" fill="#cbd5e1" font-size="13" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">背压的第一道闸</text><rect x="360" y="240" width="240" height="110" rx="10" fill="#0d1826" stroke="#fbbf24" stroke-width="1.6"/><text x="480.0" y="278.6" fill="#fbbf24" font-size="13" font-weight="700" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">TCP_NODELAY</text><text x="480.0" y="299.6" fill="#cbd5e1" font-size="13" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">关 Nagle，降小包延迟</text><text x="480.0" y="320.6" fill="#cbd5e1" font-size="13" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">代价是小包变多</text><rect x="640" y="240" width="240" height="110" rx="10" fill="#0d1826" stroke="#a78bfa" stroke-width="1.6"/><text x="760.0" y="278.6" fill="#a78bfa" font-size="13" font-weight="700" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">线程与 epoll</text><text x="760.0" y="299.6" fill="#cbd5e1" font-size="13" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">worker 默认 2×CPU</text><text x="760.0" y="320.6" fill="#cbd5e1" font-size="13" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">Linux 用原生 epoll</text><text x="930" y="444" fill="#475569" font-size="12" text-anchor="end" font-family="Segoe UI, sans-serif">starry-blog · netty series</text>
+</svg>

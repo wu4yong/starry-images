@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080d18"/><stop offset="1" stop-color="#101a2e"/></linearGradient>
+<marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#22d3ee"/></marker></defs>
+<rect width="960" height="460" fill="url(#bg)"/>
+<text x="30" y="42" fill="#e2e8f0" font-size="18" font-weight="700" font-family="Segoe UI, Microsoft YaHei, sans-serif">11 粘包半包实战：协议切帧</text>
+<line x1="30" y1="56" x2="930" y2="56" stroke="#22d3ee" stroke-width="1" opacity="0.35"/>
+<line x1="0" y1="60" x2="0" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="48" y1="60" x2="48" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="96" y1="60" x2="96" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="144" y1="60" x2="144" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="192" y1="60" x2="192" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="240" y1="60" x2="240" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="288" y1="60" x2="288" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="336" y1="60" x2="336" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="384" y1="60" x2="384" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="432" y1="60" x2="432" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="480" y1="60" x2="480" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="528" y1="60" x2="528" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="576" y1="60" x2="576" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="624" y1="60" x2="624" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="672" y1="60" x2="672" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="720" y1="60" x2="720" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="768" y1="60" x2="768" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="816" y1="60" x2="816" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="864" y1="60" x2="864" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="912" y1="60" x2="912" y2="460" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="0" y1="60" x2="960" y2="60" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="0" y1="108" x2="960" y2="108" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="0" y1="156" x2="960" y2="156" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="0" y1="204" x2="960" y2="204" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="0" y1="252" x2="960" y2="252" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="0" y1="300" x2="960" y2="300" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="0" y1="348" x2="960" y2="348" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="0" y1="396" x2="960" y2="396" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<line x1="0" y1="444" x2="960" y2="444" stroke="#1e293b" stroke-width="1" opacity="0.25"/>
+<text x="60" y="100" fill="#cbd5e1" font-size="13" text-anchor="start" font-family="Segoe UI, Microsoft YaHei, sans-serif">帧结构：魔数 / 版本 / 类型 / 长度 / 正文</text><rect x="60" y="115" width="110" height="46" fill="#a78bfa" opacity="0.18" stroke="#a78bfa"/><text x="115.0" y="144" fill="#a78bfa" font-size="12" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">MAGIC</text><rect x="170" y="115" width="80" height="46" fill="#fbbf24" opacity="0.18" stroke="#fbbf24"/><text x="210.0" y="144" fill="#fbbf24" font-size="12" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">VER</text><rect x="250" y="115" width="90" height="46" fill="#34d399" opacity="0.18" stroke="#34d399"/><text x="295.0" y="144" fill="#34d399" font-size="12" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">TYPE</text><rect x="340" y="115" width="90" height="46" fill="#22d3ee" opacity="0.18" stroke="#22d3ee"/><text x="385.0" y="144" fill="#22d3ee" font-size="12" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">LEN</text><rect x="430" y="115" width="460" height="46" fill="#e2e8f0" opacity="0.18" stroke="#e2e8f0"/><text x="660.0" y="144" fill="#e2e8f0" font-size="12" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">BODY</text><rect x="60" y="205" width="250" height="110" rx="10" fill="#0d1826" stroke="#fb7185" stroke-width="1.6"/><text x="185.0" y="243.6" fill="#fb7185" font-size="13" font-weight="700" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">定长切分</text><text x="185.0" y="264.6" fill="#cbd5e1" font-size="13" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">固定帧长，简单但浪费</text><text x="185.0" y="285.6" fill="#cbd5e1" font-size="13" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">只适合定长报文</text><rect x="360" y="205" width="250" height="110" rx="10" fill="#0d1826" stroke="#fbbf24" stroke-width="1.6"/><text x="485.0" y="243.6" fill="#fbbf24" font-size="13" font-weight="700" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">分隔符切分</text><text x="485.0" y="264.6" fill="#cbd5e1" font-size="13" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">换行 / \0 分隔</text><text x="485.0" y="285.6" fill="#cbd5e1" font-size="13" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">正文含分隔符即误切</text><rect x="660" y="205" width="250" height="110" rx="10" fill="#0d1826" stroke="#34d399" stroke-width="1.6"/><text x="785.0" y="243.6" fill="#34d399" font-size="13" font-weight="700" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">长度字段切分</text><text x="785.0" y="264.6" fill="#cbd5e1" font-size="13" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">先读长度再读正文</text><text x="785.0" y="285.6" fill="#cbd5e1" font-size="13" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">工业界最常见</text><text x="480" y="355" fill="#cbd5e1" font-size="13" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">实战组合：长度字段 + 魔数校验 + 版本号，解码器只负责切、业务只负责解</text><text x="930" y="444" fill="#475569" font-size="12" text-anchor="end" font-family="Segoe UI, sans-serif">starry-blog · netty series</text>
+</svg>
