@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, Noto Sans SC, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset="1" stop-color="#131126"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <text x="64" y="72" fill="#7dd3fc" font-size="19" letter-spacing="3">VIRTUAL THREADS / JEP 444</text>
+  <text x="64" y="140" fill="#e2e8f0" font-size="40" font-weight="700">把线程的「调度单位」和「执行单位」拆开</text>
+  <rect x="64" y="180" width="560" height="220" rx="12" fill="#231018" stroke="#f87171" stroke-width="2"/>
+  <text x="86" y="214" fill="#f87171" font-size="18" font-weight="700">平台线程：1 : 1</text>
+  <g fill="#e2e8f0" font-size="14">
+    <text x="86" y="250">每个 java.lang.Thread 绑定一个 OS 线程</text>
+    <text x="86" y="280">栈由 OS 分配，默认 512 KB 起，可到 1 MB</text>
+    <text x="86" y="310">上限约等于内存 / 栈大小，通常几千个</text>
+    <text x="86" y="340">阻塞时 OS 线程跟着阻塞，CPU 空转</text>
+  </g>
+  <text x="86" y="378" fill="#94a3b8" font-size="14">线程池 + 队列 是唯一解法，代价是上下文传递与背压</text>
+  <rect x="656" y="180" width="560" height="220" rx="12" fill="#0c1b1a" stroke="#34d399" stroke-width="2"/>
+  <text x="678" y="214" fill="#34d399" font-size="18" font-weight="700">虚拟线程：M : N</text>
+  <g fill="#e2e8f0" font-size="14">
+    <text x="678" y="250">Thread 对象由 JVM 管理，不占 OS 线程名额</text>
+    <text x="678" y="280">栈存放在堆里，按需增长，初始约几百字节</text>
+    <text x="678" y="310">可创建数百万个，成本近似一个对象</text>
+    <text x="678" y="340">阻塞时 unmount，把载体线程让给别人</text>
+  </g>
+  <text x="678" y="378" fill="#94a3b8" font-size="14">载体（carrier）数量默认 = CPU 核数，ForkJoinPool 调度</text>
+  <text x="64" y="444" fill="#e2e8f0" font-size="20" font-weight="700">四种创建方式</text>
+  <g font-size="14">
+    <rect x="64" y="464" width="272" height="80" rx="10" fill="#0e1b33" stroke="#38bdf8"/><text x="84" y="494" fill="#7dd3fc">Thread.startVirtualThread(r)</text><text x="84" y="522" fill="#94a3b8" font-size="13">一次性，最简单</text>
+    <rect x="356" y="464" width="272" height="80" rx="10" fill="#0e1b33" stroke="#38bdf8"/><text x="376" y="494" fill="#7dd3fc">Thread.ofVirtual()</text><text x="376" y="522" fill="#94a3b8" font-size="13">Builder，可设 name / 继承性</text>
+    <rect x="648" y="464" width="272" height="80" rx="10" fill="#0e1b33" stroke="#38bdf8"/><text x="668" y="494" fill="#7dd3fc">Executors.newVirtualThreadPerTaskExecutor()</text><text x="668" y="522" fill="#94a3b8" font-size="13">每任务一线程，用完即弃</text>
+    <rect x="940" y="464" width="276" height="80" rx="10" fill="#0e1b33" stroke="#38bdf8"/><text x="960" y="494" fill="#7dd3fc">Thread.ofVirtual().factory()</text><text x="960" y="522" fill="#94a3b8" font-size="13">给需要 ThreadFactory 的旧代码</text>
+  </g>
+  <text x="64" y="592" fill="#e2e8f0" font-size="20" font-weight="700">两个必须记住的约束</text>
+  <text x="64" y="622" fill="#f87171" font-size="17">1. 别池化：虚拟线程廉价，池化反而丢失「用完即弃」的优势，限制并发用 Semaphore</text>
+  <text x="64" y="650" fill="#f87171" font-size="17">2. 别依赖 ThreadLocal 做重活：百万线程 × 每线程一份 = 内存爆；迁移方向是 Scoped Values</text>
+  <text x="64" y="678" fill="#94a3b8" font-size="17">pinning：synchronized 块内阻塞、或 native 调用，会让虚拟线程钉住载体线程</text>
+  <text x="64" y="708" fill="#64748b" font-size="15">依据 JEP 444 Virtual Threads（21 转正）｜自绘</text>
+</svg>

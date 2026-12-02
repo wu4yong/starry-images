@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, Noto Sans SC, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset="1" stop-color="#131126"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <text x="64" y="72" fill="#7dd3fc" font-size="19" letter-spacing="3">SEQUENCED COLLECTIONS / JEP 431</text>
+  <text x="64" y="140" fill="#e2e8f0" font-size="40" font-weight="700">给「有顺序」的集合一套统一入口</text>
+  <rect x="64" y="176" width="700" height="86" rx="12" fill="#0e1b33" stroke="#38bdf8" stroke-width="2"/>
+  <text x="86" y="210" fill="#7dd3fc" font-size="16" font-weight="700">SequencedCollection&lt;E&gt;（接口）</text>
+  <text x="86" y="242" fill="#94a3b8" font-size="14">addFirst / addLast / getFirst / getLast / removeFirst / removeLast / reversed</text>
+  <rect x="804" y="176" width="412" height="86" rx="12" fill="#141026" stroke="#a855f7" stroke-width="2"/>
+  <text x="826" y="210" fill="#c084fc" font-size="16" font-weight="700">SequencedMap&lt;K,V&gt;</text>
+  <text x="826" y="242" fill="#94a3b8" font-size="14">putFirst / putLast / firstEntry / lastEntry / pollFirstEntry</text>
+  <g stroke="#38bdf8" stroke-width="2" fill="none">
+    <line x1="380" y1="262" x2="380" y2="292"/><line x1="380" y1="292" x2="200" y2="292"/><line x1="380" y1="292" x2="560" y2="292"/><line x1="380" y1="292" x2="900" y2="292"/>
+    <line x1="200" y1="292" x2="200" y2="318"/><line x1="560" y1="292" x2="560" y2="318"/><line x1="900" y1="292" x2="900" y2="318"/>
+  </g>
+  <rect x="96" y="318" width="208" height="76" rx="10" fill="#0c1b1a" stroke="#34d399"/>
+  <text x="116" y="348" fill="#34d399" font-size="15">List</text>
+  <text x="116" y="374" fill="#94a3b8" font-size="13">ArrayList / LinkedList</text>
+  <rect x="456" y="318" width="208" height="76" rx="10" fill="#0c1b1a" stroke="#34d399"/>
+  <text x="476" y="348" fill="#34d399" font-size="15">Deque</text>
+  <text x="476" y="374" fill="#94a3b8" font-size="13">ArrayDeque / LinkedList</text>
+  <rect x="796" y="318" width="208" height="76" rx="10" fill="#0c1b1a" stroke="#34d399"/>
+  <text x="816" y="348" fill="#34d399" font-size="15">LinkedHashSet / SortedSet</text>
+  <text x="816" y="374" fill="#94a3b8" font-size="13">插入序 / 排序序</text>
+  <rect x="1040" y="318" width="176" height="76" rx="10" fill="#141026" stroke="#a855f7"/>
+  <text x="1060" y="348" fill="#c084fc" font-size="15">LinkedHashMap</text>
+  <text x="1060" y="374" fill="#94a3b8" font-size="13">有序 Map 实现</text>
+  <text x="64" y="446" fill="#e2e8f0" font-size="20" font-weight="700">三个容易被忽略的细节</text>
+  <text x="64" y="478" fill="#e2e8f0" font-size="16">1. reversed() 返回的是「视图」，不是副本；改动会双向可见，返回类型是 SequencedCollection</text>
+  <text x="64" y="510" fill="#e2e8f0" font-size="16">2. getFirst / getLast 在空集合上抛 NoSuchElementException，不会返回 null</text>
+  <text x="64" y="542" fill="#e2e8f0" font-size="16">3. 旧 API 不删除：LinkedList.getFirst() 与 Deque.getFirst() 仍在，新接口只是统一了入口</text>
+  <text x="64" y="592" fill="#e2e8f0" font-size="20" font-weight="700">它解决的真实痛点</text>
+  <text x="64" y="624" fill="#94a3b8" font-size="17">同一个「拿最后一个元素」的动作，List 要 list.get(list.size()-1)，Deque 要 deque.peekLast()，SortedSet 要 last()</text>
+  <text x="64" y="652" fill="#94a3b8" font-size="17">21 之后三者都能用 getLast()，跨实现的代码可以按 SequencedCollection 写一份</text>
+  <text x="64" y="708" fill="#64748b" font-size="15">依据 JEP 431 Sequenced Collections（21 转正）与 java.util 包文档｜自绘</text>
+</svg>

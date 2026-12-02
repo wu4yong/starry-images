@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, Noto Sans SC, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset="1" stop-color="#131126"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <text x="64" y="72" fill="#7dd3fc" font-size="19" letter-spacing="3">JDK 21 / JSR 396 / 15 JEPs</text>
+  <text x="64" y="140" fill="#e2e8f0" font-size="40" font-weight="700">一个总览 + 七个知识点，三个模块</text>
+  <rect x="64" y="186" width="368" height="230" rx="14" fill="#0e1b33" stroke="#38bdf8" stroke-width="2"/>
+  <text x="88" y="224" fill="#7dd3fc" font-size="18" font-weight="700">M1 版本与并发</text>
+  <text x="88" y="258" fill="#e2e8f0" font-size="15">01 15 项 JEP 总览</text>
+  <text x="88" y="288" fill="#e2e8f0" font-size="15">02 虚拟线程</text>
+  <text x="88" y="318" fill="#e2e8f0" font-size="15">03 结构化并发（预览）</text>
+  <text x="88" y="358" fill="#94a3b8" font-size="14">主线：一请求一线程 → 一请求一虚拟线程</text>
+  <rect x="456" y="186" width="368" height="230" rx="14" fill="#141026" stroke="#a855f7" stroke-width="2"/>
+  <text x="480" y="224" fill="#c084fc" font-size="18" font-weight="700">M2 模式匹配</text>
+  <text x="480" y="258" fill="#e2e8f0" font-size="15">04 记录模式</text>
+  <text x="480" y="288" fill="#e2e8f0" font-size="15">05 switch 模式匹配</text>
+  <text x="480" y="318" fill="#e2e8f0" font-size="15">（含 443 未命名模式）</text>
+  <text x="480" y="358" fill="#94a3b8" font-size="14">依赖 17 的 record 与 sealed</text>
+  <rect x="848" y="186" width="368" height="230" rx="14" fill="#0c1b1a" stroke="#34d399" stroke-width="2"/>
+  <text x="872" y="224" fill="#34d399" font-size="18" font-weight="700">M3 集合与收官</text>
+  <text x="872" y="258" fill="#e2e8f0" font-size="15">06 顺序集合</text>
+  <text x="872" y="288" fill="#e2e8f0" font-size="15">07 分代 ZGC</text>
+  <text x="872" y="318" fill="#e2e8f0" font-size="15">08 其余 JEP 的处置</text>
+  <text x="872" y="358" fill="#94a3b8" font-size="14">预览/实验/移除按类处置</text>
+  <g stroke="#38bdf8" stroke-width="2" fill="none">
+    <line x1="432" y1="300" x2="452" y2="300"/><path d="M444 294 l10 6 l-10 6z" fill="#38bdf8"/>
+    <line x1="824" y1="300" x2="844" y2="300"/><path d="M836 294 l10 6 l-10 6z" fill="#38bdf8"/>
+  </g>
+  <text x="64" y="470" fill="#e2e8f0" font-size="20" font-weight="700">推荐阅读顺序</text>
+  <text x="64" y="504" fill="#94a3b8" font-size="17">01 → 02 → 03 先打通并发主线，再 04 → 05 学模式匹配，最后 06 → 07 → 08 补日常与运维</text>
+  <text x="64" y="536" fill="#94a3b8" font-size="17">前置：JDK 17 系列全部，尤其 03 record / 04 sealed / 05 instanceof 模式</text>
+  <text x="64" y="586" fill="#f87171" font-size="17">注意：结构化并发（453）、字符串模板（430）、Scoped Values（446）在 21 都仍是预览</text>
+  <text x="64" y="614" fill="#f87171" font-size="17">预览特性需 --enable-preview，类文件版本为 65.65535，不能当稳定 API 用</text>
+  <text x="64" y="676" fill="#e2e8f0" font-size="17">21 是继 17 之后的又一个 LTS：JSR 396 规定，2023-09-19 GA，共 15 项 JEP</text>
+  <text x="64" y="708" fill="#64748b" font-size="15">依据 openjdk.org/projects/jdk/21 与 JSR 396｜自绘</text>
+</svg>

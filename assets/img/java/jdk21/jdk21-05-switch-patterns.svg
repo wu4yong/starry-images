@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, Noto Sans SC, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset="1" stop-color="#131126"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <text x="64" y="72" fill="#7dd3fc" font-size="19" letter-spacing="3">PATTERN MATCHING FOR SWITCH / JEP 441</text>
+  <text x="64" y="140" fill="#e2e8f0" font-size="40" font-weight="700">switch 变成「按形状分派」的穷尽分支</text>
+  <rect x="64" y="176" width="1152" height="240" rx="12" fill="#0e1b33" stroke="#38bdf8" stroke-width="2"/>
+  <g font-size="15" fill="#e2e8f0">
+    <text x="86" y="212">switch (shape) {</text>
+    <text x="86" y="242">    case Circle(double radius)              -&gt; area = Math.PI * radius * radius;</text>
+    <text x="86" y="272">    case Square(double side)                -&gt; area = side * side;</text>
+    <text x="86" y="302">    case Rect(double w, double h) when w == h -&gt; area = w * h;   // 守卫条件</text>
+    <text x="86" y="332">    case Rect(double w, double h)          -&gt; area = w * h;</text>
+    <text x="86" y="362">    case null                              -&gt; throw new IllegalArgumentException("null");</text>
+    <text x="86" y="392">}</text>
+  </g>
+  <text x="64" y="450" fill="#e2e8f0" font-size="20" font-weight="700">四条规则决定它能不能编译</text>
+  <g font-size="15">
+    <text x="64" y="482" fill="#e2e8f0">① 穷尽性：sealed 的子类必须全覆盖，否则必须有 default 或 null 分支</text>
+    <text x="64" y="512" fill="#e2e8f0">② 支配性：更具体的模式必须写在前面，父类型模式不能压住子类型</text>
+    <text x="64" y="542" fill="#e2e8f0">③ 守卫：when 子句不是新语法糖，它让 case 不再支配后面的同类 case，顺序要自己保证</text>
+    <text x="64" y="572" fill="#e2e8f0">④ null：不加 case null，switch 仍然抛 NullPointerException，和 17 一样</text>
+  </g>
+  <rect x="64" y="596" width="560" height="70" rx="10" fill="#0c1b1a" stroke="#34d399"/>
+  <text x="86" y="624" fill="#34d399" font-size="15" font-weight="700">JEP 441 在 21 转正</text>
+  <text x="86" y="652" fill="#94a3b8" font-size="13">类型模式 + record 模式 + 守卫 + null 标签</text>
+  <rect x="656" y="596" width="560" height="70" rx="10" fill="#231a0c" stroke="#fbbf24"/>
+  <text x="678" y="624" fill="#fbbf24" font-size="15" font-weight="700">JEP 443 只是预览</text>
+  <text x="678" y="652" fill="#94a3b8" font-size="13">未命名模式 _ 与未命名变量 _，需 --enable-preview</text>
+  <text x="64" y="708" fill="#64748b" font-size="15">依据 JEP 441 Pattern Matching for switch（21 转正）、JEP 443（预览）、JLS SE 21 §14.11｜自绘</text>
+</svg>

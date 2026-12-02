@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, Noto Sans SC, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset="1" stop-color="#131126"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <text x="64" y="72" fill="#7dd3fc" font-size="19" letter-spacing="3">JEP CLASSIFICATION / JDK 21</text>
+  <text x="64" y="140" fill="#e2e8f0" font-size="40" font-weight="700">15 项 JEP 按状态分五类</text>
+  <rect x="64" y="176" width="222" height="250" rx="12" fill="#0c1b1a" stroke="#34d399" stroke-width="2"/>
+  <text x="84" y="210" fill="#34d399" font-size="17" font-weight="700">正式 6 项</text>
+  <text x="84" y="242" fill="#e2e8f0" font-size="14">431 顺序集合</text>
+  <text x="84" y="268" fill="#e2e8f0" font-size="14">439 分代 ZGC</text>
+  <text x="84" y="294" fill="#e2e8f0" font-size="14">440 记录模式</text>
+  <text x="84" y="320" fill="#e2e8f0" font-size="14">441 switch 模式</text>
+  <text x="84" y="346" fill="#e2e8f0" font-size="14">444 虚拟线程</text>
+  <text x="84" y="372" fill="#e2e8f0" font-size="14">452 KEM 密钥封装</text>
+  <rect x="306" y="176" width="222" height="250" rx="12" fill="#0e1b33" stroke="#38bdf8" stroke-width="2"/>
+  <text x="326" y="210" fill="#7dd3fc" font-size="17" font-weight="700">行为变更 1 项</text>
+  <text x="326" y="242" fill="#e2e8f0" font-size="14">451 准备禁止动态加载 agent</text>
+  <text x="326" y="278" fill="#94a3b8" font-size="13">启动时只警告，25 起才拒绝</text>
+  <text x="326" y="308" fill="#94a3b8" font-size="13">不改语法，改运行时态度</text>
+  <rect x="548" y="176" width="222" height="250" rx="12" fill="#231a0c" stroke="#fbbf24" stroke-width="2"/>
+  <text x="568" y="210" fill="#fbbf24" font-size="17" font-weight="700">预览 6 项</text>
+  <text x="568" y="242" fill="#e2e8f0" font-size="14">430 字符串模板</text>
+  <text x="568" y="268" fill="#e2e8f0" font-size="14">442 FFM 第三次预览</text>
+  <text x="568" y="294" fill="#e2e8f0" font-size="14">443 未命名模式与变量</text>
+  <text x="568" y="320" fill="#e2e8f0" font-size="14">445 未命名类与实例 main</text>
+  <text x="568" y="346" fill="#e2e8f0" font-size="14">446 Scoped Values</text>
+  <text x="568" y="372" fill="#e2e8f0" font-size="14">453 结构化并发</text>
+  <rect x="790" y="176" width="222" height="250" rx="12" fill="#231018" stroke="#f87171" stroke-width="2"/>
+  <text x="810" y="210" fill="#f87171" font-size="17" font-weight="700">弃用 1 项</text>
+  <text x="810" y="242" fill="#e2e8f0" font-size="14">449 弃用 Windows 32 位 x86 移植</text>
+  <text x="810" y="278" fill="#94a3b8" font-size="13">标记为待移除，仍可构建</text>
+  <rect x="1032" y="176" width="184" height="250" rx="12" fill="#141026" stroke="#a855f7" stroke-width="2"/>
+  <text x="1052" y="210" fill="#c084fc" font-size="17" font-weight="700">孵化 1 项</text>
+  <text x="1052" y="242" fill="#e2e8f0" font-size="14">448 Vector API</text>
+  <text x="1052" y="268" fill="#94a3b8" font-size="13">第六次孵化</text>
+  <text x="1052" y="294" fill="#94a3b8" font-size="13">需 --add-modules</text>
+  <text x="64" y="470" fill="#e2e8f0" font-size="20" font-weight="700">版本坐标（官方页面原文）</text>
+  <g font-size="16">
+    <rect x="64" y="492" width="368" height="88" rx="10" fill="#141026" stroke="#a855f7"/><text x="86" y="524" fill="#c084fc" font-weight="700">JSR 396</text><text x="86" y="552" fill="#94a3b8" font-size="14">规定 Java SE 21 平台规范</text>
+    <rect x="456" y="492" width="368" height="88" rx="10" fill="#141026" stroke="#a855f7"/><text x="478" y="524" fill="#c084fc" font-weight="700">2023-09-19</text><text x="478" y="552" fill="#94a3b8" font-size="14">General Availability</text>
+    <rect x="848" y="492" width="368" height="88" rx="10" fill="#141026" stroke="#a855f7"/><text x="870" y="524" fill="#c084fc" font-weight="700">21.0.x</text><text x="870" y="552" fill="#94a3b8" font-size="14">多数厂商提供 LTS 维护</text>
+  </g>
+  <text x="64" y="624" fill="#e2e8f0" font-size="17">升级口径：正式项直接用；预览项先看能否开 --enable-preview（类文件版本 65.65535）</text>
+  <text x="64" y="652" fill="#94a3b8" font-size="17">分代 ZGC 仍需显式开启：-XX:+UseZGC -XX:+ZGenerational，不是默认收集器</text>
+  <text x="64" y="708" fill="#64748b" font-size="15">依据 openjdk.org/projects/jdk/21 的 Features 列表与各 JEP 状态｜自绘</text>
+</svg>

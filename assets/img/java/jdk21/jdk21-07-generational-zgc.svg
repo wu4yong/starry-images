@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, Noto Sans SC, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset="1" stop-color="#131126"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <text x="64" y="72" fill="#7dd3fc" font-size="19" letter-spacing="3">GENERATIONAL ZGC / JEP 439</text>
+  <text x="64" y="140" fill="#e2e8f0" font-size="40" font-weight="700">把「大部分对象早死」这个事实用起来</text>
+  <rect x="64" y="176" width="560" height="230" rx="12" fill="#0e1b33" stroke="#38bdf8" stroke-width="2"/>
+  <text x="86" y="210" fill="#7dd3fc" font-size="17" font-weight="700">单代 ZGC（15 起正式）</text>
+  <g fill="#e2e8f0" font-size="14">
+    <text x="86" y="244">所有对象在同一个堆里，每次回收都扫全堆</text>
+    <text x="86" y="274">停顿与堆大小基本无关，但每次都要处理全部存活对象</text>
+    <text x="86" y="304">堆越大、存活越多，后台 CPU 开销越高</text>
+    <text x="86" y="334">并发标记 / 并发重定位 / 并发重映射</text>
+    <text x="86" y="364">染色指针 + 读屏障，停顿控制在亚毫秒</text>
+  </g>
+  <text x="86" y="392" fill="#94a3b8" font-size="13">早期版本叫「非分代」，21 之后为了区分才这么称</text>
+  <rect x="656" y="176" width="560" height="230" rx="12" fill="#0c1b1a" stroke="#34d399" stroke-width="2"/>
+  <text x="678" y="210" fill="#34d399" font-size="17" font-weight="700">分代 ZGC（21 正式）</text>
+  <g fill="#e2e8f0" font-size="14">
+    <text x="678" y="244">堆分成年轻代与老年代，两个逻辑代共用一个物理堆</text>
+    <text x="678" y="274">年轻代回收频繁但只扫小区域，老年代回收稀疏</text>
+    <text x="678" y="304">新生代对象晋升后才进老年代，扫得少、花得少</text>
+    <text x="678" y="334">写屏障同时记录跨代引用，避免全堆扫描</text>
+    <text x="678" y="364">停顿仍在亚毫秒级，吞吐与 CPU 占用显著改善</text>
+  </g>
+  <text x="678" y="392" fill="#94a3b8" font-size="13">JEP 439 原文：young/old 两个代分别回收，互不阻塞</text>
+  <text x="64" y="452" fill="#e2e8f0" font-size="20" font-weight="700">开启方式（21 里仍是可选项）</text>
+  <rect x="64" y="472" width="620" height="88" rx="10" fill="#141026" stroke="#a855f7"/>
+  <text x="86" y="504" fill="#c084fc" font-size="15" font-weight="700">分代 ZGC（推荐在 21 上用）</text>
+  <text x="86" y="536" fill="#e2e8f0" font-size="14">-XX:+UseZGC -XX:+ZGenerational</text>
+  <rect x="720" y="472" width="496" height="88" rx="10" fill="#0e1b33" stroke="#38bdf8"/>
+  <text x="742" y="504" fill="#7dd3fc" font-size="15" font-weight="700">单代 ZGC（旧行为）</text>
+  <text x="742" y="536" fill="#e2e8f0" font-size="14">-XX:+UseZGC -XX:-ZGenerational</text>
+  <text x="64" y="598" fill="#e2e8f0" font-size="20" font-weight="700">与 G1 / 分代假设的关系</text>
+  <text x="64" y="630" fill="#94a3b8" font-size="17">分代假设本身不是 ZGC 发明的，HotSpot 的 G1 早就靠它吃饭；ZGC 之前不肯分代，是因为染色指针</text>
+  <text x="64" y="658" fill="#94a3b8" font-size="17">与并发重定位对「跨代引用」的处理代价太高。21 用写屏障把这块补上了。</text>
+  <text x="64" y="686" fill="#f87171" font-size="16">升级注意：ZGC 需要大堆与多核才划算；小堆场景 G1 仍然更省 CPU</text>
+  <text x="64" y="708" fill="#64748b" font-size="15">依据 JEP 439 Generational ZGC（21 转正）与 ZGC 项目文档｜自绘</text>
+</svg>

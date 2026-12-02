@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, Noto Sans SC, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset="1" stop-color="#131126"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <text x="64" y="72" fill="#7dd3fc" font-size="19" letter-spacing="3">REMAINING JEPS / BACKLOG</text>
+  <text x="64" y="140" fill="#e2e8f0" font-size="40" font-weight="700">没用上的那几项，该放哪就放哪</text>
+  <rect x="64" y="176" width="560" height="230" rx="12" fill="#231a0c" stroke="#fbbf24" stroke-width="2"/>
+  <text x="86" y="210" fill="#fbbf24" font-size="18" font-weight="700">预览：先别进生产</text>
+  <g fill="#e2e8f0" font-size="14">
+    <text x="86" y="244">430 字符串模板：STR."..." 的语法在 22 之后还会变</text>
+    <text x="86" y="274">443 未命名模式与变量：_ 的用法，21 预览</text>
+    <text x="86" y="304">446 Scoped Values：替代 ThreadLocal 的方向</text>
+    <text x="86" y="334">453 结构化并发：见 03 讲</text>
+    <text x="86" y="364">445 未命名类与实例 main：教学与原型用</text>
+  </g>
+  <text x="86" y="392" fill="#94a3b8" font-size="13">全部需要 --enable-preview，且 22 可能改签名</text>
+  <rect x="656" y="176" width="560" height="230" rx="12" fill="#0e1b33" stroke="#38bdf8" stroke-width="2"/>
+  <text x="678" y="210" fill="#7dd3fc" font-size="18" font-weight="700">已转正：可以用</text>
+  <g fill="#e2e8f0" font-size="14">
+    <text x="678" y="244">452 KEM API：密钥封装，PQC 迁移的基础接口</text>
+    <text x="678" y="274">451 准备禁止动态加载 agent：启动只警告</text>
+    <text x="678" y="304">449 弃用 Windows 32 位 x86 移植</text>
+    <text x="678" y="334">448 Vector API：第六次孵化，仍是 incubator</text>
+    <text x="678" y="364">442 FFM 第三次预览：java.lang.foreign</text>
+  </g>
+  <text x="678" y="392" fill="#94a3b8" font-size="13">451 不是「禁止」，是「准备禁止」，真正拒绝发生在后续版本</text>
+  <text x="64" y="452" fill="#e2e8f0" font-size="20" font-weight="700">三项最容易被误读的</text>
+  <rect x="64" y="472" width="368" height="150" rx="10" fill="#231018" stroke="#f87171"/>
+  <text x="86" y="504" fill="#f87171" font-size="15" font-weight="700">451 动态加载 agent</text>
+  <text x="86" y="532" fill="#e2e8f0" font-size="13">21 里 -javaagent 只打警告</text>
+  <text x="86" y="558" fill="#94a3b8" font-size="13">后续版本才真正拒绝，届时需要显式</text>
+  <text x="86" y="584" fill="#94a3b8" font-size="13">-XX:+EnableDynamicAgentLoading</text>
+  <rect x="456" y="472" width="368" height="150" rx="10" fill="#141026" stroke="#a855f7"/>
+  <text x="478" y="504" fill="#c084fc" font-size="15" font-weight="700">452 KEM</text>
+  <text x="478" y="532" fill="#e2e8f0" font-size="13">不是替代 JCA，是新增 KEM 抽象</text>
+  <text x="478" y="558" fill="#94a3b8" font-size="13">为后量子密钥交换铺路</text>
+  <text x="478" y="584" fill="#94a3b8" font-size="13">不含具体算法实现，靠 provider</text>
+  <rect x="848" y="472" width="368" height="150" rx="10" fill="#0e1b33" stroke="#38bdf8"/>
+  <text x="870" y="504" fill="#7dd3fc" font-size="15" font-weight="700">449 / 448</text>
+  <text x="870" y="532" fill="#e2e8f0" font-size="13">449 弃用 32 位 x86，仍能构建</text>
+  <text x="870" y="558" fill="#94a3b8" font-size="13">448 是 incubator，不是正式 API</text>
+  <text x="870" y="584" fill="#94a3b8" font-size="13">需 --add-modules jdk.incubator.vector</text>
+  <text x="64" y="670" fill="#e2e8f0" font-size="17">处置原则：预览项写进「技术雷达」但不写进架构方案；孵化和弃用项记进升级清单</text>
+  <text x="64" y="708" fill="#64748b" font-size="15">依据 JEP 430/442/443/445/446/448/449/451/452 状态字段｜自绘</text>
+</svg>
