@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070f18"/><stop offset="1" stop-color="#0c1822"/></linearGradient></defs>
+<rect width="1280" height="720" fill="url(#g)"/>
+<text x="80" y="92" fill="#e6f4f1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="40" font-weight="700">参数与 OOM：先认类型，再找证据</text>
+<text x="80" y="130" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="19">同一个 OutOfMemoryError，message 不同，排查方向完全不同</text>
+<rect x="80" y="170" width="700" height="380" rx="12" fill="#0b2429" stroke="#2a7d76"/>
+<text x="100" y="204" fill="#2fd6c0" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16" font-weight="700">常见 OOM 类型与首个怀疑对象</text>
+<text x="100" y="246" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">Java heap space</text>
+<text x="330" y="246" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">对象太多/太大；查 dump 里的支配树</text>
+<text x="100" y="284" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">GC overhead limit exceeded</text>
+<text x="330" y="284" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">回收耗时占比过高、几乎收不回内存</text>
+<text x="100" y="322" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">Metaspace</text>
+<text x="330" y="322" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">类加载器泄漏：动态代理、热部署反复加载</text>
+<text x="100" y="360" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">Direct buffer memory</text>
+<text x="330" y="360" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">NIO 直接内存未释放，-XX:MaxDirectMemorySize</text>
+<text x="100" y="398" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">unable to create native thread</text>
+<text x="330" y="398" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">线程数触顶或栈空间耗尽（不是堆的问题）</text>
+<text x="100" y="436" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">StackOverflowError（Error，非 OOM）</text>
+<text x="330" y="436" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">调用链过深；-Xss 调大只是延后</text>
+<text x="100" y="490" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">排查顺序：看异常 message → 看 GC 日志判断是"收不回"还是"分配太快"</text>
+<text x="100" y="518" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">→ 抓堆快照（jcmd GC.heap_dump 或 -XX:+HeapDumpOnOutOfMemoryError）→ 找最大保留集</text>
+<rect x="810" y="170" width="400" height="380" rx="12" fill="#12241d" stroke="#3f8f6f"/>
+<text x="830" y="204" fill="#8fe0be" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16" font-weight="700">参数要按语义分类记</text>
+<text x="830" y="246" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">-Xms / -Xmx：堆的初始与最大值</text>
+<text x="830" y="278" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">-Xmn：年轻代大小（分代收集器）</text>
+<text x="830" y="310" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">-Xss：单线程栈大小</text>
+<text x="830" y="342" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">-XX:MetaspaceSize / MaxMetaspaceSize</text>
+<text x="830" y="374" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">-XX:MaxGCPauseMillis：停顿目标</text>
+<text x="830" y="420" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">-Xms 与 -Xmx 设成一样，避免运行期反复扩堆</text>
+<text x="830" y="448" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">这些是 HotSpot 的参数，不是 JVMS 规范的一部分</text>
+<text x="830" y="476" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">Java 9+ 可用 -XX:+PrintFlagsFinal 确认生效值</text>
+<text x="80" y="608" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">工具分工：jps 找进程、jstat 看回收节奏、jcmd 做 dump 与诊断、jstack 看线程栈</text>
+<text x="80" y="640" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">先分清"内存不够"与"分配过快"：前者调参数或修泄漏，后者先看流量与对象生命周期</text>
+<text x="80" y="686" fill="#4a6d69" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">依据：HotSpot 命令行参数文档与 java.lang.OutOfMemoryError 文档｜自绘</text>
+</svg>

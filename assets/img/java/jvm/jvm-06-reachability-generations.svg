@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs><linearGradient id="g7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070f18"/><stop offset="1" stop-color="#0c1822"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#g7)"/>
+  <text x="80" y="92" fill="#e6f4f1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="40" font-weight="700">判活与分代：GC 的两个前提</text>
+  <text x="80" y="130" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20">可达性分析决定"死"，弱分代假说决定"分几块回收"</text>
+  <rect x="80" y="180" width="540" height="360" rx="12" fill="#0b2429" stroke="#2a7d76"/>
+  <text x="100" y="214" fill="#2fd6c0" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">GC Roots（HotSpot 的选取，规范未枚举）</text>
+  <text x="100" y="256" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">虚拟机栈中局部变量表里的引用</text>
+  <text x="100" y="288" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">方法区中类静态字段、常量池的引用</text>
+  <text x="100" y="320" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">本地方法栈 / JNI 的引用</text>
+  <text x="100" y="352" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">被同步锁持有的对象、JVM 内部引用</text>
+  <text x="100" y="404" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">从根出发做图遍历，遍历不到的对象可回收</text>
+  <text x="100" y="432" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">引用计数法有循环引用问题，HotSpot 不用它</text>
+  <text x="100" y="460" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">不可达对象还要过 finalize 判定：第一次标记后</text>
+  <text x="100" y="488" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">若未重新挂上引用链，第二次标记才真正回收</text>
+  <rect x="650" y="180" width="560" height="360" rx="12" fill="#231d10" stroke="#8a6f33"/>
+  <text x="670" y="214" fill="#f0c46a" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">三条分代假说（HotSpot 调优指南）</text>
+  <text x="670" y="256" fill="#f5e6c2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">弱分代假说：绝大多数对象朝生夕灭</text>
+  <text x="670" y="288" fill="#f5e6c2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">强分代假说：熬过越多轮，越难死</text>
+  <text x="670" y="320" fill="#f5e6c2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">跨代引用假说：跨代引用远少于同代</text>
+  <text x="670" y="372" fill="#a8945f" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">前两条 → 分年轻代/老年代，各自用不同算法</text>
+  <text x="670" y="400" fill="#a8945f" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">第三条 → 只记"谁指向年轻代"，即记忆集与卡表</text>
+  <text x="670" y="428" fill="#a8945f" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">没有记忆集，每次 YGC 都要扫全堆，分代就白分了</text>
+  <text x="670" y="480" fill="#a8945f" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">回收算法基础只有三种：标记清除、复制、标记整理</text>
+  <text x="670" y="508" fill="#a8945f" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">现代收集器都是组合使用，不再是"选一种算法"</text>
+  <text x="80" y="602" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">StW 是所有收集器都要面对的：根节点枚举需要一致性快照，所以用户线程必须停一下</text>
+  <text x="80" y="634" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">安全点（safepoint）与安全区域，就是让停顿点可控、而不是随时随地被挂起</text>
+  <text x="80" y="668" fill="#4a6d69" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">依据：HotSpot GC 调优指南（分代与记忆集章节）｜自绘</text>
+</svg>

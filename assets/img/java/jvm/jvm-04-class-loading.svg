@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070f18"/><stop offset="1" stop-color="#0c1822"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#g5)"/>
+  <text x="80" y="92" fill="#e6f4f1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="40" font-weight="700">类的一生：加载 → 链接 → 初始化</text>
+  <text x="80" y="130" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20">JVMS §5.3 创建、§5.4 链接、§5.5 初始化，三步各有触发条件</text>
+  <rect x="80" y="180" width="330" height="300" rx="12" fill="#0b2429" stroke="#2a7d76"/>
+  <text x="100" y="212" fill="#2fd6c0" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">1 加载 §5.3</text>
+  <text x="100" y="250" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">按全限定名取二进制字节流</text>
+  <text x="100" y="280" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">解析为方法区的类结构</text>
+  <text x="100" y="310" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">生成 java.lang.Class 对象</text>
+  <text x="100" y="352" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">来源可以是文件、JAR、网络、代理生成</text>
+  <text x="100" y="380" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">数组类由虚拟机直接创建，无对应 ClassLoader</text>
+  <rect x="430" y="180" width="380" height="300" rx="12" fill="#12241d" stroke="#3f8f6f"/>
+  <text x="450" y="212" fill="#8fe0be" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">2 链接 §5.4</text>
+  <text x="450" y="250" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">验证：格式、语义、字节码、符号引用检查</text>
+  <text x="450" y="280" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">准备：为静态字段分配空间并设默认值</text>
+  <text x="470" y="304" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">int 为 0、引用为 null，不是源码里的初值</text>
+  <text x="450" y="336" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">解析：符号引用 → 直接引用</text>
+  <text x="450" y="378" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">解析可延迟到首次使用，而不是链接阶段全做完</text>
+  <text x="450" y="406" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">静态常量（final + 字面量）在准备阶段就赋值</text>
+  <rect x="830" y="180" width="370" height="300" rx="12" fill="#231d10" stroke="#8a6f33"/>
+  <text x="850" y="212" fill="#f0c46a" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">3 初始化 §5.5</text>
+  <text x="850" y="250" fill="#f5e6c2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">执行类构造器 &lt;clinit&gt;()</text>
+  <text x="850" y="280" fill="#f5e6c2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">静态语句块 + 静态字段赋值合并</text>
+  <text x="850" y="310" fill="#f5e6c2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">父类先于子类，接口不要求先初始化</text>
+  <text x="850" y="342" fill="#a8945f" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">多线程同时触发时加锁，保证只执行一次</text>
+  <text x="850" y="370" fill="#a8945f" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">阻塞式：一个线程卡在 &lt;clinit&gt; 会连带卡住别人</text>
+  <text x="850" y="402" fill="#a8945f" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">顺序按源码出现顺序，不能靠声明位置推断</text>
+  <text x="80" y="530" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">触发初始化的六种情况：new / 读写静态字段 / 调用静态方法 / 反射 / 初始化子类 / 作为启动主类</text>
+  <text x="80" y="562" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">不触发的情况：通过子类引用父类静态字段、定义数组、引用编译期常量、Class 字面量</text>
+  <text x="80" y="594" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">判断口诀：看"是否真正用到了这个类自己的初始化逻辑"，而不只看有没有写类名</text>
+  <text x="80" y="668" fill="#4a6d69" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">依据：JVMS SE 17 §5.3–§5.5 原文｜自绘</text>
+</svg>

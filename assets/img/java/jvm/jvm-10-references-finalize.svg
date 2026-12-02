@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070f18"/><stop offset="1" stop-color="#0c1822"/></linearGradient></defs>
+<rect width="1280" height="720" fill="url(#g)"/>
+<text x="80" y="92" fill="#e6f4f1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="40" font-weight="700">四种引用：强度不同，回收时机不同</text>
+<text x="80" y="130" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="19">从强到弱一条线，ReferenceQueue 是"死讯"通道</text>
+<rect x="80" y="170" width="1120" height="120" rx="12" fill="#0b2429" stroke="#2a7d76"/>
+<rect x="100" y="196" width="245" height="70" rx="8" fill="#1b3a3f" stroke="#2a7d76"/>
+<text x="116" y="222" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">强引用 Strong</text>
+<text x="116" y="246" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12">普通赋值；永不回收（导致 OOM 的常客）</text>
+<rect x="355" y="196" width="245" height="70" rx="8" fill="#1b3a3f" stroke="#2a7d76"/>
+<text x="371" y="222" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">软引用 Soft</text>
+<text x="371" y="246" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12">OOM 之前才清；适合缓存</text>
+<rect x="610" y="196" width="245" height="70" rx="8" fill="#1b3a3f" stroke="#2a7d76"/>
+<text x="626" y="222" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">弱引用 Weak</text>
+<text x="626" y="246" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12">下次 GC 必清；ThreadLocal 的 key</text>
+<rect x="865" y="196" width="245" height="70" rx="8" fill="#1b3a3f" stroke="#2a7d76"/>
+<text x="881" y="222" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">虚引用 Phantom</text>
+<text x="881" y="246" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12">get 永远 null；只为收尾通知</text>
+<rect x="80" y="320" width="540" height="250" rx="12" fill="#12241d" stroke="#3f8f6f"/>
+<text x="100" y="352" fill="#8fe0be" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16" font-weight="700">ReferenceQueue 怎么用</text>
+<text x="100" y="390" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">构造引用时传入队列；对象被清除后入队</text>
+<text x="100" y="422" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">后台线程 poll() 取出，做清理动作</text>
+<text x="100" y="454" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">用于监控"某个对象什么时候真死了"</text>
+<text x="100" y="500" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">弱引用只关联对象与被引用对象，不影响可达性判定</text>
+<text x="100" y="528" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">软引用在内存紧张时清，回收时机由实现决定</text>
+<rect x="650" y="320" width="550" height="250" rx="12" fill="#231d10" stroke="#8a6f33"/>
+<text x="670" y="352" fill="#f0c46a" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16" font-weight="700">finalize：已被判死刑的机制</text>
+<text x="670" y="390" fill="#f5e6c2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">Java 9 起标记 @Deprecated</text>
+<text x="670" y="422" fill="#f5e6c2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">Java 18 起 @Deprecated(forRemoval=true)（JEP 421）</text>
+<text x="670" y="454" fill="#f5e6c2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">执行时机不确定，可能不执行</text>
+<text x="670" y="500" fill="#a8945f" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">用 try-with-resources 或 Cleaner 替代</text>
+<text x="670" y="528" fill="#a8945f" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">Cleaner 用 PhantomReference + 队列实现，可预测</text>
+<text x="80" y="620" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">一句话：强引用决定"活多久"，软/弱/虚引用决定"怎么知道它死了"</text>
+<text x="80" y="686" fill="#4a6d69" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">依据：java.lang.ref 包说明、Object.finalize 与 JEP 421｜自绘</text>
+</svg>

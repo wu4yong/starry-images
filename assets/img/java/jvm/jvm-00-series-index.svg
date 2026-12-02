@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070f18"/><stop offset="1" stop-color="#0c1822"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#g)"/>
+  <text x="80" y="92" fill="#e6f4f1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="40" font-weight="700">JVM 系列 11 讲：从数据区到编译器</text>
+  <text x="80" y="130" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20">四个模块：运行时与执行 → 类加载 → 垃圾收集 → 诊断与编译</text>
+  <rect x="80" y="180" width="270" height="330" rx="12" fill="#0b2429" stroke="#2a7d76"/>
+  <text x="100" y="214" fill="#2fd6c0" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">M1 运行时与执行</text>
+  <text x="100" y="242" fill="#8fb0bd" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">3 讲 · JVMS §2.3 §2.5 §2.6</text>
+  <text x="100" y="286" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">01 运行时数据区</text>
+  <text x="100" y="314" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">02 栈帧与字节码执行</text>
+  <text x="100" y="342" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">03 对象布局与分配</text>
+  <text x="100" y="392" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">先把"东西放在哪、</text>
+  <text x="100" y="414" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">怎么被创建"讲清楚</text>
+  <rect x="370" y="180" width="270" height="330" rx="12" fill="#12241d" stroke="#3f8f6f"/>
+  <text x="390" y="214" fill="#8fe0be" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">M2 类加载</text>
+  <text x="390" y="242" fill="#8fb0bd" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">2 讲 · JVMS §5 + javadoc</text>
+  <text x="390" y="286" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">04 类加载三阶段</text>
+  <text x="390" y="314" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">05 加载器与双亲委派</text>
+  <text x="390" y="392" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">加载 → 链接 → 初始化，</text>
+  <text x="390" y="414" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">触发条件逐条对照</text>
+  <rect x="660" y="180" width="270" height="330" rx="12" fill="#231d10" stroke="#8a6f33"/>
+  <text x="680" y="214" fill="#f0c46a" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">M3 垃圾收集</text>
+  <text x="680" y="242" fill="#8b7a55" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">3 讲 · 调优指南 + JEP</text>
+  <text x="680" y="286" fill="#f5e6c2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">06 可达性与分代</text>
+  <text x="680" y="314" fill="#f5e6c2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">07 G1 收集器</text>
+  <text x="680" y="342" fill="#f5e6c2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">08 ZGC 与 Shenandoah</text>
+  <text x="680" y="392" fill="#a8945f" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">回收器讲"怎么判活、</text>
+  <text x="680" y="414" fill="#a8945f" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">怎么并发、怎么控停顿"</text>
+  <rect x="950" y="180" width="250" height="330" rx="12" fill="#131118" stroke="#7a6bd0" stroke-opacity="0.5"/>
+  <text x="970" y="214" fill="#b3a8f0" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">M4 诊断与编译</text>
+  <text x="970" y="242" fill="#7f76a8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">3 讲 · 工具与 HotSpot</text>
+  <text x="970" y="286" fill="#d5d0ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">09 参数与 OOM 诊断</text>
+  <text x="970" y="314" fill="#d5d0ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">10 引用类型与 finalize</text>
+  <text x="970" y="342" fill="#d5d0ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">11 JIT 与编译优化</text>
+  <text x="970" y="392" fill="#9a92c0" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">线上排查与性能，</text>
+  <text x="970" y="414" fill="#9a92c0" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">靠这两类知识闭环</text>
+  <text x="80" y="562" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">阅读口径：先读规范（JVMS / JLS / javadoc），再读实现（HotSpot 文档），两者必须分开标注</text>
+  <text x="80" y="594" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">M1 是地基：对象放哪、帧怎么执行，后面讲类加载与 GC 都要用；M3 可独立成路线</text>
+  <text x="80" y="626" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">M4 面向线上：参数语义、OOM 定位、JIT 行为，三条都是排查工具链的一部分</text>
+  <text x="80" y="668" fill="#4a6d69" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">依据：JVMS SE 17、HotSpot GC 调优指南、JEP 原文｜自绘</text>
+</svg>

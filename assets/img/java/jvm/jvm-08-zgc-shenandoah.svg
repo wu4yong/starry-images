@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs><linearGradient id="g9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070f18"/><stop offset="1" stop-color="#0c1822"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#g9)"/>
+  <text x="80" y="92" fill="#e6f4f1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="40" font-weight="700">ZGC：把停顿压进毫秒级</text>
+  <text x="80" y="130" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20">染色指针 + 读屏障，让标记、转移、重定位都能并发做</text>
+  <rect x="80" y="180" width="560" height="280" rx="12" fill="#0b2429" stroke="#2a7d76"/>
+  <text x="100" y="212" fill="#2fd6c0" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16" font-weight="700">64 位引用里的元数据位</text>
+  <rect x="100" y="234" width="520" height="46" rx="8" fill="#12242b" stroke="#2a7d76"/>
+  <text x="112" y="264" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">对象地址（低位对齐后腾出若干位）</text>
+  <text x="100" y="316" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">Marked0 / Marked1：两个标记位轮换，区分本轮标记</text>
+  <text x="100" y="348" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">Remapped：指向已转移后的新地址</text>
+  <text x="100" y="380" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">Finalizable：只被 finalizer 可见，不复活</text>
+  <text x="100" y="422" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">好处：不用在对象头里改标记，访存时顺便读状态</text>
+  <rect x="670" y="180" width="540" height="280" rx="12" fill="#12241d" stroke="#3f8f6f"/>
+  <text x="690" y="212" fill="#8fe0be" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16" font-weight="700">并发阶段与成本</text>
+  <text x="690" y="252" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">并发标记 → 并发转移（对象搬家）→ 并发重映射</text>
+  <text x="690" y="292" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">读屏障：每次读取引用都检查是否需要修正</text>
+  <text x="690" y="332" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">代价是应用线程变慢一点（吞吐下降）</text>
+  <text x="690" y="360" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">换来的是停顿基本不随堆大小增长</text>
+  <text x="690" y="400" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">Shenandoah 用的是 Brooks 转发指针 + 读写屏障</text>
+  <text x="690" y="428" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">两者目标一样：低停顿；实现路径不同</text>
+  <text x="80" y="514" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">转正时间线：Shenandoah 12（JEP 189），ZGC 15（JEP 377），分代 ZGC 21（JEP 439）</text>
+  <text x="80" y="546" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">17 上的 ZGC 仍是单代；要到 21 才有分代版本，年轻代回收效率明显提升</text>
+  <text x="80" y="578" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">选型口径：堆大、停顿敏感（≥ 数百 GB、要求个位数毫秒）才值得付吞吐代价</text>
+  <text x="80" y="668" fill="#4a6d69" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">依据：JEP 377 / JEP 439 与 ZGC 官方文档｜自绘</text>
+</svg>

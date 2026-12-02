@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs><linearGradient id="g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070f18"/><stop offset="1" stop-color="#0c1822"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#g6)"/>
+  <text x="80" y="92" fill="#e6f4f1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="40" font-weight="700">双亲委派：一条向上的委托链</text>
+  <text x="80" y="130" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20">ClassLoader.loadClass 的默认实现：先问父亲，父无子才自己找</text>
+  <rect x="440" y="180" width="400" height="70" rx="10" fill="#0b2429" stroke="#2a7d76"/>
+  <text x="460" y="208" fill="#2fd6c0" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15" font-weight="700">Bootstrap（启动类加载器）</text>
+  <text x="460" y="232" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12">加载 java.base 等核心模块，Java 里取到的是 null</text>
+  <rect x="440" y="280" width="400" height="70" rx="10" fill="#12241d" stroke="#3f8f6f"/>
+  <text x="460" y="308" fill="#8fe0be" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15" font-weight="700">Platform（平台类加载器，Java 9+）</text>
+  <text x="460" y="332" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12">JDK 8 的 Extension 扩展加载器改名而来</text>
+  <rect x="440" y="380" width="400" height="70" rx="10" fill="#231d10" stroke="#8a6f33"/>
+  <text x="460" y="408" fill="#f0c46a" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15" font-weight="700">Application（应用类加载器）</text>
+  <text x="460" y="432" fill="#a8945f" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12">加载 classpath / 模块路径上的应用类</text>
+  <text x="440" y="500" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">↑ 每次 findClass 失败就向 parent 请求，直到 Bootstrap</text>
+  <text x="80" y="552" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">好处：核心类不会被应用自己塞的同名类顶掉，类的唯一性与安全性靠这条链维持</text>
+  <text x="80" y="584" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">例外：SPI 用线程上下文加载器反向找实现；Tomcat 每个 Web 应用一个加载器；OSGi 走网状</text>
+  <text x="80" y="616" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">"双亲委派"是 loadClass 的约定俗成实现，不是 JVMS 强制；重写 loadClass 就能绕过</text>
+  <text x="80" y="668" fill="#4a6d69" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">依据：java.lang.ClassLoader javadoc 与 Java 9 模块系统文档｜自绘</text>
+</svg>

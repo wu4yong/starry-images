@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs><linearGradient id="g8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070f18"/><stop offset="1" stop-color="#0c1822"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#g8)"/>
+  <text x="80" y="92" fill="#e6f4f1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="40" font-weight="700">G1：把堆切成等大的 Region</text>
+  <text x="80" y="130" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20">不再要求连续，回收单位从"整代"变成"若干个 Region"</text>
+  <rect x="80" y="170" width="620" height="300" rx="12" fill="#0b2429" stroke="#2a7d76"/>
+  <text x="100" y="202" fill="#2fd6c0" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16" font-weight="700">堆结构（示意，每格一个 Region）</text>
+  <g fill="#16323a" stroke="#2a7d76">
+    <rect x="104" y="224" width="66" height="42"/><rect x="176" y="224" width="66" height="42"/><rect x="248" y="224" width="66" height="42"/><rect x="320" y="224" width="66" height="42"/><rect x="392" y="224" width="66" height="42"/><rect x="464" y="224" width="66" height="42"/><rect x="536" y="224" width="66" height="42"/><rect x="608" y="224" width="66" height="42"/>
+    <rect x="104" y="272" width="66" height="42"/><rect x="176" y="272" width="66" height="42"/><rect x="248" y="272" width="66" height="42"/><rect x="320" y="272" width="66" height="42"/><rect x="392" y="272" width="66" height="42"/><rect x="464" y="272" width="66" height="42"/><rect x="536" y="272" width="66" height="42"/><rect x="608" y="272" width="66" height="42"/>
+    <rect x="104" y="320" width="66" height="42"/><rect x="176" y="320" width="66" height="42"/><rect x="248" y="320" width="66" height="42"/><rect x="320" y="320" width="66" height="42"/><rect x="392" y="320" width="66" height="42"/><rect x="464" y="320" width="66" height="42"/><rect x="536" y="320" width="66" height="42"/><rect x="608" y="320" width="66" height="42"/>
+  </g>
+  <rect x="104" y="224" width="66" height="42" fill="#1b5c4d"/>
+  <rect x="248" y="320" width="66" height="42" fill="#8a6f33"/>
+  <rect x="464" y="224" width="66" height="42" fill="#1b5c4d"/>
+  <text x="110" y="248" fill="#8fe0be" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="11">Eden</text>
+  <text x="254" y="344" fill="#f0c46a" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="11">Old</text>
+  <text x="470" y="248" fill="#8fe0be" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="11">Surv</text>
+  <text x="100" y="392" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">Region 大小固定（1–32 MB，2 的幂），角色动态变化</text>
+  <text x="100" y="420" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">超过半个 Region 的对象进 Humongous 区</text>
+  <text x="100" y="448" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">逻辑上仍有分代：Young / Old，但不是物理连续</text>
+  <rect x="730" y="170" width="480" height="300" rx="12" fill="#12241d" stroke="#3f8f6f"/>
+  <text x="750" y="202" fill="#8fe0be" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16" font-weight="700">一次 Young GC 的流程</text>
+  <text x="750" y="242" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">1. 初始标记（StW，扫根，很快）</text>
+  <text x="750" y="272" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">2. 根区域扫描（并发）</text>
+  <text x="750" y="302" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">3. 并发标记（SATB 快照，不追新引用）</text>
+  <text x="750" y="332" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">4. 最终标记（StW，处理剩余 SATB 缓冲）</text>
+  <text x="750" y="362" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">5. 筛选回收（按回收价值排序 Region）</text>
+  <text x="750" y="404" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">混合回收（Mixed GC）会连带回收部分老年代 Region</text>
+  <text x="750" y="432" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">预测模型按 -XX:MaxGCPauseMillis 估算能收几个</text>
+  <text x="80" y="522" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">默认收集器：Java 9 起 G1 成为服务端默认；Java 8 默认仍是 Parallel Scavenge + Parallel Old</text>
+  <text x="80" y="554" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">停顿目标不是硬保证：它会用吞吐换停顿，目标定太低会频繁 YGC、反而更慢</text>
+  <text x="80" y="586" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">记忆集（RSet）按 Region 记录"谁指向我"，避免每次回收都扫全堆</text>
+  <text x="80" y="668" fill="#4a6d69" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">依据：HotSpot GC 调优指南 G1 章｜自绘</text>
+</svg>

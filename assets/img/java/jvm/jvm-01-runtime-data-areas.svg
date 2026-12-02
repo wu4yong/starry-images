@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070f18"/><stop offset="1" stop-color="#0c1822"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#g2)"/>
+  <text x="80" y="92" fill="#e6f4f1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="40" font-weight="700">运行时数据区：三私有、两共享</text>
+  <text x="80" y="130" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20">JVMS §2.5 划分的六块区域，以及各自的溢出错误</text>
+  <rect x="80" y="170" width="520" height="380" rx="12" fill="#0b2429" stroke="#2a7d76"/>
+  <text x="100" y="204" fill="#2fd6c0" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="18" font-weight="700">线程私有（每个线程一份）</text>
+  <text x="100" y="248" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">pc 寄存器 · 当前指令地址</text>
+  <text x="120" y="274" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">native 方法执行时值为 undefined</text>
+  <text x="100" y="312" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">Java 虚拟机栈 · 栈帧序列</text>
+  <text x="120" y="338" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">溢出：StackOverflowError / OutOfMemoryError</text>
+  <text x="100" y="376" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">本地方法栈 · native 调用</text>
+  <text x="120" y="402" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">实现可合并进 Java 栈，规范未强制分离</text>
+  <text x="100" y="452" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">三块区域随线程创建而建、随线程结束而销毁</text>
+  <text x="100" y="480" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">空间不足时抛 OutOfMemoryError，规范原文措辞</text>
+  <text x="100" y="508" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">是 "may throw"，是否发生由实现决定</text>
+  <rect x="640" y="170" width="560" height="380" rx="12" fill="#12241d" stroke="#3f8f6f"/>
+  <text x="660" y="204" fill="#8fe0be" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="18" font-weight="700">所有线程共享</text>
+  <text x="660" y="248" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">堆（heap）· 对象与数组的分配区</text>
+  <text x="680" y="274" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">由 GC 回收；规范未规定具体回收算法</text>
+  <text x="660" y="312" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">方法区 · 每类结构（字段、方法、字节码）</text>
+  <text x="680" y="338" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">逻辑上是堆的一部分，是否 GC 由实现决定</text>
+  <text x="660" y="376" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">运行时常量池 · 方法区的一部分</text>
+  <text x="680" y="402" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">类/接口的符号引用与字面量，加载时创建</text>
+  <text x="660" y="452" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">Java 8 起 HotSpot 用元空间实现方法区（本地内存）</text>
+  <text x="660" y="480" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">这是实现选择，不是 JVMS 要求（工程结论）</text>
+  <text x="660" y="508" fill="#8fc0ad" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">"永久代"只是 JDK 7 及以前 HotSpot 的旧实现</text>
+  <text x="80" y="612" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">记住分工：私有区管"执行"，共享区管"数据"；私有区溢出多为 StackOverflowError，共享区多为 OOM</text>
+  <text x="80" y="668" fill="#4a6d69" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">依据：JVMS SE 17 §2.5 各小节原文｜自绘</text>
+</svg>

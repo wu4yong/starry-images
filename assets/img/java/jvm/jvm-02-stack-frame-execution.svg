@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070f18"/><stop offset="1" stop-color="#0c1822"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#g3)"/>
+  <text x="80" y="92" fill="#e6f4f1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="40" font-weight="700">栈帧：一次方法调用的全部家当</text>
+  <text x="80" y="130" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20">JVMS §2.6 规定的四个部分，编译期就确定了大小</text>
+  <rect x="80" y="180" width="1120" height="300" rx="12" fill="#0b2429" stroke="#2a7d76"/>
+  <rect x="100" y="210" width="250" height="240" rx="10" fill="#12242b" stroke="#2a7d76"/>
+  <text x="118" y="240" fill="#2fd6c0" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15" font-weight="700">局部变量表</text>
+  <text x="118" y="270" fill="#9fc0c8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">以槽（slot）为单位</text>
+  <text x="118" y="296" fill="#9fc0c8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">long / double 占两槽</text>
+  <text x="118" y="322" fill="#9fc0c8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">0 号槽：实例方法放 this</text>
+  <text x="118" y="348" fill="#9fc0c8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">容量 max_locals，编译期定</text>
+  <text x="118" y="390" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">不是"变量表"，是数组</text>
+  <text x="118" y="412" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">槽位可复用，作用域失效即归还</text>
+  <rect x="370" y="210" width="250" height="240" rx="10" fill="#12242b" stroke="#2a7d76"/>
+  <text x="388" y="240" fill="#2fd6c0" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15" font-weight="700">操作数栈</text>
+  <text x="388" y="270" fill="#9fc0c8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">后进先出的求值栈</text>
+  <text x="388" y="296" fill="#9fc0c8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">深度 max_stack，编译期定</text>
+  <text x="388" y="322" fill="#9fc0c8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">iload / istore 就是搬数据</text>
+  <text x="388" y="348" fill="#9fc0c8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">iadd / imul 从这里取操作数</text>
+  <text x="388" y="390" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">指令集是"栈式"的</text>
+  <text x="388" y="412" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">不依赖寄存器数量</text>
+  <rect x="640" y="210" width="250" height="240" rx="10" fill="#12242b" stroke="#2a7d76"/>
+  <text x="658" y="240" fill="#2fd6c0" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15" font-weight="700">动态链接</text>
+  <text x="658" y="270" fill="#9fc0c8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">指向运行时常量池的引用</text>
+  <text x="658" y="296" fill="#9fc0c8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">方法内的符号引用在此解析</text>
+  <text x="658" y="322" fill="#9fc0c8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">解析结果可缓存</text>
+  <text x="658" y="348" fill="#9fc0c8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">invokedynamic 走调用点</text>
+  <text x="658" y="390" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">"动态"指运行时解析</text>
+  <text x="658" y="412" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">不是指方法体可变</text>
+  <rect x="910" y="210" width="270" height="240" rx="10" fill="#12242b" stroke="#2a7d76"/>
+  <text x="928" y="240" fill="#2fd6c0" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15" font-weight="700">方法返回地址</text>
+  <text x="928" y="270" fill="#9fc0c8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">正常返回：调用者的下一条指令</text>
+  <text x="928" y="296" fill="#9fc0c8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">异常返回：靠异常表定位处理器</text>
+  <text x="928" y="322" fill="#9fc0c8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">帧随返回弹出，栈帧即销毁</text>
+  <text x="928" y="348" fill="#9fc0c8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">返回值经操作数栈交回</text>
+  <text x="928" y="390" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">调用链深 → 栈满 → SOE</text>
+  <text x="928" y="412" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">递归本身不一定溢出</text>
+  <text x="80" y="540" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">五条调用指令：invokestatic / invokespecial / invokevirtual / invokeinterface / invokedynamic</text>
+  <text x="80" y="572" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">前两条在解析后可直接定位，后三条要按接收者实际类型分派（虚方法分派）</text>
+  <text x="80" y="604" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">栈帧大小 = max_locals + max_stack，在编译期算好写进 Code 属性，运行期不再变</text>
+  <text x="80" y="668" fill="#4a6d69" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">依据：JVMS SE 17 §2.6 与 §6.5 指令集｜自绘</text>
+</svg>
