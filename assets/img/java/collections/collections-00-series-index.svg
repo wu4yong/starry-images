@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs><linearGradient id="b0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070f18"/><stop offset="1" stop-color="#0c1822"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#b0)"/>
+  <g stroke="#14b8a6" stroke-opacity="0.12"><path d="M0 112 H1280"/><path d="M0 620 H1280"/></g>
+  <text x="80" y="88" fill="#e6f4f1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="40" font-weight="700">集合系列 11 讲：从契约到并发</text>
+  <text x="80" y="126" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20">四个模块：框架底座 → 线性容器 → 哈希与集合 → 只读与并发</text>
+
+  <rect x="80" y="170" width="260" height="300" rx="12" fill="#0b2429" stroke="#2a7d76"/>
+  <text x="100" y="202" fill="#2fd6c0" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">M1 框架底座</text>
+  <text x="100" y="230" fill="#8fb0bd" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">1 讲</text>
+  <text x="100" y="270" fill="#d3e6ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">01 框架总览与契约</text>
+  <text x="100" y="300" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">两条主线 · 接口树</text>
+  <text x="100" y="324" fill="#7fa7a1" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13">复杂度三层级 · 视图非副本</text>
+
+  <rect x="360" y="170" width="260" height="300" rx="12" fill="#12241d" stroke="#3f8f6f"/>
+  <text x="380" y="202" fill="#8fe0be" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">M2 线性容器</text>
+  <text x="380" y="230" fill="#8fb0bd" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">3 讲</text>
+  <text x="380" y="270" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">02 ArrayList</text>
+  <text x="380" y="298" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">03 LinkedList 与 ArrayDeque</text>
+  <text x="380" y="326" fill="#d6f0e6" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">04 迭代器与 fail-fast</text>
+
+  <rect x="640" y="170" width="280" height="300" rx="12" fill="#231d10" stroke="#8a6f33"/>
+  <text x="660" y="202" fill="#f0c46a" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">M3 哈希与集合</text>
+  <text x="660" y="230" fill="#8b7a55" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">4 讲</text>
+  <text x="660" y="270" fill="#f5e6c2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">05 HashMap 定位与扩容</text>
+  <text x="660" y="298" fill="#f5e6c2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">06 树化与红黑树</text>
+  <text x="660" y="326" fill="#f5e6c2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">07 Set 三兄弟</text>
+  <text x="660" y="354" fill="#f5e6c2" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">08 TreeMap 与有序集合</text>
+
+  <rect x="940" y="170" width="260" height="300" rx="12" fill="#131118" stroke="#7a6bd0" stroke-opacity="0.5"/>
+  <text x="960" y="202" fill="#b3a8f0" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700">M4 只读与并发</text>
+  <text x="960" y="230" fill="#7f76a8" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">3 讲</text>
+  <text x="960" y="270" fill="#d5d0ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">09 不可变集合与视图</text>
+  <text x="960" y="298" fill="#d5d0ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">10 ConcurrentHashMap</text>
+  <text x="960" y="326" fill="#d5d0ee" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">11 COW 与阻塞队列</text>
+
+  <text x="80" y="520" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">阅读口径：先契约后实现——每篇开头给官方承诺，再讲某个实现类怎么兑现，不把实现细节当规范</text>
+  <text x="80" y="548" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">M1 是地基：接口树、复杂度口径与视图语义，后面十讲都在用；跳读会让术语前后对不上</text>
+  <text x="80" y="576" fill="#7ba9a3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">M3 与 M4 可插读：哈希桶与并发容器各自独立，但都依赖 M1 的接口契约</text>
+
+  <text x="80" y="668" fill="#4a6d69" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">依据：Java SE 17 java.util 包与各类文档目录｜自绘</text>
+</svg>
