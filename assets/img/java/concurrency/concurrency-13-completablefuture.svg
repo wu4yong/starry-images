@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, Noto Sans SC, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset="1" stop-color="#12101f"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <text x="64" y="72" fill="#7dd3fc" font-size="19" letter-spacing="3">COMPLETABLEFUTURE / COMPOSITION</text>
+  <text x="64" y="140" fill="#e2e8f0" font-size="40" font-weight="700">三种组合形态：串行、并行、听牌</text>
+  <text x="64" y="200" fill="#7dd3fc" font-size="18" font-weight="700">串行：thenApply / thenCompose</text>
+  <rect x="64" y="216" width="180" height="70" rx="10" fill="#0e1b33" stroke="#38bdf8"/>
+  <text x="84" y="258" fill="#e2e8f0" font-size="16">A 完成</text>
+  <rect x="288" y="216" width="200" height="70" rx="10" fill="#0e1b33" stroke="#38bdf8"/>
+  <text x="308" y="258" fill="#e2e8f0" font-size="16">用 A 结果做 B</text>
+  <rect x="532" y="216" width="180" height="70" rx="10" fill="#0e1b33" stroke="#38bdf8"/>
+  <text x="552" y="258" fill="#e2e8f0" font-size="16">返回 B 结果</text>
+  <g stroke="#38bdf8" stroke-width="2" fill="none">
+    <line x1="246" y1="251" x2="284" y2="251"/><path d="M276 245 l10 6 l-10 6z" fill="#38bdf8"/>
+    <line x1="490" y1="251" x2="528" y2="251"/><path d="M520 245 l10 6 l-10 6z" fill="#38bdf8"/>
+  </g>
+  <text x="716" y="256" fill="#94a3b8" font-size="15">函数返回 future → 用 thenCompose，否则嵌套</text>
+  <text x="64" y="340" fill="#c084fc" font-size="18" font-weight="700">并行：thenCombine / allOf</text>
+  <rect x="64" y="356" width="220" height="66" rx="10" fill="#141026" stroke="#a855f7"/>
+  <text x="84" y="396" fill="#e2e8f0" font-size="15">A = supplyAsync(pool)</text>
+  <rect x="320" y="356" width="220" height="66" rx="10" fill="#141026" stroke="#a855f7"/>
+  <text x="340" y="396" fill="#e2e8f0" font-size="15">B = supplyAsync(pool)</text>
+  <rect x="576" y="356" width="200" height="66" rx="10" fill="#0c1b1a" stroke="#34d399"/>
+  <text x="596" y="396" fill="#e2e8f0" font-size="15">thenCombine 合并</text>
+  <g stroke="#a855f7" stroke-width="2" fill="none">
+    <line x1="286" y1="389" x2="316" y2="389"/><path d="M308 383 l10 6 l-10 6z" fill="#a855f7"/>
+    <line x1="542" y1="389" x2="572" y2="389"/><path d="M564 383 l10 6 l-10 6z" fill="#a855f7"/>
+  </g>
+  <text x="800" y="362" fill="#94a3b8" font-size="15">allOf：全部完成（返回 Void）</text>
+  <text x="800" y="390" fill="#94a3b8" font-size="15">anyOf：任一完成（听牌）</text>
+  <text x="64" y="466" fill="#fbbf24" font-size="18" font-weight="700">异常：沿链传播，跳过普通阶段</text>
+  <g fill="#94a3b8" font-size="16">
+    <text x="64" y="500">exceptionally：只在异常时执行，给兜底值</text>
+    <text x="64" y="532">handle：成败都执行，可转成正常值</text>
+    <text x="64" y="564">whenComplete：只做副作用记录，不改变结果</text>
+  </g>
+  <rect x="560" y="466" width="656" height="160" rx="12" fill="#231a0c" stroke="#fbbf24" stroke-width="2"/>
+  <text x="584" y="502" fill="#fbbf24" font-size="18" font-weight="700">默认线程池陷阱</text>
+  <text x="584" y="536" fill="#e2e8f0" font-size="16">带 Async 不传 Executor → ForkJoinPool.commonPool()</text>
+  <text x="584" y="568" fill="#e2e8f0" font-size="16">commonPool 并行度 = 核数 - 1，全 JVM 共享</text>
+  <text x="584" y="600" fill="#f87171" font-size="16">把阻塞任务丢进去会拖慢所有默认异步任务</text>
+  <text x="64" y="650" fill="#e2e8f0" font-size="16">超时：Java 9+ 用 orTimeout / completeOnTimeout；Java 8 只能 get(timeout) 兜底</text>
+  <text x="64" y="692" fill="#64748b" font-size="15">依据 CompletableFuture javadoc｜自绘</text>
+</svg>

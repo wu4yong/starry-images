@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, Noto Sans SC, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset="1" stop-color="#111026"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <text x="64" y="72" fill="#7dd3fc" font-size="19" letter-spacing="3">JMM / HAPPENS-BEFORE</text>
+  <text x="64" y="140" fill="#e2e8f0" font-size="40" font-weight="700">可见性来自 hb 边，不来自「睡一会儿」</text>
+  <text x="64" y="196" fill="#7dd3fc" font-size="18">线程 A</text>
+  <rect x="150" y="170" width="180" height="66" rx="10" fill="#0e1b33" stroke="#38bdf8"/>
+  <text x="170" y="210" fill="#e2e8f0" font-size="17">x = 1（普通写）</text>
+  <rect x="380" y="170" width="180" height="66" rx="10" fill="#141026" stroke="#a855f7"/>
+  <text x="400" y="210" fill="#e2e8f0" font-size="17">unlock / volatile 写</text>
+  <text x="64" y="316" fill="#34d399" font-size="18">线程 B</text>
+  <rect x="380" y="290" width="180" height="66" rx="10" fill="#141026" stroke="#a855f7"/>
+  <text x="400" y="330" fill="#e2e8f0" font-size="17">lock / volatile 读</text>
+  <rect x="620" y="290" width="180" height="66" rx="10" fill="#0c1b1a" stroke="#34d399"/>
+  <text x="640" y="330" fill="#e2e8f0" font-size="17">读到 x = 1</text>
+  <g stroke="#38bdf8" stroke-width="2" fill="none">
+    <line x1="330" y1="203" x2="376" y2="203"/><path d="M368 197 l10 6 l-10 6z" fill="#38bdf8"/>
+    <line x1="470" y1="236" x2="470" y2="286"/><path d="M464 276 l6 10 l6 -10z" fill="#38bdf8"/>
+    <line x1="560" y1="323" x2="616" y2="323"/><path d="M608 317 l10 6 l-10 6z" fill="#38bdf8"/>
+  </g>
+  <text x="486" y="268" fill="#fbbf24" font-size="15">hb（释放 → 获取）</text>
+  <text x="64" y="420" fill="#e2e8f0" font-size="20" font-weight="700">四条常用规则</text>
+  <g fill="#94a3b8" font-size="17">
+    <text x="64" y="462">1 程序次序：同一线程内，前面的操作 hb 后面的操作</text>
+    <text x="64" y="494">2 监视器锁：解锁 hb 后续对同一把锁的加锁</text>
+    <text x="64" y="526">3 volatile：对同一变量的写 hb 后续读</text>
+    <text x="64" y="558">4 线程启动/终止：start() hb 线程体；线程体 hb join() 返回</text>
+  </g>
+  <rect x="700" y="420" width="524" height="180" rx="12" fill="#231a0c" stroke="#fbbf24" stroke-width="2"/>
+  <text x="724" y="456" fill="#fbbf24" font-size="18" font-weight="700">volatile 与 synchronized 的分工</text>
+  <text x="724" y="492" fill="#e2e8f0" font-size="16">volatile：可见性 + 禁止重排，不保证原子</text>
+  <text x="724" y="522" fill="#e2e8f0" font-size="16">synchronized：互斥（原子）+ 锁边界可见性</text>
+  <text x="724" y="556" fill="#f87171" font-size="16">count++ 用 volatile 依然会丢更新</text>
+  <text x="724" y="586" fill="#64748b" font-size="15">存在数据竞争时，结果是「允许的任意值」</text>
+  <text x="64" y="682" fill="#64748b" font-size="15">依据 JLS SE 17 §17.4 / §17.4.5｜自绘</text>
+</svg>

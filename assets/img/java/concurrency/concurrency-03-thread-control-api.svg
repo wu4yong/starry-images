@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, Noto Sans SC, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset="1" stop-color="#101426"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <text x="64" y="72" fill="#7dd3fc" font-size="19" letter-spacing="3">THREAD CONTROL API</text>
+  <text x="64" y="140" fill="#e2e8f0" font-size="40" font-weight="700">五个方法，五条不同边界</text>
+  <g>
+    <rect x="64" y="200" width="560" height="128" rx="12" fill="#0e1b33" stroke="#38bdf8" stroke-width="2"/>
+    <text x="88" y="242" fill="#7dd3fc" font-size="20" font-weight="700">sleep(ms)</text>
+    <text x="88" y="276" fill="#e2e8f0" font-size="17">TIMED_WAITING，不释放监视器锁</text>
+    <text x="88" y="306" fill="#f87171" font-size="16">可被中断：抛 InterruptedException</text>
+    <rect x="64" y="348" width="560" height="128" rx="12" fill="#0e1b33" stroke="#38bdf8" stroke-width="2"/>
+    <text x="88" y="390" fill="#7dd3fc" font-size="20" font-weight="700">yield()</text>
+    <text x="88" y="424" fill="#e2e8f0" font-size="17">仍是 RUNNABLE，只是给调度器提示</text>
+    <text x="88" y="454" fill="#94a3b8" font-size="16">调度器可以忽略，不能用来保证顺序</text>
+    <rect x="64" y="496" width="560" height="128" rx="12" fill="#0e1b33" stroke="#38bdf8" stroke-width="2"/>
+    <text x="88" y="538" fill="#7dd3fc" font-size="20" font-weight="700">join() / join(timeout)</text>
+    <text x="88" y="572" fill="#e2e8f0" font-size="17">WAITING，等目标线程终止</text>
+    <text x="88" y="602" fill="#94a3b8" font-size="16">内部循环 isAlive() + wait，可被中断</text>
+  </g>
+  <g>
+    <rect x="664" y="200" width="560" height="128" rx="12" fill="#141026" stroke="#a855f7" stroke-width="2"/>
+    <text x="688" y="242" fill="#c084fc" font-size="20" font-weight="700">interrupt()</text>
+    <text x="688" y="276" fill="#e2e8f0" font-size="17">协作式：设标记 + 唤醒可中断等待</text>
+    <text x="688" y="306" fill="#fbbf24" font-size="16">不是强杀；stop() 已弃用</text>
+    <rect x="664" y="348" width="560" height="128" rx="12" fill="#141026" stroke="#a855f7" stroke-width="2"/>
+    <text x="688" y="390" fill="#c084fc" font-size="20" font-weight="700">setDaemon(true)</text>
+    <text x="688" y="424" fill="#e2e8f0" font-size="17">守护线程不阻止 JVM 退出</text>
+    <text x="688" y="454" fill="#94a3b8" font-size="16">必须在 start() 前设置，否则 IllegalThreadState</text>
+    <rect x="664" y="496" width="560" height="128" rx="12" fill="#0c1b1a" stroke="#34d399" stroke-width="2"/>
+    <text x="688" y="538" fill="#34d399" font-size="20" font-weight="700">wait / notify（对照）</text>
+    <text x="688" y="572" fill="#e2e8f0" font-size="17">释放锁、属于对象、需要他人通知</text>
+    <text x="688" y="602" fill="#94a3b8" font-size="16">sleep 不释放锁，两者不可互相替代</text>
+  </g>
+  <text x="64" y="676" fill="#64748b" font-size="15">catch (InterruptedException) 后恢复标记再退出；空吞中断会让上层取消失效｜依据 Thread javadoc｜自绘</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, Noto Sans SC, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset="1" stop-color="#12101f"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <text x="64" y="72" fill="#7dd3fc" font-size="19" letter-spacing="3">OBJECT.WAIT / NOTIFY</text>
+  <text x="64" y="140" fill="#e2e8f0" font-size="40" font-weight="700">等待集：notify 只搬一个，notifyAll 搬全部</text>
+  <rect x="64" y="190" width="330" height="300" rx="14" fill="#141026" stroke="#a855f7" stroke-width="2"/>
+  <text x="88" y="228" fill="#c084fc" font-size="18" font-weight="700">对象监视器（锁）</text>
+  <text x="88" y="262" fill="#94a3b8" font-size="16">同一时刻只允许一个持有者</text>
+  <rect x="88" y="284" width="282" height="70" rx="8" fill="#1f1636" stroke="#a855f7"/>
+  <text x="104" y="312" fill="#e2e8f0" font-size="16">持有者 T1</text>
+  <text x="104" y="338" fill="#94a3b8" font-size="15">执行临界区，改条件</text>
+  <rect x="88" y="372" width="282" height="96" rx="8" fill="#0e1b33" stroke="#38bdf8"/>
+  <text x="104" y="400" fill="#7dd3fc" font-size="16">入口列表（等锁）</text>
+  <text x="104" y="426" fill="#94a3b8" font-size="15">被 notify 搬回这里，竞争锁</text>
+  <text x="104" y="452" fill="#64748b" font-size="14">拿锁后才从 wait 返回</text>
+  <rect x="470" y="190" width="330" height="300" rx="14" fill="#0c1b1a" stroke="#34d399" stroke-width="2"/>
+  <text x="494" y="228" fill="#34d399" font-size="18" font-weight="700">等待集（wait set）</text>
+  <text x="494" y="262" fill="#94a3b8" font-size="16">调用 wait 后：释放锁 + 进入这里</text>
+  <g fill="#0f2622" stroke="#34d399">
+    <rect x="494" y="284" width="282" height="52" rx="8"/><rect x="494" y="348" width="282" height="52" rx="8"/><rect x="494" y="412" width="282" height="52" rx="8"/>
+  </g>
+  <g fill="#e2e8f0" font-size="15">
+    <text x="512" y="316">T2 等「队列非空」</text><text x="512" y="380">T3 等「队列非空」</text><text x="512" y="444">T4 等「队列非满」</text>
+  </g>
+  <g stroke="#38bdf8" stroke-width="2" fill="none">
+    <line x1="918" y1="240" x2="1040" y2="240"/><path d="M1030 234 l10 6 l-10 6z" fill="#38bdf8"/>
+    <line x1="918" y1="340" x2="1040" y2="340"/><path d="M1030 334 l10 6 l-10 6z" fill="#38bdf8"/>
+    <line x1="918" y1="440" x2="1040" y2="440"/><path d="M1030 434 l10 6 l-10 6z" fill="#38bdf8"/>
+    <line x1="820" y1="240" x2="820" y2="340"/><path d="M814 330 l6 10 l6 -10z" fill="#38bdf8"/>
+    <line x1="820" y1="340" x2="820" y2="440"/><path d="M814 430 l6 10 l6 -10z" fill="#38bdf8"/>
+  </g>
+  <text x="1050" y="246" fill="#7dd3fc" font-size="15">锁被占用</text>
+  <text x="1050" y="346" fill="#7dd3fc" font-size="15">假唤醒</text>
+  <text x="1050" y="446" fill="#7dd3fc" font-size="15">条件再变</text>
+  <text x="64" y="552" fill="#fbbf24" font-size="18">唯一正确写法：条件判断放在 while 里，醒来后重新检查</text>
+  <text x="64" y="588" fill="#e2e8f0" font-size="16">if (cond) wait();  →  可能在不该继续时继续</text>
+  <text x="64" y="620" fill="#e2e8f0" font-size="16">while (!cond) wait();  → 虚假唤醒、竞争、条件再变都能兜住</text>
+  <text x="64" y="652" fill="#f87171" font-size="16">多个等待条件共用一个对象时，notify 可能叫错人 → 用 notifyAll 或分开锁</text>
+  <text x="64" y="692" fill="#64748b" font-size="15">依据 Object.wait / notify javadoc｜自绘</text>
+</svg>

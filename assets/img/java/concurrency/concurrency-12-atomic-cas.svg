@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, Noto Sans SC, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset="1" stop-color="#12101f"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <text x="64" y="72" fill="#7dd3fc" font-size="19" letter-spacing="3">CAS / ATOMIC / ABA</text>
+  <text x="64" y="140" fill="#e2e8f0" font-size="40" font-weight="700">CAS 循环：失败就重来，不挂起线程</text>
+  <rect x="64" y="196" width="200" height="96" rx="12" fill="#0e1b33" stroke="#38bdf8" stroke-width="2"/>
+  <text x="84" y="236" fill="#7dd3fc" font-size="17" font-weight="700">读 old</text>
+  <text x="84" y="268" fill="#94a3b8" font-size="15">volatile 读当前值</text>
+  <rect x="320" y="196" width="200" height="96" rx="12" fill="#141026" stroke="#a855f7" stroke-width="2"/>
+  <text x="340" y="236" fill="#c084fc" font-size="17" font-weight="700">算 new</text>
+  <text x="340" y="268" fill="#94a3b8" font-size="15">new = f(old)</text>
+  <rect x="576" y="196" width="240" height="96" rx="12" fill="#0c1b1a" stroke="#34d399" stroke-width="2"/>
+  <text x="596" y="236" fill="#34d399" font-size="17" font-weight="700">compareAndSet</text>
+  <text x="596" y="268" fill="#94a3b8" font-size="15">old == 当前值才写入</text>
+  <rect x="876" y="196" width="200" height="96" rx="12" fill="#231a0c" stroke="#fbbf24" stroke-width="2"/>
+  <text x="896" y="236" fill="#fbbf24" font-size="17" font-weight="700">成功返回</text>
+  <text x="896" y="268" fill="#94a3b8" font-size="15">失败 → 回到读 old</text>
+  <g stroke="#38bdf8" stroke-width="2" fill="none">
+    <line x1="266" y1="244" x2="316" y2="244"/><path d="M308 238 l10 6 l-10 6z" fill="#38bdf8"/>
+    <line x1="522" y1="244" x2="572" y2="244"/><path d="M564 238 l10 6 l-10 6z" fill="#38bdf8"/>
+    <line x1="818" y1="244" x2="872" y2="244"/><path d="M864 238 l10 6 l-10 6z" fill="#38bdf8"/>
+    <line x1="696" y1="294" x2="696" y2="330" stroke="#f87171"/><line x1="696" y1="330" x2="164" y2="330" stroke="#f87171"/><line x1="164" y1="330" x2="164" y2="296" stroke="#f87171"/>
+    <path d="M158 306 l6 -12 l6 12z" fill="#f87171"/>
+  </g>
+  <text x="704" y="322" fill="#f87171" font-size="15">CAS 失败，重试</text>
+  <text x="64" y="400" fill="#e2e8f0" font-size="20" font-weight="700">CAS 的三大代价</text>
+  <rect x="64" y="420" width="368" height="170" rx="12" fill="#141026" stroke="#a855f7" stroke-width="2"/>
+  <text x="88" y="456" fill="#c084fc" font-size="18" font-weight="700">自旋空转</text>
+  <text x="88" y="490" fill="#94a3b8" font-size="16">高竞争时大量重试烧 CPU</text>
+  <text x="88" y="524" fill="#e2e8f0" font-size="16">缓解：降低共享粒度、LongAdder</text>
+  <rect x="456" y="420" width="368" height="170" rx="12" fill="#231a0c" stroke="#fbbf24" stroke-width="2"/>
+  <text x="480" y="456" fill="#fbbf24" font-size="18" font-weight="700">ABA 问题</text>
+  <text x="480" y="490" fill="#94a3b8" font-size="16">0 → 1 → 0，CAS 误判没变过</text>
+  <text x="480" y="524" fill="#e2e8f0" font-size="16">缓解：AtomicStampedReference</text>
+  <rect x="848" y="420" width="368" height="170" rx="12" fill="#0c1b1a" stroke="#34d399" stroke-width="2"/>
+  <text x="872" y="456" fill="#34d399" font-size="18" font-weight="700">单点热点</text>
+  <text x="872" y="490" fill="#94a3b8" font-size="16">所有线程抢同一缓存行</text>
+  <text x="872" y="524" fill="#e2e8f0" font-size="16">缓解：拆 Cell 条带化（LongAdder）</text>
+  <text x="64" y="650" fill="#f87171" font-size="17">原子类只保护一个变量：check-then-act 仍不是原子的，要用 updateAndGet 或加锁</text>
+  <text x="64" y="692" fill="#64748b" font-size="15">依据 java.util.concurrent.atomic 包说明与 AtomicInteger / LongAdder javadoc｜自绘</text>
+</svg>

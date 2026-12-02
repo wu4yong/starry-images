@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, Noto Sans SC, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset="1" stop-color="#12101f"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <text x="64" y="72" fill="#7dd3fc" font-size="19" letter-spacing="3">AQS / STATE + QUEUE</text>
+  <text x="64" y="140" fill="#e2e8f0" font-size="40" font-weight="700">AQS = 一个 state + 一个等待队列</text>
+  <rect x="64" y="190" width="300" height="150" rx="12" fill="#0e1b33" stroke="#38bdf8" stroke-width="2"/>
+  <text x="88" y="230" fill="#7dd3fc" font-size="18" font-weight="700">state（volatile int）</text>
+  <text x="88" y="266" fill="#e2e8f0" font-size="16">语义由子类定义</text>
+  <text x="88" y="298" fill="#94a3b8" font-size="15">ReentrantLock → 重入次数</text>
+  <text x="88" y="326" fill="#94a3b8" font-size="15">Semaphore → 剩余许可</text>
+  <rect x="404" y="190" width="300" height="150" rx="12" fill="#141026" stroke="#a855f7" stroke-width="2"/>
+  <text x="428" y="230" fill="#c084fc" font-size="18" font-weight="700">FIFO 等待队列</text>
+  <text x="428" y="266" fill="#e2e8f0" font-size="16">Node = 线程 + 等待状态</text>
+  <text x="428" y="298" fill="#94a3b8" font-size="15">acquire 失败 → 入队</text>
+  <text x="428" y="326" fill="#94a3b8" font-size="15">release → unpark 后继</text>
+  <rect x="744" y="190" width="472" height="150" rx="12" fill="#0c1b1a" stroke="#34d399" stroke-width="2"/>
+  <text x="768" y="230" fill="#34d399" font-size="18" font-weight="700">模板方法（子类只实现 tryXXX）</text>
+  <text x="768" y="266" fill="#e2e8f0" font-size="16">独占：tryAcquire / tryRelease</text>
+  <text x="768" y="298" fill="#e2e8f0" font-size="16">共享：tryAcquireShared / tryReleaseShared</text>
+  <text x="768" y="330" fill="#64748b" font-size="15">AQS 管排队与阻塞，子类管 state 语义</text>
+  <text x="64" y="400" fill="#e2e8f0" font-size="20" font-weight="700">acquire 的四步</text>
+  <g fill="#94a3b8" font-size="16">
+    <text x="64" y="440">1 调 tryAcquire：CAS 抢 state（或重入 +1）</text>
+    <text x="64" y="472">2 失败则把当前线程包成节点入队</text>
+    <text x="64" y="504">3 前驱是头节点时再试一次 tryAcquire</text>
+    <text x="64" y="536">4 仍失败则 park 自己，等前驱 unpark</text>
+  </g>
+  <rect x="620" y="400" width="596" height="150" rx="12" fill="#231a0c" stroke="#fbbf24" stroke-width="2"/>
+  <text x="644" y="436" fill="#fbbf24" font-size="18" font-weight="700">公平 vs 非公平</text>
+  <text x="644" y="472" fill="#e2e8f0" font-size="16">非公平：直接 CAS 抢，吞吐高</text>
+  <text x="644" y="504" fill="#e2e8f0" font-size="16">公平：先检查有无前驱，讲秩序但慢</text>
+  <text x="644" y="536" fill="#94a3b8" font-size="15">javadoc 只说「近似公平」，仍有插队窗口</text>
+  <text x="64" y="596" fill="#f87171" font-size="17">ReentrantLock 必须 unlock 在 finally；否则一次异常就永久泄漏锁</text>
+  <text x="64" y="632" fill="#e2e8f0" font-size="16">它比 synchronized 多：可中断获取、可超时 tryLock、可公平、可绑多个 Condition</text>
+  <text x="64" y="692" fill="#64748b" font-size="15">依据 AbstractQueuedSynchronizer / ReentrantLock javadoc｜自绘</text>
+</svg>

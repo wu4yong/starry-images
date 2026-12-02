@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, Noto Sans SC, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset="1" stop-color="#12101f"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <text x="64" y="72" fill="#7dd3fc" font-size="19" letter-spacing="3">LOCKSUPPORT / PERMIT</text>
+  <text x="64" y="140" fill="#e2e8f0" font-size="40" font-weight="700">许可位：最多一个，可以先存后用</text>
+  <rect x="64" y="196" width="330" height="160" rx="12" fill="#0e1b33" stroke="#38bdf8" stroke-width="2"/>
+  <text x="88" y="236" fill="#7dd3fc" font-size="19" font-weight="700">permit = 0</text>
+  <text x="88" y="274" fill="#e2e8f0" font-size="16">park() 会阻塞线程</text>
+  <text x="88" y="306" fill="#94a3b8" font-size="16">不持锁、不释放锁</text>
+  <text x="88" y="336" fill="#64748b" font-size="15">阻塞在 JVM 的 Parker 上</text>
+  <rect x="460" y="196" width="330" height="160" rx="12" fill="#0c1b1a" stroke="#34d399" stroke-width="2"/>
+  <text x="484" y="236" fill="#34d399" font-size="19" font-weight="700">permit = 1</text>
+  <text x="484" y="274" fill="#e2e8f0" font-size="16">park() 消费许可并立即返回</text>
+  <text x="484" y="306" fill="#94a3b8" font-size="16">unpark(t) 只会把它置 1</text>
+  <text x="484" y="336" fill="#fbbf24" font-size="16">重复 unpark 不会累积到 2</text>
+  <g stroke="#38bdf8" stroke-width="2" fill="none">
+    <line x1="396" y1="240" x2="456" y2="240"/><path d="M446 234 l10 6 l-10 6z" fill="#38bdf8"/>
+    <line x1="456" y1="316" x2="396" y2="316"/><path d="M406 310 l-10 6 l10 6z" fill="#38bdf8"/>
+  </g>
+  <text x="398" y="230" fill="#7dd3fc" font-size="14">unpark</text><text x="398" y="340" fill="#7dd3fc" font-size="14">park 消费</text>
+  <rect x="856" y="196" width="360" height="160" rx="12" fill="#231a0c" stroke="#fbbf24" stroke-width="2"/>
+  <text x="880" y="236" fill="#fbbf24" font-size="19" font-weight="700">先 unpark 后 park</text>
+  <text x="880" y="274" fill="#e2e8f0" font-size="16">许可已为 1，随后 park 立即返回</text>
+  <text x="880" y="306" fill="#94a3b8" font-size="16">避免「通知早于等待」丢信号</text>
+  <text x="880" y="336" fill="#64748b" font-size="15">AQS 依赖正是这一点</text>
+  <text x="64" y="410" fill="#e2e8f0" font-size="20" font-weight="700">与 wait / notify 的差别</text>
+  <rect x="64" y="428" width="1152" height="140" rx="12" fill="#0e1b33" stroke="#1e3a5f"/>
+  <g fill="#94a3b8" font-size="16">
+    <text x="88" y="462">是否持锁：wait 必须持监视器；park 不需要，也不释放</text>
+    <text x="88" y="494">唤醒精度：notify 选谁由实现决定；unpark 直接点名线程</text>
+    <text x="88" y="526">中断表现：wait 抛 InterruptedException 并清标记；park 返回，标记仍在</text>
+    <text x="88" y="558">许可累积：notify 无许可概念；park 的许可可先存后用，最多一个</text>
+  </g>
+  <text x="64" y="616" fill="#f87171" font-size="17">醒来可能是许可、中断或虚假返回 → 必须 while (!cond) park() 复查条件</text>
+  <text x="64" y="652" fill="#e2e8f0" font-size="16">Thread.interrupted() 清标记，isInterrupted() 不清；要传播中断时用后者并约定处理</text>
+  <text x="64" y="692" fill="#64748b" font-size="15">依据 LockSupport javadoc｜自绘</text>
+</svg>

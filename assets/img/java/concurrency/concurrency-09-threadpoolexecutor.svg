@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, Noto Sans SC, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset="1" stop-color="#12101f"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <text x="64" y="72" fill="#7dd3fc" font-size="19" letter-spacing="3">THREADPOOLEXECUTOR / EXECUTE FLOW</text>
+  <text x="64" y="140" fill="#e2e8f0" font-size="40" font-weight="700">提交任务后的四步判断</text>
+  <rect x="64" y="190" width="240" height="130" rx="12" fill="#0e1b33" stroke="#38bdf8" stroke-width="2"/>
+  <text x="84" y="228" fill="#7dd3fc" font-size="17" font-weight="700">① 核心线程未满</text>
+  <text x="84" y="260" fill="#e2e8f0" font-size="15">新建线程执行</text>
+  <text x="84" y="290" fill="#64748b" font-size="14">corePoolSize</text>
+  <rect x="344" y="190" width="240" height="130" rx="12" fill="#141026" stroke="#a855f7" stroke-width="2"/>
+  <text x="364" y="228" fill="#c084fc" font-size="17" font-weight="700">② 尝试入队</text>
+  <text x="364" y="260" fill="#e2e8f0" font-size="15">放进 workQueue</text>
+  <text x="364" y="290" fill="#f87171" font-size="14">无界队列 → 永远走这里</text>
+  <rect x="624" y="190" width="240" height="130" rx="12" fill="#0c1b1a" stroke="#34d399" stroke-width="2"/>
+  <text x="644" y="228" fill="#34d399" font-size="17" font-weight="700">③ 队列满且未到 max</text>
+  <text x="644" y="260" fill="#e2e8f0" font-size="15">新建线程执行</text>
+  <text x="644" y="290" fill="#64748b" font-size="14">maximumPoolSize</text>
+  <rect x="904" y="190" width="312" height="130" rx="12" fill="#231a0c" stroke="#fbbf24" stroke-width="2"/>
+  <text x="924" y="228" fill="#fbbf24" font-size="17" font-weight="700">④ 仍无法接受</text>
+  <text x="924" y="260" fill="#e2e8f0" font-size="15">RejectedExecutionHandler</text>
+  <text x="924" y="290" fill="#94a3b8" font-size="14">Abort / CallerRuns / Discard…</text>
+  <g stroke="#38bdf8" stroke-width="2" fill="none">
+    <line x1="306" y1="255" x2="340" y2="255"/><path d="M332 249 l10 6 l-10 6z" fill="#38bdf8"/>
+    <line x1="586" y1="255" x2="620" y2="255"/><path d="M612 249 l10 6 l-10 6z" fill="#38bdf8"/>
+    <line x1="866" y1="255" x2="900" y2="255"/><path d="M892 249 l10 6 l-10 6z" fill="#38bdf8"/>
+  </g>
+  <text x="64" y="380" fill="#e2e8f0" font-size="20" font-weight="700">队列决定形态</text>
+  <g fill="#94a3b8" font-size="16">
+    <text x="64" y="418">SynchronousQueue：不存储，必须立刻有线程接 → 线程数无上限</text>
+    <text x="64" y="450">ArrayBlockingQueue：有界，需按容量估算 → 适合要背压的业务</text>
+    <text x="64" y="482">LinkedBlockingQueue：默认容量接近无限 → 最大线程数失效，最终 OOM</text>
+  </g>
+  <text x="700" y="380" fill="#e2e8f0" font-size="20" font-weight="700">拒绝策略</text>
+  <g fill="#94a3b8" font-size="16">
+    <text x="700" y="418">AbortPolicy（默认）：抛异常，过载可见</text>
+    <text x="700" y="450">CallerRunsPolicy：提交线程自己跑，天然背压</text>
+    <text x="700" y="482">DiscardPolicy：静默丢，最危险</text>
+  </g>
+  <text x="64" y="552" fill="#fbbf24" font-size="17">工程结论，非官方原文：核心满了先排队，队列满才扩容；无界队列让「扩容」这一步永远不发生</text>
+  <text x="64" y="588" fill="#e2e8f0" font-size="16">线程数估算：CPU 密集型 ≈ 核数；IO 密集型 ≈ 核数 × (1 + 等待/计算)，最终靠压测与监控</text>
+  <text x="64" y="624" fill="#94a3b8" font-size="16">监控三件套：getActiveCount / getQueue().size() / getCompletedTaskCount；关闭用 shutdown / shutdownNow</text>
+  <text x="64" y="692" fill="#64748b" font-size="15">依据 ThreadPoolExecutor javadoc（execute 的执行顺序）｜自绘</text>
+</svg>
