@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#080d18"/><stop offset="1" stop-color="#101a2e"/>
+</linearGradient>
+<marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+<path d="M0,0 L8,4 L0,8 z" fill="#22d3ee"/>
+</marker>
+</defs>
+<rect width="960" height="460" fill="url(#bg)"/>
+<text x="30" y="42" fill="#e2e8f0" font-size="18" font-weight="700" font-family="Segoe UI, Microsoft YaHei, sans-serif">09 编解码与粘包半包</text>
+<line x1="30" y1="56" x2="930" y2="56" stroke="#22d3ee" stroke-width="1" opacity="0.35"/>
+<g opacity="0.25">
+<line x1="0" y1="60" x2="0" y2="460" stroke="#1e293b" stroke-width="1"/>
+<line x1="48" y1="60" x2="48" y2="460" stroke="#1e293b" stroke-width="1"/>
+<line x1="96" y1="60" x2="96" y2="460" stroke="#1e293b" stroke-width="1"/>
+<line x1="144" y1="60" x2="144" y2="460" stroke="#1e293b" stroke-width="1"/>
+<line x1="192" y1="60" x2="192" y2="460" stroke="#1e293b" stroke-width="1"/>
+<line x1="240" y1="60" x2="240" y2="460" stroke="#1e293b" stroke-width="1"/>
+<line x1="288" y1="60" x2="288" y2="460" stroke="#1e293b" stroke-width="1"/>
+<line x1="336" y1="60" x2="336" y2="460" stroke="#1e293b" stroke-width="1"/>
+<line x1="384" y1="60" x2="384" y2="460" stroke="#1e293b" stroke-width="1"/>
+<line x1="432" y1="60" x2="432" y2="460" stroke="#1e293b" stroke-width="1"/>
+<line x1="480" y1="60" x2="480" y2="460" stroke="#1e293b" stroke-width="1"/>
+<line x1="528" y1="60" x2="528" y2="460" stroke="#1e293b" stroke-width="1"/>
+<line x1="576" y1="60" x2="576" y2="460" stroke="#1e293b" stroke-width="1"/>
+<line x1="624" y1="60" x2="624" y2="460" stroke="#1e293b" stroke-width="1"/>
+<line x1="672" y1="60" x2="672" y2="460" stroke="#1e293b" stroke-width="1"/>
+<line x1="720" y1="60" x2="720" y2="460" stroke="#1e293b" stroke-width="1"/>
+<line x1="768" y1="60" x2="768" y2="460" stroke="#1e293b" stroke-width="1"/>
+<line x1="816" y1="60" x2="816" y2="460" stroke="#1e293b" stroke-width="1"/>
+<line x1="864" y1="60" x2="864" y2="460" stroke="#1e293b" stroke-width="1"/>
+<line x1="912" y1="60" x2="912" y2="460" stroke="#1e293b" stroke-width="1"/>
+<line x1="0" y1="60" x2="960" y2="60" stroke="#1e293b" stroke-width="1"/>
+<line x1="0" y1="108" x2="960" y2="108" stroke="#1e293b" stroke-width="1"/>
+<line x1="0" y1="156" x2="960" y2="156" stroke="#1e293b" stroke-width="1"/>
+<line x1="0" y1="204" x2="960" y2="204" stroke="#1e293b" stroke-width="1"/>
+<line x1="0" y1="252" x2="960" y2="252" stroke="#1e293b" stroke-width="1"/>
+<line x1="0" y1="300" x2="960" y2="300" stroke="#1e293b" stroke-width="1"/>
+<line x1="0" y1="348" x2="960" y2="348" stroke="#1e293b" stroke-width="1"/>
+<line x1="0" y1="396" x2="960" y2="396" stroke="#1e293b" stroke-width="1"/>
+<line x1="0" y1="444" x2="960" y2="444" stroke="#1e293b" stroke-width="1"/>
+</g>
+<text x="60" y="105" fill="#cbd5e1" font-size="13" text-anchor="start" font-family="Segoe UI, Microsoft YaHei, sans-serif">TCP 字节流：没有消息边界</text><rect x="60" y="120" width="840" height="46" rx="4" fill="#0e1a2b" stroke="#334155"/><rect x="60" y="120" width="100" height="46" fill="#22d3ee" opacity="0.18" stroke="#22d3ee"/><text x="110.0" y="140" fill="#22d3ee" font-size="12" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">LEN</text><text x="110.0" y="158" fill="#94a3b8" font-size="11" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">4 字节</text><rect x="160" y="120" width="150" height="46" fill="#a78bfa" opacity="0.18" stroke="#a78bfa"/><text x="235.0" y="140" fill="#a78bfa" font-size="12" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">BODY</text><text x="235.0" y="158" fill="#94a3b8" font-size="11" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">消息 1</text><rect x="310" y="120" width="100" height="46" fill="#34d399" opacity="0.18" stroke="#34d399"/><text x="360.0" y="140" fill="#34d399" font-size="12" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">LEN</text><text x="360.0" y="158" fill="#94a3b8" font-size="11" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">4 字节</text><rect x="410" y="120" width="150" height="46" fill="#fbbf24" opacity="0.18" stroke="#fbbf24"/><text x="485.0" y="140" fill="#fbbf24" font-size="12" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">BODY</text><text x="485.0" y="158" fill="#94a3b8" font-size="11" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">消息 2</text><rect x="560" y="120" width="100" height="46" fill="#64748b" opacity="0.18" stroke="#64748b"/><text x="610.0" y="140" fill="#64748b" font-size="12" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">半包</text><text x="610.0" y="158" fill="#94a3b8" font-size="11" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif"></text><rect x="60" y="210" width="250" height="90" rx="10" fill="#0d1826" stroke="#22d3ee" stroke-width="1.6" opacity="0.95"/><text x="185.0" y="238.6" fill="#22d3ee" font-size="13" font-weight="700" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">ByteToMessageDecoder</text><text x="185.0" y="259.6" fill="#cbd5e1" font-size="13" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">累积到能解出整帧</text><text x="185.0" y="280.6" fill="#cbd5e1" font-size="13" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">cumulation 是核心</text><rect x="360" y="210" width="250" height="90" rx="10" fill="#0d1826" stroke="#a78bfa" stroke-width="1.6" opacity="0.95"/><text x="485.0" y="249.1" fill="#a78bfa" font-size="13" font-weight="700" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">LengthFieldBasedFrameDecoder</text><text x="485.0" y="270.1" fill="#cbd5e1" font-size="13" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">长度字段 + 偏移 + 剥离</text><rect x="660" y="210" width="250" height="90" rx="10" fill="#0d1826" stroke="#34d399" stroke-width="1.6" opacity="0.95"/><text x="785.0" y="249.1" fill="#34d399" font-size="13" font-weight="700" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">MessageToByteEncoder</text><text x="785.0" y="270.1" fill="#cbd5e1" font-size="13" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">出站先编码再写</text><text x="480" y="350" fill="#cbd5e1" font-size="13" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">解码要点：解不出就返回、等下一次 read；解多了必须循环继续解</text><text x="930" y="444" fill="#475569" font-size="12" text-anchor="end" font-family="Segoe UI, sans-serif">starry-blog · netty series</text>
+</svg>
