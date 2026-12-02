@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#060a16"/><stop offset="1" stop-color="#131126"/>
+</linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a855f7"/><stop offset="1" stop-color="#34d399"/>
+</linearGradient>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<g opacity="0.14" stroke="#1e293b" stroke-width="1">
+<line x1="0" y1="120" x2="1280" y2="120"/><line x1="0" y1="240" x2="1280" y2="240"/>
+<line x1="0" y1="360" x2="1280" y2="360"/><line x1="0" y1="480" x2="1280" y2="480"/>
+<line x1="0" y1="600" x2="1280" y2="600"/>
+<line x1="320" y1="0" x2="320" y2="720"/><line x1="640" y1="0" x2="640" y2="720"/><line x1="960" y1="0" x2="960" y2="720"/>
+</g>
+<rect x="60" y="58" width="1160" height="4" fill="url(#bar)" opacity="0.9"/>
+<text x="60" y="126" fill="#94a3b8" font-family="Consolas,monospace" font-size="20">Java 核心系列 · 收官检查表</text>
+<text x="60" y="188" fill="#e2e8f0" font-family="Consolas,monospace" font-size="40" font-weight="700">JDK 8 / 17 / 21 三条 LTS 主线</text>
+
+<g>
+<rect x="60" y="228" width="360" height="150" rx="10" fill="#0b1220" stroke="#22d3ee" stroke-width="2"/>
+<text x="84" y="272" fill="#22d3ee" font-family="Consolas,monospace" font-size="24" font-weight="700">JDK 8</text>
+<text x="84" y="308" fill="#cbd5e1" font-family="Consolas,monospace" font-size="18">Lambda · Stream · Optional</text>
+<text x="84" y="338" fill="#cbd5e1" font-family="Consolas,monospace" font-size="18">java.time · 重复注解</text>
+<text x="84" y="364" fill="#64748b" font-family="Consolas,monospace" font-size="16">函数式 + 时间 API 基线</text>
+</g>
+<g>
+<rect x="460" y="228" width="360" height="150" rx="10" fill="#0b1220" stroke="#a855f7" stroke-width="2"/>
+<text x="484" y="272" fill="#a855f7" font-family="Consolas,monospace" font-size="24" font-weight="700">JDK 17</text>
+<text x="484" y="308" fill="#cbd5e1" font-family="Consolas,monospace" font-size="18">Text Block · record · sealed</text>
+<text x="484" y="338" fill="#cbd5e1" font-family="Consolas,monospace" font-size="18">instanceof 模式 · 强封装</text>
+<text x="484" y="364" fill="#64748b" font-family="Consolas,monospace" font-size="16">数据建模 + 模块边界</text>
+</g>
+<g>
+<rect x="860" y="228" width="360" height="150" rx="10" fill="#0b1220" stroke="#34d399" stroke-width="2"/>
+<text x="884" y="272" fill="#34d399" font-family="Consolas,monospace" font-size="24" font-weight="700">JDK 21</text>
+<text x="884" y="308" fill="#cbd5e1" font-family="Consolas,monospace" font-size="18">虚拟线程 · 记录模式 · switch</text>
+<text x="884" y="338" fill="#cbd5e1" font-family="Consolas,monospace" font-size="18">顺序集合 · 分代 ZGC</text>
+<text x="884" y="364" fill="#64748b" font-family="Consolas,monospace" font-size="16">并发范式 + 低延迟 GC</text>
+</g>
+
+<text x="60" y="424" fill="#e2e8f0" font-family="Consolas,monospace" font-size="26" font-weight="700">升级检查表（按顺序过）</text>
+<g font-family="Consolas,monospace" font-size="18" fill="#cbd5e1">
+<text x="60" y="466">1. 编译参数：javac --release 目标版本，预览特性两处都要 --enable-preview</text>
+<text x="60" y="500">2. 第三方依赖：字节码版本、模块化 jdk.unsupported、agent 动态加载方式</text>
+<text x="60" y="534">3. GC 与堆：G1 默认能否满足，ZGC 分代需 -XX:+UseZGC -XX:+ZGenerational</text>
+<text x="60" y="568">4. 并发：ThreadLocal → ScopedValue（预览），线程池 → 虚拟线程需压测</text>
+<text x="60" y="602">5. 平台：Windows 32 位端口已弃用；容器内存上限与 ZGC 线程数比例</text>
+</g>
+
+<text x="60" y="664" fill="#475569" font-family="Consolas,monospace" font-size="16">依据 OpenJDK JEP 文档与 JLS SE 8 / 17 / 21 自绘 · 工程结论非官方原文</text>
+</svg>
