@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050b12"/><stop offset="1" stop-color="#081722"/></linearGradient>
+<linearGradient id="pg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#22d3ee" stop-opacity="0.30"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/></marker>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<circle cx="1080" cy="90" r="320" fill="url(#glow)"/>
+<circle cx="180" cy="660" r="260" fill="url(#glow)"/>
+<g opacity="0.55" fill="#cfe9f5"><circle cx="331.4" cy="78.1" r="1.43"/><circle cx="1204.8" cy="557.4" r="1.43"/><circle cx="954.2" cy="222.6" r="1.41"/><circle cx="810.7" cy="59.9" r="0.49"/><circle cx="191.9" cy="180.6" r="0.79"/><circle cx="449.6" cy="39.8" r="0.51"/><circle cx="1087.6" cy="242.8" r="1.68"/><circle cx="291.5" cy="596.0" r="0.94"/><circle cx="967.0" cy="253.7" r="1.82"/><circle cx="605.9" cy="294.3" r="0.78"/><circle cx="134.8" cy="615.3" r="0.86"/><circle cx="610.3" cy="7.8" r="0.94"/><circle cx="1128.0" cy="491.9" r="1.86"/><circle cx="61.8" cy="408.8" r="0.92"/><circle cx="358.2" cy="577.9" r="1.41"/><circle cx="1020.6" cy="52.8" r="1.84"/><circle cx="663.6" cy="101.1" r="1.86"/><circle cx="772.2" cy="39.8" r="1.03"/><circle cx="842.5" cy="117.8" r="0.74"/><circle cx="535.7" cy="698.2" r="0.79"/><circle cx="246.7" cy="84.8" r="0.48"/><circle cx="1219.2" cy="129.9" r="1.14"/><circle cx="1173.7" cy="336.1" r="1.59"/><circle cx="857.9" cy="227.7" r="1.46"/><circle cx="719.1" cy="389.8" r="1.81"/><circle cx="430.1" cy="506.9" r="0.95"/><circle cx="741.5" cy="666.4" r="1.53"/><circle cx="1064.9" cy="15.2" r="0.41"/><circle cx="658.5" cy="591.4" r="1.14"/><circle cx="775.3" cy="713.8" r="1.31"/><circle cx="206.5" cy="69.7" r="1.46"/><circle cx="879.8" cy="90.5" r="0.98"/><circle cx="163.5" cy="717.4" r="0.43"/><circle cx="1244.9" cy="169.1" r="2.00"/><circle cx="1183.6" cy="608.5" r="1.87"/><circle cx="1040.5" cy="653.1" r="1.89"/><circle cx="94.9" cy="454.5" r="1.99"/><circle cx="367.5" cy="485.6" r="0.53"/><circle cx="1040.5" cy="130.9" r="0.64"/><circle cx="531.4" cy="439.6" r="1.86"/><circle cx="983.7" cy="298.7" r="1.81"/><circle cx="607.8" cy="622.3" r="1.57"/><circle cx="238.5" cy="697.3" r="2.00"/><circle cx="768.5" cy="233.8" r="0.56"/><circle cx="1189.6" cy="316.5" r="0.98"/><circle cx="338.9" cy="136.6" r="1.74"/><circle cx="806.7" cy="469.5" r="1.68"/><circle cx="85.1" cy="661.9" r="1.89"/><circle cx="1068.5" cy="350.1" r="1.55"/><circle cx="103.3" cy="666.7" r="0.75"/><circle cx="757.6" cy="345.6" r="1.42"/><circle cx="1046.9" cy="390.5" r="0.59"/><circle cx="200.0" cy="260.3" r="1.17"/><circle cx="233.5" cy="554.4" r="1.62"/><circle cx="552.9" cy="586.0" r="1.25"/><circle cx="1128.7" cy="307.4" r="1.98"/><circle cx="684.1" cy="233.1" r="1.61"/><circle cx="1161.1" cy="629.6" r="0.90"/><circle cx="931.0" cy="692.4" r="1.58"/><circle cx="599.3" cy="154.4" r="1.29"/><circle cx="1143.6" cy="344.1" r="1.77"/><circle cx="178.8" cy="236.6" r="0.73"/><circle cx="968.2" cy="529.1" r="1.35"/><circle cx="659.3" cy="181.9" r="0.91"/><circle cx="1251.6" cy="227.7" r="1.80"/><circle cx="302.6" cy="593.4" r="1.93"/><circle cx="775.7" cy="64.1" r="1.11"/><circle cx="684.8" cy="154.0" r="1.62"/><circle cx="1045.0" cy="655.4" r="1.29"/><circle cx="339.3" cy="320.0" r="1.40"/><circle cx="201.5" cy="158.6" r="1.23"/><circle cx="1232.2" cy="403.8" r="0.58"/><circle cx="8.8" cy="575.8" r="1.43"/><circle cx="28.5" cy="526.7" r="1.47"/><circle cx="1118.8" cy="684.7" r="0.60"/><circle cx="147.2" cy="508.5" r="1.50"/><circle cx="1207.7" cy="396.1" r="0.48"/><circle cx="647.5" cy="447.2" r="1.63"/><circle cx="163.6" cy="548.2" r="1.48"/><circle cx="803.3" cy="368.6" r="1.98"/><circle cx="261.6" cy="130.6" r="1.53"/><circle cx="839.8" cy="475.9" r="1.53"/><circle cx="217.4" cy="68.5" r="1.98"/><circle cx="1169.5" cy="171.0" r="1.91"/><circle cx="780.3" cy="563.0" r="1.93"/><circle cx="602.3" cy="236.9" r="1.22"/><circle cx="42.5" cy="391.7" r="1.95"/><circle cx="970.3" cy="117.8" r="0.69"/><circle cx="297.0" cy="189.0" r="0.66"/><circle cx="30.3" cy="569.1" r="1.50"/></g><text x="64" y="86" font-size="34" font-weight="700" fill="#d8e8f0">Catalog：一张「数据在哪」的账本</text>
+<text x="66" y="122" font-size="17" fill="#7f9aa8">账本丢了，文件还在，但数据等于不存在</text>
+<rect x="64" y="138" width="72" height="3" rx="1.5" fill="url(#pg)"/>
+<g>
+<rect x="80" y="190" width="300" height="120" rx="10" fill="#fbbf24" fill-opacity="0.08" stroke="#fbbf24" stroke-opacity="0.5"/>
+<text x="230" y="256" font-size="18" font-weight="700" fill="#fbbf24" text-anchor="middle">Catalog（元数据）</text>
+<text x="230" y="240" font-size="14" fill="#7f9aa8" text-anchor="middle"></text>
+<text x="230" y="282" font-size="14" fill="#d8e8f0" text-anchor="middle">库 / 表 / 列定义</text>
+<text x="230" y="306" font-size="14" fill="#d8e8f0" text-anchor="middle">文件列表 + 时间范围</text>
+</g>
+<g>
+<rect x="80" y="400" width="300" height="200" rx="10" fill="#a78bfa" fill-opacity="0.08" stroke="#a78bfa" stroke-opacity="0.5"/>
+<text x="230" y="506" font-size="17" font-weight="700" fill="#a78bfa" text-anchor="middle">三条路径都依赖它</text>
+<text x="230" y="452" font-size="14" fill="#d8e8f0" text-anchor="middle">写入：登记新文件</text>
+<text x="230" y="480" font-size="14" fill="#d8e8f0" text-anchor="middle">查询：找相关文件</text>
+<text x="230" y="508" font-size="14" fill="#d8e8f0" text-anchor="middle">维护：标记待删文件</text>
+</g>
+<g>
+<rect x="470" y="190" width="320" height="150" rx="10" fill="#34d399" fill-opacity="0.08" stroke="#34d399" stroke-opacity="0.5"/>
+<text x="630" y="271" font-size="17" font-weight="700" fill="#34d399" text-anchor="middle">Parquet 文件集合</text>
+<text x="630" y="240" font-size="14" fill="#d8e8f0" text-anchor="middle">数据本体，按时间分段</text>
+<text x="630" y="268" font-size="13" fill="#7f9aa8" text-anchor="middle">没有 catalog 就是一堆孤儿文件</text>
+<rect x="470" y="380" width="750" height="220" rx="14" fill="#f87171" fill-opacity="0.06" stroke="#f87171" stroke-opacity="0.4"/>
+<text x="500" y="424" font-size="18" fill="#f87171" text-anchor="start">catalog 损坏的典型后果</text>
+<text x="500" y="464" font-size="15" fill="#d8e8f0" text-anchor="start">查询报「表不存在」或返回空，但磁盘上文件完好</text>
+<text x="500" y="496" font-size="15" fill="#d8e8f0" text-anchor="start">drop 表只删账本记录 → 文件残留成为空间泄漏</text>
+<text x="500" y="528" font-size="15" fill="#d8e8f0" text-anchor="start">单机 Core 没有内置备份 → 只能定期整目录快照</text>
+<text x="500" y="566" font-size="14" fill="#7f9aa8" text-anchor="start">工程结论，非官方原文：把 catalog 目录纳入备份是第一优先级</text>
+</g>
+<text x="1240" y="694" font-size="13" fill="#7f9aa8" text-anchor="end" opacity="0.85">依据 InfluxDB 3 Core 官方文档自绘</text></svg>
