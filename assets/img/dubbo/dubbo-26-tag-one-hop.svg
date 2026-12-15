@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" width="1120" height="440" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <marker id="a3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4fd1c5"/>
+    </marker>
+    <marker id="a3r" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#ff6a00"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="440" fill="url(#bg3)"/>
+
+  <text x="40" y="46" fill="#ffb347" font-size="23" font-weight="bold">tag 的作用域只有一跳</text>
+  <text x="40" y="72" fill="#6b8299" font-size="13">依据 Apache Dubbo 官方文档「路由机制介绍」页 · 自绘示意，非官方原图</text>
+
+  <!-- 节点 -->
+  <rect x="70" y="150" width="180" height="104" rx="12" fill="#101c2e" stroke="#ff6a00"/>
+  <text x="160" y="186" fill="#ff6a00" font-size="16" text-anchor="middle" font-weight="bold">应用 A</text>
+  <text x="160" y="212" fill="#cfe3f2" font-size="12" text-anchor="middle">入口 / 网关</text>
+  <text x="160" y="234" fill="#6b8299" font-size="11" text-anchor="middle">setAttachment("dubbo.tag","gray")</text>
+
+  <rect x="470" y="150" width="180" height="104" rx="12" fill="#101c2e" stroke="#2b5470"/>
+  <text x="560" y="186" fill="#cfe3f2" font-size="16" text-anchor="middle" font-weight="bold">应用 B</text>
+  <text x="560" y="212" fill="#cfe3f2" font-size="12" text-anchor="middle">读得到 gray</text>
+  <text x="560" y="234" fill="#6b8299" font-size="11" text-anchor="middle">Provider 端 attachment 有值</text>
+
+  <rect x="870" y="150" width="180" height="104" rx="12" fill="#101c2e" stroke="#2b5470"/>
+  <text x="960" y="186" fill="#cfe3f2" font-size="16" text-anchor="middle" font-weight="bold">应用 C</text>
+  <text x="960" y="212" fill="#cfe3f2" font-size="12" text-anchor="middle">读不到 gray</text>
+  <text x="960" y="234" fill="#6b8299" font-size="11" text-anchor="middle">除非 B 再设一次</text>
+
+  <!-- 箭头 A->B -->
+  <line x1="256" y1="202" x2="462" y2="202" stroke="#4fd1c5" stroke-width="2" marker-end="url(#a3)"/>
+  <text x="300" y="188" fill="#4fd1c5" font-size="12">dubbo.tag=gray</text>
+  <text x="300" y="228" fill="#6b8299" font-size="11">这一跳有效</text>
+
+  <!-- 箭头 B->C -->
+  <line x1="656" y1="202" x2="862" y2="202" stroke="#ff6a00" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a3r)"/>
+  <text x="700" y="188" fill="#ff6a00" font-size="12">dubbo.tag 丢失</text>
+  <text x="700" y="228" fill="#6b8299" font-size="11">除非 B 侧 Filter 重新写入</text>
+
+  <!-- 底部说明 -->
+  <rect x="70" y="296" width="980" height="96" rx="10" fill="#101c2e" stroke="#1d3450"/>
+  <text x="92" y="326" fill="#cfe3f2" font-size="13">官方原文：请求标签的作用域仅为一次点对点的 RPC 请求。A → B 设置的 tag 不会在 B → C 的调用中生效。</text>
+  <text x="92" y="352" fill="#cfe3f2" font-size="13">补齐方式：在消费端 Filter 中把链路上下文里的 tag 写入 attachment，服务端 Filter 再写回上下文，形成全链路传递。</text>
+  <text x="92" y="378" fill="#6b8299" font-size="12">工程结论，非官方原文：Filter 配对（MDC → attachment / attachment → MDC）是标准做法，漏一跳整条链路的灰度就断。</text>
+</svg>

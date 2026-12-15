@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <marker id="arwO" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#ff6a00"/>
+    </marker>
+    <marker id="arwC" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4fd1c5"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="640" fill="url(#bg)"/>
+
+  <text x="40" y="52" fill="#ffb347" font-size="26" font-weight="bold">Triple Streaming：四种通信模式</text>
+  <text x="40" y="80" fill="#6b8299" font-size="14">依据 Apache Dubbo 官方文档「Streaming 通信」页正文整理 · 自绘示意图，非官方原图</text>
+
+  <!-- 图例 -->
+  <line x1="760" y1="46" x2="806" y2="46" stroke="#ff6a00" stroke-width="2" marker-end="url(#arwO)"/>
+  <text x="814" y="51" fill="#cfe3f2" font-size="13">请求流</text>
+  <line x1="880" y1="46" x2="926" y2="46" stroke="#4fd1c5" stroke-width="2" marker-end="url(#arwC)"/>
+  <text x="934" y="51" fill="#cfe3f2" font-size="13">响应流</text>
+
+  <!-- 行 1 Unary -->
+  <g>
+    <rect x="40" y="106" width="1040" height="112" rx="10" fill="#101c2e" stroke="#2b5470"/>
+    <text x="66" y="140" fill="#ffb347" font-size="18" font-weight="bold">Unary（一元调用）</text>
+    <text x="66" y="168" fill="#6b8299" font-size="13">一次请求，一次响应。普通 RPC 方法即此模式</text>
+    <text x="66" y="192" fill="#cfe3f2" font-size="13">String sayHello(String name)</text>
+
+    <text x="640" y="132" fill="#cfe3f2" font-size="13">Consumer</text>
+    <text x="1000" y="132" fill="#cfe3f2" font-size="13">Provider</text>
+    <rect x="622" y="140" width="14" height="14" rx="3" fill="#132033" stroke="#2b5470"/>
+    <rect x="1000" y="140" width="14" height="14" rx="3" fill="#132033" stroke="#2b5470"/>
+
+    <line x1="636" y1="170" x2="994" y2="170" stroke="#ff6a00" stroke-width="2" marker-end="url(#arwO)"/>
+    <text x="700" y="163" fill="#ff6a00" font-size="12">1 request</text>
+    <line x1="994" y1="196" x2="636" y2="196" stroke="#4fd1c5" stroke-width="2" marker-end="url(#arwC)"/>
+    <text x="700" y="212" fill="#4fd1c5" font-size="12">1 response</text>
+  </g>
+
+  <!-- 行 2 Server stream -->
+  <g>
+    <rect x="40" y="234" width="1040" height="112" rx="10" fill="#101c2e" stroke="#2b5470"/>
+    <text x="66" y="268" fill="#ffb347" font-size="18" font-weight="bold">SERVER_STREAM（服务端流）</text>
+    <text x="66" y="296" fill="#6b8299" font-size="13">一次请求，多次响应。适合大数据分批下发</text>
+    <text x="66" y="320" fill="#cfe3f2" font-size="13">void serverStream(Request req, StreamObserver&lt;Reply&gt; resp)</text>
+
+    <text x="640" y="260" fill="#cfe3f2" font-size="13">Consumer</text>
+    <text x="1000" y="260" fill="#cfe3f2" font-size="13">Provider</text>
+
+    <line x1="636" y1="298" x2="994" y2="298" stroke="#ff6a00" stroke-width="2" marker-end="url(#arwO)"/>
+    <text x="700" y="291" fill="#ff6a00" font-size="12">1 request</text>
+    <line x1="994" y1="324" x2="636" y2="324" stroke="#4fd1c5" stroke-width="2" marker-end="url(#arwC)"/>
+    <line x1="994" y1="336" x2="636" y2="336" stroke="#4fd1c5" stroke-width="2" marker-end="url(#arwC)"/>
+    <text x="700" y="340" fill="#4fd1c5" font-size="12">N response（有序，onNext × N + onCompleted）</text>
+  </g>
+
+  <!-- 行 3 Client stream -->
+  <g>
+    <rect x="40" y="362" width="1040" height="112" rx="10" fill="#101c2e" stroke="#2b5470"/>
+    <text x="66" y="396" fill="#ffb347" font-size="18" font-weight="bold">CLIENT_STREAM（客户端流）</text>
+    <text x="66" y="424" fill="#6b8299" font-size="13">多次请求，一次响应。适合持续上报</text>
+    <text x="66" y="448" fill="#cfe3f2" font-size="13">StreamObserver&lt;Request&gt; clientStream(StreamObserver&lt;Reply&gt; resp)</text>
+
+    <text x="640" y="388" fill="#cfe3f2" font-size="13">Consumer</text>
+    <text x="1000" y="388" fill="#cfe3f2" font-size="13">Provider</text>
+
+    <line x1="636" y1="426" x2="994" y2="426" stroke="#ff6a00" stroke-width="2" marker-end="url(#arwO)"/>
+    <line x1="636" y1="438" x2="994" y2="438" stroke="#ff6a00" stroke-width="2" marker-end="url(#arwO)"/>
+    <text x="700" y="422" fill="#ff6a00" font-size="12">N request（有序）</text>
+    <line x1="994" y1="464" x2="636" y2="464" stroke="#4fd1c5" stroke-width="2" marker-end="url(#arwC)"/>
+    <text x="700" y="480" fill="#4fd1c5" font-size="12">1 response</text>
+  </g>
+
+  <!-- 行 4 Bidi -->
+  <g>
+    <rect x="40" y="490" width="1040" height="112" rx="10" fill="#101c2e" stroke="#2b5470"/>
+    <text x="66" y="524" fill="#ffb347" font-size="18" font-weight="bold">BIDIRECTIONAL_STREAM（双向流）</text>
+    <text x="66" y="552" fill="#6b8299" font-size="13">请求流与响应流互相独立，可同时进行</text>
+    <text x="66" y="576" fill="#cfe3f2" font-size="13">StreamObserver&lt;Request&gt; biStream(StreamObserver&lt;Reply&gt; resp)</text>
+
+    <text x="640" y="516" fill="#cfe3f2" font-size="13">Consumer</text>
+    <text x="1000" y="516" fill="#cfe3f2" font-size="13">Provider</text>
+
+    <line x1="636" y1="554" x2="994" y2="554" stroke="#ff6a00" stroke-width="2" marker-end="url(#arwO)"/>
+    <text x="700" y="548" fill="#ff6a00" font-size="12">N request（请求流）</text>
+    <line x1="994" y1="580" x2="636" y2="580" stroke="#4fd1c5" stroke-width="2" marker-end="url(#arwC)"/>
+    <text x="700" y="596" fill="#4fd1c5" font-size="12">N response（响应流，随时可能到达）</text>
+  </g>
+
+  <text x="40" y="628" fill="#6b8299" font-size="12">签名约定：方法参数中的 StreamObserver 是「响应流」，返回值中的 StreamObserver 是「请求流」</text>
+</svg>

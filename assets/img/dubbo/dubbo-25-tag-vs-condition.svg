@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="1120" height="520" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <marker id="a2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2b5470"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="520" fill="url(#bg2)"/>
+
+  <text x="40" y="48" fill="#ffb347" font-size="24" font-weight="bold">标签路由 vs 条件路由</text>
+  <text x="40" y="74" fill="#6b8299" font-size="13">依据 Apache Dubbo 官方文档「路由机制介绍」页正文整理 · 自绘示意，非官方原图</text>
+
+  <!-- 左：标签路由 -->
+  <g>
+    <text x="60" y="122" fill="#4fd1c5" font-size="17" font-weight="bold">标签路由：输入阶段已分组</text>
+
+    <circle cx="150" cy="240" r="86" fill="#101c2e" stroke="#2b5470"/>
+    <text x="150" y="180" fill="#cfe3f2" font-size="12" text-anchor="middle">全部实例</text>
+    <circle cx="116" cy="226" r="26" fill="#132033" stroke="#4fd1c5"/>
+    <text x="116" y="231" fill="#4fd1c5" font-size="12" text-anchor="middle">Tag1</text>
+    <circle cx="186" cy="226" r="26" fill="#132033" stroke="#2b5470"/>
+    <text x="186" y="231" fill="#6b8299" font-size="12" text-anchor="middle">Tag2</text>
+    <circle cx="150" cy="292" r="26" fill="#132033" stroke="#2b5470"/>
+    <text x="150" y="290" fill="#6b8299" font-size="11" text-anchor="middle">无</text>
+    <text x="150" y="304" fill="#6b8299" font-size="11" text-anchor="middle">Tag</text>
+
+    <line x1="240" y1="240" x2="300" y2="240" stroke="#2b5470" stroke-width="2" marker-end="url(#a2)"/>
+    <text x="248" y="228" fill="#6b8299" font-size="11">input</text>
+
+    <rect x="306" y="196" width="120" height="88" rx="10" fill="#132033" stroke="#4fd1c5"/>
+    <text x="366" y="228" fill="#4fd1c5" font-size="13" text-anchor="middle">Tag Router</text>
+    <text x="366" y="250" fill="#6b8299" font-size="11" text-anchor="middle">dubbo.tag=Tag1</text>
+
+    <line x1="432" y1="240" x2="492" y2="240" stroke="#2b5470" stroke-width="2" marker-end="url(#a2)"/>
+    <text x="438" y="228" fill="#6b8299" font-size="11">output</text>
+
+    <circle cx="530" cy="240" r="34" fill="#132033" stroke="#4fd1c5"/>
+    <text x="530" y="245" fill="#4fd1c5" font-size="13" text-anchor="middle">Tag1</text>
+
+    <text x="60" y="356" fill="#cfe3f2" font-size="13">· 打过标签的实例即退出通用集合，不同标签互不交叉</text>
+    <text x="60" y="380" fill="#cfe3f2" font-size="13">· 匹配 tag 的请求 100% 进入该组，属于硬隔离</text>
+    <text x="60" y="404" fill="#6b8299" font-size="13">· 只能按 tag 切分，无法按方法或参数切分</text>
+  </g>
+
+  <!-- 分隔线 -->
+  <line x1="578" y1="100" x2="578" y2="460" stroke="#1d3450" stroke-width="1"/>
+
+  <!-- 右：条件路由 -->
+  <g>
+    <text x="616" y="122" fill="#ffb347" font-size="17" font-weight="bold">条件路由：每次基于全量地址过滤</text>
+
+    <circle cx="700" cy="240" r="70" fill="#101c2e" stroke="#2b5470"/>
+    <text x="700" y="236" fill="#cfe3f2" font-size="13" text-anchor="middle">全部实例</text>
+    <text x="700" y="256" fill="#6b8299" font-size="11" text-anchor="middle">未分组</text>
+
+    <line x1="774" y1="240" x2="824" y2="240" stroke="#2b5470" stroke-width="2" marker-end="url(#a2)"/>
+    <text x="778" y="228" fill="#6b8299" font-size="11">input</text>
+
+    <rect x="830" y="190" width="150" height="100" rx="10" fill="#132033" stroke="#ff6a00"/>
+    <text x="905" y="224" fill="#ff6a00" font-size="13" text-anchor="middle">Condition Router</text>
+    <text x="905" y="248" fill="#6b8299" font-size="11" text-anchor="middle">请求条件 =&gt; 地址条件</text>
+    <text x="905" y="268" fill="#6b8299" font-size="11" text-anchor="middle">region = $region</text>
+
+    <line x1="986" y1="240" x2="1026" y2="240" stroke="#2b5470" stroke-width="2" marker-end="url(#a2)"/>
+    <text x="988" y="228" fill="#6b8299" font-size="11">output</text>
+
+    <circle cx="1062" cy="240" r="34" fill="#132033" stroke="#ffb347"/>
+    <text x="1062" y="245" fill="#ffb347" font-size="12" text-anchor="middle">Subset</text>
+
+    <text x="616" y="356" fill="#cfe3f2" font-size="13">· 实例不预先分组，每次调用都在全量地址上过滤</text>
+    <text x="616" y="380" fill="#cfe3f2" font-size="13">· 可按 application、method、arguments[n]、host 等切流</text>
+    <text x="616" y="404" fill="#6b8299" font-size="13">· 过滤为空时是否回退，由 force 决定（默认 false 回退）</text>
+  </g>
+
+  <text x="40" y="470" fill="#6b8299" font-size="12">路由链：同一服务的多个 Router 串联，前一个的输出是后一个的输入（Tag → Condition → Script → Istio → 自定义）</text>
+</svg>

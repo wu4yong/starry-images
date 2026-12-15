@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <linearGradient id="bg33" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <marker id="a33" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2b5470"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="620" fill="url(#bg33)"/>
+  <text x="40" y="46" fill="#ffb347" font-size="23" font-weight="bold">LoggerFactory 如何选择日志适配器</text>
+  <text x="40" y="72" fill="#6b8299" font-size="13">依据 Apache Dubbo 官方文档「日志管理」页 LoggerFactory 静态块整理 · 自绘示意，非官方原图</text>
+
+  <!-- 起点 -->
+  <rect x="60" y="106" width="240" height="62" rx="10" fill="#101c2e" stroke="#4fd1c5"/>
+  <text x="180" y="132" fill="#4fd1c5" font-size="13" text-anchor="middle">LoggerFactory 类加载</text>
+  <text x="180" y="154" fill="#6b8299" font-size="11" text-anchor="middle">静态块首先执行</text>
+
+  <line x1="180" y1="170" x2="180" y2="206" stroke="#2b5470" stroke-width="2" marker-end="url(#a33)"/>
+
+  <!-- 判断1 -->
+  <polygon points="180,210 320,258 180,306 40,258" fill="#132033" stroke="#ff6a00"/>
+  <text x="180" y="252" fill="#cfe3f2" font-size="12" text-anchor="middle">dubbo.application.logger</text>
+  <text x="180" y="272" fill="#ff6a00" font-size="12" text-anchor="middle">是否已指定？</text>
+
+  <line x1="320" y1="258" x2="420" y2="258" stroke="#2b5470" stroke-width="2" marker-end="url(#a33)"/>
+  <text x="326" y="248" fill="#4fd1c5" font-size="11">是</text>
+
+  <rect x="426" y="228" width="240" height="60" rx="10" fill="#101c2e" stroke="#4fd1c5"/>
+  <text x="546" y="252" fill="#cfe3f2" font-size="12" text-anchor="middle">按值精确选择适配器</text>
+  <text x="546" y="274" fill="#6b8299" font-size="11" text-anchor="middle">slf4j / log4j / log4j2 / jcl / jdk</text>
+
+  <line x1="180" y1="306" x2="180" y2="342" stroke="#2b5470" stroke-width="2" marker-end="url(#a33)"/>
+  <text x="190" y="330" fill="#ff6a00" font-size="11">否（默认路径）</text>
+
+  <!-- 判断2 -->
+  <rect x="48" y="346" width="264" height="70" rx="10" fill="#132033" stroke="#ff6a00"/>
+  <text x="180" y="372" fill="#cfe3f2" font-size="12" text-anchor="middle">按候选顺序逐个尝试</text>
+  <text x="180" y="392" fill="#6b8299" font-size="11" text-anchor="middle">Log4j → SLF4J → Log4j2 → JCL → JDK</text>
+  <text x="180" y="408" fill="#6b8299" font-size="11" text-anchor="middle">能实例化且 isConfigured() 为真才采用</text>
+
+  <line x1="180" y1="416" x2="180" y2="452" stroke="#2b5470" stroke-width="2" marker-end="url(#a33)"/>
+
+  <!-- 结果分支 -->
+  <rect x="40" y="456" width="270" height="66" rx="10" fill="#101c2e" stroke="#4fd1c5"/>
+  <text x="175" y="482" fill="#4fd1c5" font-size="12" text-anchor="middle">找到可用适配器 → 使用</text>
+  <text x="175" y="504" fill="#6b8299" font-size="11" text-anchor="middle">LoggerFactory 完成初始化</text>
+
+  <rect x="330" y="456" width="300" height="66" rx="10" fill="#101c2e" stroke="#2b5470"/>
+  <text x="480" y="482" fill="#cfe3f2" font-size="12" text-anchor="middle">一个都没有 → 打错误并用默认</text>
+  <text x="480" y="504" fill="#6b8299" font-size="11" text-anchor="middle">Unable to find a proper configured logger</text>
+
+  <!-- 右侧提示 -->
+  <rect x="700" y="228" width="360" height="294" rx="10" fill="#101c2e" stroke="#1d3450"/>
+  <text x="720" y="258" fill="#ffb347" font-size="14" font-weight="bold">三个关键点</text>
+
+  <text x="720" y="292" fill="#cfe3f2" font-size="12">1. 读取的是 System.getProperty</text>
+  <text x="736" y="312" fill="#6b8299" font-size="11">YAML 可能晚于类加载，JVM 参数最稳</text>
+
+  <text x="720" y="348" fill="#cfe3f2" font-size="12">2. isConfigured() 要求真实实现</text>
+  <text x="736" y="368" fill="#6b8299" font-size="11">只有 slf4j-api 没有绑定时会跳过</text>
+
+  <text x="720" y="404" fill="#cfe3f2" font-size="12">3. Log4j 1.x 优先级最高</text>
+  <text x="736" y="424" fill="#6b8299" font-size="11">classpath 残留会抢走日志输出</text>
+
+  <text x="720" y="470" fill="#6b8299" font-size="11">3.3 起可用 QoS 运行期切换：</text>
+  <text x="720" y="492" fill="#4fd1c5" font-size="12">loggerInfo / switchLogLevel / switchLogger</text>
+
+  <text x="40" y="572" fill="#6b8299" font-size="12">补充：候选顺序以官方源码 candidates 列表为准（Log4j、SLF4J、Log4j2、JCL、JDK），文字说明中简化为前四项。</text>
+</svg>

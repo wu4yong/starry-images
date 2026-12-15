@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4fd1c5"/>
+    </marker>
+    <marker id="arwo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ff6a00"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="860" fill="url(#bg)"/>
+
+  <text x="40" y="52" fill="#ff6a00" font-family="Arial, sans-serif" font-size="26" font-weight="bold">Dubbo 核心领域模型：三域</text>
+  <text x="40" y="78" fill="#6b8299" font-family="Arial, sans-serif" font-size="13">依据 Apache Dubbo 官方文档「代码架构 - 领域模型」整理，非官方原图</text>
+
+  <!-- 三域卡片 -->
+  <g font-family="Arial, sans-serif">
+    <rect x="40" y="104" width="320" height="176" rx="10" fill="#101c2e" stroke="#2b5470" stroke-width="1.5"/>
+    <text x="60" y="136" fill="#ff6a00" font-size="18" font-weight="bold">Protocol　服务域</text>
+    <text x="60" y="164" fill="#cfe3f2" font-size="13">Invoker 暴露与引用的主功能入口</text>
+    <text x="60" y="190" fill="#cfe3f2" font-size="13">负责 Invoker 的</text>
+    <text x="60" y="212" fill="#ffb347" font-size="14" font-weight="bold">生命周期管理</text>
+    <text x="60" y="244" fill="#6b8299" font-size="12">export() / refer() / unexport()</text>
+    <text x="60" y="264" fill="#6b8299" font-size="12">只管“怎么把调用送到对面”</text>
+
+    <rect x="400" y="104" width="320" height="176" rx="10" fill="#132033" stroke="#2b5470" stroke-width="1.5"/>
+    <text x="420" y="136" fill="#ff6a00" font-size="18" font-weight="bold">Invoker　实体域</text>
+    <text x="420" y="164" fill="#cfe3f2" font-size="13">Dubbo 的核心模型，</text>
+    <text x="420" y="186" fill="#cfe3f2" font-size="13">其它模型都向它靠拢或转换成它</text>
+    <text x="420" y="212" fill="#ffb347" font-size="14" font-weight="bold">代表一个可执行体</text>
+    <text x="420" y="244" fill="#6b8299" font-size="12">可能是本地实现 / 远程实现 / 集群实现</text>
+    <text x="420" y="264" fill="#6b8299" font-size="12">对它可以发起 invoke 调用</text>
+
+    <rect x="760" y="104" width="320" height="176" rx="10" fill="#101c2e" stroke="#2b5470" stroke-width="1.5"/>
+    <text x="780" y="136" fill="#ff6a00" font-size="18" font-weight="bold">Invocation　会话域</text>
+    <text x="780" y="164" fill="#cfe3f2" font-size="13">持有调用过程中的变量</text>
+    <text x="780" y="190" fill="#cfe3f2" font-size="13">比如方法名、参数、attachment</text>
+    <text x="780" y="212" fill="#ffb347" font-size="14" font-weight="bold">一次调用一个实例</text>
+    <text x="780" y="244" fill="#6b8299" font-size="12">随调用产生，随调用结束销毁</text>
+    <text x="780" y="264" fill="#6b8299" font-size="12">是 Filter / Router / LB 的唯一上下文</text>
+  </g>
+
+  <line x1="360" y1="192" x2="396" y2="192" stroke="#4fd1c5" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="720" y1="192" x2="756" y2="192" stroke="#4fd1c5" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <!-- 调用链 -->
+  <text x="40" y="330" fill="#ff6a00" font-family="Arial, sans-serif" font-size="20" font-weight="bold">一次调用：从接口方法到字节流的分层穿透</text>
+  <text x="40" y="354" fill="#6b8299" font-family="Arial, sans-serif" font-size="13">红为调用方向；每一层单向依赖下一层，上层可整体剥离</text>
+
+  <g font-family="Arial, sans-serif" font-size="13">
+    <!-- 行定义： y, 名称, 说明, 颜色 -->
+    <rect x="120" y="376" width="330" height="40" rx="6" fill="#101c2e" stroke="#2b5470"/>
+    <text x="140" y="402" fill="#cfe3f2">Proxy　服务代理层</text>
+    <text x="480" y="402" fill="#6b8299">业务接口 → Invoker，透明化的起点（ProxyFactory）</text>
+
+    <rect x="120" y="424" width="330" height="40" rx="6" fill="#101c2e" stroke="#ff6a00"/>
+    <text x="140" y="450" fill="#ffb347">Filter　调用拦截</text>
+    <text x="480" y="450" fill="#6b8299">每一次调用都经过；限流 / 日志 / Token / 泛化的实现处</text>
+
+    <rect x="120" y="472" width="330" height="40" rx="6" fill="#101c2e" stroke="#2b5470"/>
+    <text x="140" y="498" fill="#cfe3f2">Cluster　集群容错</text>
+    <text x="480" y="498" fill="#6b8299">把 N 个 Invoker 伪装成 1 个；failover 重试在这里循环</text>
+
+    <rect x="120" y="520" width="330" height="40" rx="6" fill="#101c2e" stroke="#2b5470"/>
+    <text x="140" y="546" fill="#cfe3f2">Directory / Router</text>
+    <text x="480" y="546" fill="#6b8299">取全量地址列表 → 按规则过滤掉不可用的</text>
+
+    <rect x="120" y="568" width="330" height="40" rx="6" fill="#101c2e" stroke="#2b5470"/>
+    <text x="140" y="594" fill="#cfe3f2">LoadBalance</text>
+    <text x="480" y="594" fill="#6b8299">从剩下的里挑一个（random / roundrobin / leastactive …）</text>
+
+    <rect x="120" y="616" width="330" height="40" rx="6" fill="#132033" stroke="#4fd1c5"/>
+    <text x="140" y="642" fill="#4fd1c5">Protocol / Invoker</text>
+    <text x="480" y="642" fill="#6b8299">RPC 核心层：Invocation 交给协议的 Invoker 去发请求</text>
+
+    <rect x="120" y="664" width="330" height="40" rx="6" fill="#101c2e" stroke="#2b5470"/>
+    <text x="140" y="690" fill="#cfe3f2">Exchange　信息交换层</text>
+    <text x="480" y="690" fill="#6b8299">Request / Response 语义，同步转异步</text>
+
+    <rect x="120" y="712" width="330" height="40" rx="6" fill="#101c2e" stroke="#2b5470"/>
+    <text x="140" y="738" fill="#cfe3f2">Transport　网络传输层</text>
+    <text x="480" y="738" fill="#6b8299">Netty / Mina 的统一抽象：Channel / Client / Server</text>
+
+    <rect x="120" y="760" width="330" height="40" rx="6" fill="#101c2e" stroke="#2b5470"/>
+    <text x="140" y="786" fill="#cfe3f2">Serialize　序列化层</text>
+    <text x="480" y="786" fill="#6b8299">ObjectOutput / ObjectInput：对象 ↔ 字节</text>
+  </g>
+
+  <!-- 左侧方向箭头 -->
+  <line x1="96" y1="384" x2="96" y2="792" stroke="#ff6a00" stroke-width="1.6" marker-end="url(#arwo)"/>
+  <text x="60" y="400" fill="#ff6a00" font-family="Arial, sans-serif" font-size="12">调用方向</text>
+
+  <text x="40" y="832" fill="#6b8299" font-family="Arial, sans-serif" font-size="12">Design：Microkernel + Plugin，以 URL 作为配置统一格式，所有扩展点通过 URL 携带配置</text>
+</svg>

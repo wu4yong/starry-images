@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 800" width="1120" height="800">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ff6a00"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="800" fill="url(#bg2)"/>
+
+  <text x="40" y="52" fill="#ff6a00" font-family="Arial, sans-serif" font-size="26" font-weight="bold">服务导出 export() 与 服务引用 refer()</text>
+  <text x="40" y="78" fill="#6b8299" font-family="Arial, sans-serif" font-size="13">依据 Apache Dubbo 官方「代码架构 - 暴露服务时序 / 引用服务时序」两张时序图归纳，非官方原图</text>
+
+  <!-- 左：导出 -->
+  <rect x="40" y="104" width="500" height="560" rx="10" fill="#101c2e" stroke="#ff6a00" stroke-width="1.4"/>
+  <text x="64" y="136" fill="#ff6a00" font-family="Arial, sans-serif" font-size="17" font-weight="bold">提供方 · 导出（把服务挂上去）</text>
+
+  <g font-family="Arial, sans-serif" font-size="13">
+    <text x="64" y="180" fill="#4fd1c5" font-weight="bold">① ServiceConfig.export()</text>
+    <text x="64" y="202" fill="#cfe3f2">校验配置、决定协议与注册中心组合</text>
+
+    <text x="64" y="244" fill="#4fd1c5" font-weight="bold">② ProxyFactory.createInvoker()</text>
+    <text x="64" y="266" fill="#cfe3f2">把业务实现包装成 Invoker（♂ 实体域诞生）</text>
+
+    <text x="64" y="308" fill="#4fd1c5" font-weight="bold">③ Protocol.export(invoker)</text>
+    <text x="64" y="330" fill="#cfe3f2">协议负责“监听端口 + 准备接收请求”</text>
+
+    <text x="64" y="372" fill="#4fd1c5" font-weight="bold">④ Exporter.init() → Transporter.bind()</text>
+    <text x="64" y="394" fill="#cfe3f2">真正绑定 ServerSocket（20880 / 50051）</text>
+
+    <text x="64" y="436" fill="#4fd1c5" font-weight="bold">⑤ ExporterListener.exported()</text>
+    <text x="64" y="458" fill="#cfe3f2">导出完成事件：监听器做额外注册</text>
+
+    <text x="64" y="500" fill="#ffb347" font-weight="bold">⑥ Registry.register()</text>
+    <text x="64" y="522" fill="#cfe3f2">地址写入注册中心（这一步之后别人才发现你）</text>
+
+    <text x="64" y="564" fill="#6b8299" font-weight="bold">反向：unexport()</text>
+    <text x="64" y="586" fill="#6b8299">Exporter.unexport → destroy → unexported → unregister</text>
+
+    <text x="64" y="626" fill="#6b8299">顺序要点：先 bind 端口，后注册地址；</text>
+    <text x="64" y="646" fill="#6b8299">否则消费者拿到地址时你还没准备好接流量。</text>
+  </g>
+
+  <!-- 右：引用 -->
+  <rect x="580" y="104" width="500" height="560" rx="10" fill="#132033" stroke="#4fd1c5" stroke-width="1.4"/>
+  <text x="604" y="136" fill="#4fd1c5" font-family="Arial, sans-serif" font-size="17" font-weight="bold">消费方 · 引用（把服务拉下来）</text>
+
+  <g font-family="Arial, sans-serif" font-size="13">
+    <text x="604" y="180" fill="#4fd1c5" font-weight="bold">① ReferenceConfig.get() → refer()</text>
+    <text x="604" y="202" fill="#cfe3f2">首次 get 触发引用，结果被缓存复用</text>
+
+    <text x="604" y="244" fill="#4fd1c5" font-weight="bold">② RegistryProtocol → Registry.subscribe()</text>
+    <text x="604" y="266" fill="#cfe3f2">订阅提供者目录（接口级 / 应用级，见 D17）</text>
+
+    <text x="604" y="308" fill="#4fd1c5" font-weight="bold">③ Registry → RegistryDirectory.notified()</text>
+    <text x="604" y="330" fill="#cfe3f2">收到地址推送，构建/刷新 Directory</text>
+
+    <text x="604" y="372" fill="#4fd1c5" font-weight="bold">④ Cluster.refer(directory)</text>
+    <text x="604" y="394" fill="#cfe3f2">Cluster 把整个 Directory 包装成一个 Invoker</text>
+
+    <text x="604" y="436" fill="#4fd1c5" font-weight="bold">⑤ Protocol.refer() → Transporter.connect()</text>
+    <text x="604" y="458" fill="#cfe3f2">每个地址建立 Client（单连接 + 多路复用，D16）</text>
+
+    <text x="604" y="500" fill="#4fd1c5" font-weight="bold">⑥ Cluster 合并 → Invoker 初始化完成</text>
+    <text x="604" y="522" fill="#cfe3f2">N 个地址 Invoker 收束为 1 个集群 Invoker</text>
+
+    <text x="604" y="564" fill="#ffb347" font-weight="bold">⑦ ProxyFactory.createProxy()</text>
+    <text x="604" y="586" fill="#cfe3f2">Invoker → 业务接口代理，业务终于能 new 到它</text>
+
+    <text x="604" y="626" fill="#6b8299">反向：destroy → unsubscribe → destroy → close</text>
+    <text x="604" y="646" fill="#6b8299">顺序要点：先连后代理；check=false 时连接失败不抛异常</text>
+  </g>
+
+  <!-- 中间双向箭头 -->
+  <line x1="556" y1="200" x2="556" y2="640" stroke="#2b5470" stroke-width="1.4" stroke-dasharray="6 5"/>
+
+  <text x="40" y="706" fill="#ff6a00" font-family="Arial, sans-serif" font-size="15" font-weight="bold">两侧的共同骨架</text>
+  <text x="40" y="734" fill="#cfe3f2" font-family="Arial, sans-serif" font-size="13">ProxyFactory 负责“接口 ↔ Invoker”的翻译；Protocol 负责“Invoker ↔ 网络”的实现；Registry 负责“地址从哪来 / 去哪”的传播。</text>
+  <text x="40" y="758" fill="#6b8299" font-family="Arial, sans-serif" font-size="13">三者缺一：无 Proxy 则调用不透明；无 Protocol 则无法远程；无 Registry 则只能直连。</text>
+</svg>

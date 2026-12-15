@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff6a00"/>
+      <stop offset="100%" stop-color="#ffb347"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ffb347"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="640" fill="url(#bg)"/>
+  <text x="40" y="52" fill="#ffb347" font-size="22" font-weight="700" letter-spacing="2">Dubbo 覆盖的三类问题域</text>
+  <text x="40" y="80" fill="#6b8299" font-size="13">依据官方「Dubbo 介绍」页列举的微服务实践问题整理，非官方原图</text>
+
+  <!-- 三个纵向问题域 -->
+  <g>
+    <rect x="40" y="110" width="320" height="380" rx="10" fill="#101c2e" stroke="#2b5470" stroke-width="1.4"/>
+    <text x="60" y="144" fill="#ff6a00" font-size="17" font-weight="700">① 通信问题</text>
+    <text x="60" y="170" fill="#6b8299" font-size="12">进程之间怎么把一次调用送过去</text>
+    <g fill="#0c1626" stroke="#2b5470">
+      <rect x="60" y="190" width="280" height="46" rx="6"/>
+      <rect x="60" y="246" width="280" height="46" rx="6"/>
+      <rect x="60" y="302" width="280" height="46" rx="6"/>
+      <rect x="60" y="358" width="280" height="46" rx="6"/>
+    </g>
+    <g fill="#cfe3f2" font-size="13">
+      <text x="76" y="219">RPC 协议：Triple / dubbo / REST</text>
+      <text x="76" y="275">序列化：Protobuf / Hessian2 / JSON</text>
+      <text x="76" y="331">连接管理：长连接、多路复用</text>
+      <text x="76" y="387">线程模型：IO 线程与业务线程池</text>
+    </g>
+    <text x="60" y="440" fill="#4fd1c5" font-size="12">对应本系列 M3 模块（D12–D16）</text>
+  </g>
+
+  <g>
+    <rect x="400" y="110" width="320" height="380" rx="10" fill="#101c2e" stroke="#2b5470" stroke-width="1.4"/>
+    <text x="420" y="144" fill="#ff6a00" font-size="17" font-weight="700">② 治理问题</text>
+    <text x="420" y="170" fill="#6b8299" font-size="12">服务多了以后怎么找、怎么控、怎么兜底</text>
+    <g fill="#0c1626" stroke="#2b5470">
+      <rect x="420" y="190" width="280" height="46" rx="6"/>
+      <rect x="420" y="246" width="280" height="46" rx="6"/>
+      <rect x="420" y="302" width="280" height="46" rx="6"/>
+      <rect x="420" y="358" width="280" height="46" rx="6"/>
+    </g>
+    <g fill="#cfe3f2" font-size="13">
+      <text x="436" y="219">地址发现：注册中心 / 元数据中心</text>
+      <text x="436" y="275">选址：路由规则 + 负载均衡</text>
+      <text x="436" y="331">容错：重试、失败策略、并发控制</text>
+      <text x="436" y="387">流量：灰度、权重、限流熔断</text>
+    </g>
+    <text x="420" y="440" fill="#4fd1c5" font-size="12">对应本系列 M4 / M5 模块（D17–D30）</text>
+  </g>
+
+  <g>
+    <rect x="760" y="110" width="320" height="380" rx="10" fill="#101c2e" stroke="#2b5470" stroke-width="1.4"/>
+    <text x="780" y="144" fill="#ff6a00" font-size="17" font-weight="700">③ 工程问题</text>
+    <text x="780" y="170" fill="#6b8299" font-size="12">接入、观测、部署、演进</text>
+    <g fill="#0c1626" stroke="#2b5470">
+      <rect x="780" y="190" width="280" height="46" rx="6"/>
+      <rect x="780" y="246" width="280" height="46" rx="6"/>
+      <rect x="780" y="302" width="280" height="46" rx="6"/>
+      <rect x="780" y="358" width="280" height="46" rx="6"/>
+    </g>
+    <g fill="#cfe3f2" font-size="13">
+      <text x="796" y="219">编程模型：注解 / API / IDL</text>
+      <text x="796" y="275">配置形态：YAML / XML / 配置中心</text>
+      <text x="796" y="331">可观测：Metrics / Tracing / 日志</text>
+      <text x="796" y="387">部署：VM / K8s / Mesh 与版本迁移</text>
+    </g>
+    <text x="780" y="440" fill="#4fd1c5" font-size="12">对应本系列 M2 / M6 / M8 模块</text>
+  </g>
+
+  <!-- 底部：一条调用链穿过三者 -->
+  <line x1="200" y1="530" x2="920" y2="530" stroke="#ffb347" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <circle cx="200" cy="530" r="6" fill="url(#warm)"/>
+  <text x="200" y="512" fill="#ffb347" font-size="12" text-anchor="middle">Consumer</text>
+  <circle cx="560" cy="530" r="6" fill="url(#warm)"/>
+  <text x="560" y="512" fill="#ffb347" font-size="12" text-anchor="middle">Proxy → Cluster → Protocol</text>
+  <circle cx="920" cy="530" r="6" fill="url(#warm)"/>
+  <text x="920" y="512" fill="#ffb347" font-size="12" text-anchor="middle">Provider</text>
+  <text x="560" y="570" fill="#6b8299" font-size="12" text-anchor="middle">一次调用的每一个环节，都会同时用到上面三类能力中的若干项</text>
+  <text x="560" y="600" fill="#3f5a72" font-size="11" text-anchor="middle">dubbo-01 · 工程绘制，内容依据 cn.dubbo.apache.org/zh-cn/overview/what/</text>
+</svg>
