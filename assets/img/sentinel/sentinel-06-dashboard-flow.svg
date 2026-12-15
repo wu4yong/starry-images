@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 500" width="1100" height="500" role="img" aria-label="Sentinel 控制台与客户端的交互">
+  <defs>
+    <linearGradient id="bg7" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <marker id="ar7" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#5a7da8"/>
+    </marker>
+    <marker id="ar7g" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#4fd1c5"/>
+    </marker>
+    <style>
+      .t{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .d{fill:#8497b8}
+    </style>
+  </defs>
+  <rect width="1100" height="500" fill="url(#bg7)"/>
+  <text class="t" x="44" y="42" font-size="20" font-weight="700">控制台与客户端：谁主动、谁被动</text>
+  <text class="t d" x="44" y="66" font-size="12">依据官方 dashboard 页「客户端接入控制台」「监控」「规则管理及推送」自绘</text>
+
+  <!-- Dashboard -->
+  <rect x="60" y="110" width="330" height="230" rx="12" fill="#101c2e" stroke="#ffb347" stroke-width="1.6"/>
+  <text class="t" x="82" y="140" font-size="13" fill="#ffb347" font-weight="700">sentinel-dashboard.jar</text>
+  <text class="t d" x="82" y="164" font-size="10.5">默认端口 8080，仅支持单机部署</text>
+  <text class="t d" x="82" y="184" font-size="10.5">1.6.0 起有登录，默认 sentinel / sentinel</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="10.5" fill="#9fb2c9">
+    <text x="82" y="216">· 机器列表与健康状态</text>
+    <text x="82" y="238">· 簇点链路（单机实时）</text>
+    <text x="82" y="260">· 实时监控（集群聚合，5 分钟内）</text>
+    <text x="82" y="282">· 流控 / 降级 / 热点 / 系统 / 授权规则</text>
+    <text x="82" y="304">· 集群流控</text>
+    <text x="82" y="326">· 规则推送（原始 / Pull / Push）</text>
+  </g>
+
+  <!-- Client -->
+  <rect x="700" y="110" width="340" height="230" rx="12" fill="#101c2e" stroke="#4fd1c5" stroke-width="1.6"/>
+  <text class="t" x="722" y="140" font-size="13" fill="#4fd1c5" font-weight="700">你的应用（每个实例）</text>
+  <text class="t d" x="722" y="164" font-size="10.5">sentinel-core + sentinel-transport-simple-http</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="10.5" fill="#9fb2c9">
+    <text x="722" y="196">· 首次调用时才初始化，开始发心跳</text>
+    <text x="722" y="218">· 暴露 HTTP 端口 8719（csp.sentinel.api.port）</text>
+    <text x="722" y="240">· /cnode 查资源实时指标</text>
+    <text x="722" y="262">· /getRules 查当前规则</text>
+    <text x="722" y="284">· /setRules 接收控制台下发的规则</text>
+  </g>
+  <text class="t" x="722" y="316" font-size="10.5" fill="#ff8a9b">规则落地在内存，重启即失</text>
+
+  <!-- 双向箭头 -->
+  <g stroke="#4fd1c5" stroke-width="1.8" fill="none" marker-end="url(#ar7g)">
+    <path d="M700,180 L396,180"/>
+    <path d="M700,290 L396,290"/>
+  </g>
+  <text class="t d" x="420" y="170" font-size="10.5">① 心跳 + 指标上报（客户端主动）</text>
+  <text class="t d" x="420" y="312" font-size="10.5">② 规则下发（控制台调客户端 HTTP 接口）</text>
+
+  <!-- 时间一致提示 -->
+  <rect x="300" y="352" width="500" height="34" rx="7" fill="#2a1620" stroke="#ff6b81"/>
+  <text class="t" x="550" y="374" font-size="10.5" text-anchor="middle" fill="#ff8a9b">控制台与客户端机器时间必须一致，否则拉不到实时监控</text>
+
+  <!-- 底部 -->
+  <rect x="44" y="406" width="1012" height="66" rx="8" fill="#0b1524" stroke="#1f3350"/>
+  <text class="t d" x="62" y="430" font-size="11">接不上控制台时，第一现场是 ${user.home}/logs/csp/sentinel-record.log.xxx（官方指定）</text>
+  <text class="t d" x="62" y="452" font-size="11">注意：控制台的规则是「原始模式」——直接调客户端 HTTP 接口改内存，不做持久化；生产要用 Push 模式接配置中心</text>
+</svg>

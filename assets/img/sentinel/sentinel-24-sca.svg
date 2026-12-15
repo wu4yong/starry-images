@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 600" width="1140" height="600" role="img" aria-label="Spring Cloud Alibaba Sentinel Starter 自动装配的内容">
+  <defs>
+    <linearGradient id="bgQ" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <marker id="arQ" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#5a7da8"/>
+    </marker>
+    <style>
+      .t{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .d{fill:#8497b8}
+    </style>
+  </defs>
+  <rect width="1140" height="600" fill="url(#bgQ)"/>
+  <text class="t" x="48" y="44" font-size="20" font-weight="700">starter 帮你做了六件事</text>
+  <text class="t d" x="48" y="68" font-size="12">依据 Spring Cloud Alibaba 官方文档「Sentinel 进阶指南」自绘</text>
+
+  <!-- 中心 -->
+  <rect x="420" y="96" width="300" height="66" rx="9" fill="#12303a" stroke="#4fd1c5" stroke-width="1.8"/>
+  <text class="t" x="570" y="122" font-size="11" text-anchor="middle">spring-cloud-starter-alibaba-sentinel</text>
+  <text class="t d" x="570" y="144" font-size="9.5" text-anchor="middle">com.alibaba.cloud　一个依赖搞定</text>
+
+  <!-- 六个能力 -->
+  <rect x="48" y="200" width="320" height="86" rx="8" fill="#0b1524" stroke="#3b6b7a"/>
+  <text class="t" x="68" y="224" font-size="10.5" fill="#4fd1c5">① CommonFilter 自动埋点</text>
+  <text class="t d" x="68" y="246" font-size="9">Servlet 场景所有 URL 自动成为资源</text>
+  <text class="t d" x="68" y="266" font-size="9">filter.order / url-patterns / enabled 可配</text>
+
+  <rect x="410" y="200" width="320" height="86" rx="8" fill="#0b1524" stroke="#3b6b7a"/>
+  <text class="t" x="430" y="224" font-size="10.5" fill="#4fd1c5">② OpenFeign 适配</text>
+  <text class="t d" x="430" y="246" font-size="9">需 feign.sentinel.enabled=true</text>
+  <text class="t d" x="430" y="266" font-size="9">资源名 GET:http://svc/echo/{str}</text>
+
+  <rect x="772" y="200" width="320" height="86" rx="8" fill="#0b1524" stroke="#3b6b7a"/>
+  <text class="t" x="792" y="224" font-size="10.5" fill="#4fd1c5">③ RestTemplate 适配</text>
+  <text class="t d" x="792" y="246" font-size="9">@SentinelRestTemplate 注解</text>
+  <text class="t d" x="792" y="266" font-size="9">两种资源粒度（含/不含 path）</text>
+
+  <rect x="48" y="312" width="320" height="86" rx="8" fill="#0b1524" stroke="#3b6b7a"/>
+  <text class="t" x="68" y="336" font-size="10.5" fill="#4fd1c5">④ 动态数据源配置化</text>
+  <text class="t d" x="68" y="358" font-size="9">spring.cloud.sentinel.datasource.dsX.*</text>
+  <text class="t d" x="68" y="378" font-size="9">file / nacos / zk / apollo / redis</text>
+
+  <rect x="410" y="312" width="320" height="86" rx="8" fill="#0b1524" stroke="#3b6b7a"/>
+  <text class="t" x="430" y="336" font-size="10.5" fill="#4fd1c5">⑤ Gateway 自动配置</text>
+  <text class="t d" x="430" y="358" font-size="9">spring-cloud-alibaba-sentinel-gateway</text>
+  <text class="t d" x="430" y="378" font-size="9">需同时有 spring-cloud-starter-gateway</text>
+
+  <rect x="772" y="312" width="320" height="86" rx="8" fill="#0b1524" stroke="#3b6b7a"/>
+  <text class="t" x="792" y="336" font-size="10.5" fill="#4fd1c5">⑥ Actuator Endpoint</text>
+  <text class="t d" x="792" y="358" font-size="9">endpoint id = sentinel</text>
+  <text class="t d" x="792" y="378" font-size="9">暴露规则、数据源、日志路径等 15 项</text>
+
+  <g stroke="#5a7da8" stroke-width="1.3" fill="none" marker-end="url(#arQ)">
+    <path d="M470,166 L240,196"/>
+    <path d="M530,166 L550,196"/>
+    <path d="M670,166 L900,196"/>
+    <path d="M470,166 L240,308"/>
+    <path d="M570,166 L570,308"/>
+    <path d="M670,166 L900,308"/>
+  </g>
+
+  <!-- 三个回调 Bean -->
+  <rect x="48" y="428" width="614" height="146" rx="8" fill="#0b1524" stroke="#2b5470"/>
+  <text class="t" x="68" y="452" font-size="10.5" fill="#7dd3c0">容器里有这三个 Bean，Starter 会自动接管</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="9.5" fill="#9fb2c9">
+    <text x="68" y="476">UrlCleaner　　　　　→ WebCallbackManager.setUrlCleaner</text>
+    <text x="68" y="496">UrlBlockHandler　　　→ WebCallbackManager.setUrlBlockHandler</text>
+    <text x="68" y="516">RequestOriginParser　→ WebCallbackManager.setRequestOriginParser</text>
+  </g>
+  <text class="t d" x="68" y="540" font-size="9" fill="#ffb347">RequestOriginParser 是 S14 说的「框架自动传 origin」的入口</text>
+  <text class="t d" x="68" y="560" font-size="9">UrlCleaner 用来把 /foo/123 归并成 /foo/*，避免资源爆炸</text>
+
+  <!-- 关键约束 -->
+  <rect x="686" y="428" width="406" height="146" rx="8" fill="#2a1620" stroke="#ff6b81"/>
+  <text class="t" x="706" y="452" font-size="10.5" fill="#ff8a9b">三个「不生效」陷阱</text>
+  <text class="t d" x="706" y="476" font-size="9">网关场景：filter.enabled 必须 false，否则出现 URL 资源</text>
+  <text class="t d" x="706" y="496" font-size="9">网关数据源：rule-type 必须是 gw-flow，写 flow 不生效</text>
+  <text class="t d" x="706" y="516" font-size="9">Feign：不配 feign.sentinel.enabled=true 就没有 Protection</text>
+  <text class="t d" x="706" y="540" font-size="9" fill="#ffb347">RestTemplate：注解方法不存在 → 启动直接抛异常</text>
+  <text class="t d" x="706" y="560" font-size="9">UrlBlockHandler 等仅在 Servlet 环境生效，Feign/RestTemplate 不适用</text>
+</svg>

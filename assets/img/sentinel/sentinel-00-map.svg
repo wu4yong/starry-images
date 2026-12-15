@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820" role="img" aria-label="Sentinel 系列七模块 28 篇学习地图">
+  <defs>
+    <linearGradient id="bgS" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <linearGradient id="route" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4fd1c5"/>
+      <stop offset="100%" stop-color="#ffb347"/>
+    </linearGradient>
+    <style>
+      .ts{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .ds{fill:#8497b8}
+    </style>
+  </defs>
+  <rect width="1200" height="820" fill="url(#bgS)"/>
+
+  <text class="ts" x="60" y="54" font-size="23" font-weight="700">Sentinel 系列学习路线：七模块 · 28 篇</text>
+  <text class="ts ds" x="60" y="82" font-size="13">基线：官方文档站 sentinelguard.io/zh-cn/docs ＋ Sentinel 1.8.9（2025-10-17 Stable）</text>
+
+  <!-- 主干 -->
+  <line x1="150" y1="130" x2="150" y2="770" stroke="url(#route)" stroke-width="2" stroke-dasharray="6 7" opacity="0.75"/>
+
+  <!-- M1 -->
+  <g>
+    <circle cx="150" cy="152" r="7" fill="#4fd1c5"/>
+    <rect x="180" y="126" width="200" height="52" rx="8" fill="#132033" stroke="#2b5470"/>
+    <text class="ts" x="196" y="148" font-size="14" font-weight="700" fill="#4fd1c5">M1 定位与模型</text>
+    <text class="ts ds" x="196" y="168" font-size="11.5">4 篇 · 资源 / 规则 / Slot Chain</text>
+    <g>
+      <rect x="400" y="132" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#2b5470"/>
+      <text class="ts" x="443" y="157" font-size="13" text-anchor="middle">S00</text>
+      <rect x="494" y="132" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#2b5470"/>
+      <text class="ts" x="537" y="157" font-size="13" text-anchor="middle">S01</text>
+      <rect x="588" y="132" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#2b5470"/>
+      <text class="ts" x="631" y="157" font-size="13" text-anchor="middle">S02</text>
+      <rect x="682" y="132" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#2b5470"/>
+      <text class="ts" x="725" y="157" font-size="13" text-anchor="middle">S03</text>
+    </g>
+    <text class="ts ds" x="790" y="157" font-size="11.5">← 骨架，不可跳</text>
+  </g>
+
+  <!-- M2 -->
+  <g>
+    <circle cx="150" cy="242" r="7" fill="#54cad0"/>
+    <rect x="180" y="216" width="200" height="52" rx="8" fill="#132033" stroke="#2b5470"/>
+    <text class="ts" x="196" y="238" font-size="14" font-weight="700" fill="#54cad0">M2 快速上手</text>
+    <text class="ts ds" x="196" y="258" font-size="11.5">3 篇 · 跑通 + 接控制台</text>
+    <g>
+      <rect x="400" y="222" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#2b5470"/>
+      <text class="ts" x="443" y="247" font-size="13" text-anchor="middle">S04</text>
+      <rect x="494" y="222" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#2b5470"/>
+      <text class="ts" x="537" y="247" font-size="13" text-anchor="middle">S05</text>
+      <rect x="588" y="222" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#2b5470"/>
+      <text class="ts" x="631" y="247" font-size="13" text-anchor="middle">S06</text>
+    </g>
+    <text class="ts ds" x="700" y="247" font-size="11.5">← 动手环节，本篇起可跳读</text>
+  </g>
+
+  <!-- M3 -->
+  <g>
+    <circle cx="150" cy="332" r="7" fill="#5fc0cf"/>
+    <rect x="180" y="306" width="200" height="52" rx="8" fill="#132033" stroke="#2b5470"/>
+    <text class="ts" x="196" y="328" font-size="14" font-weight="700" fill="#5fc0cf">M3 流量控制</text>
+    <text class="ts ds" x="196" y="348" font-size="11.5">4 篇 · FlowRule 三种维度</text>
+    <g>
+      <rect x="400" y="312" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#2b5470"/>
+      <text class="ts" x="443" y="337" font-size="13" text-anchor="middle">S07</text>
+      <rect x="494" y="312" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#2b5470"/>
+      <text class="ts" x="537" y="337" font-size="13" text-anchor="middle">S08</text>
+      <rect x="588" y="312" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#2b5470"/>
+      <text class="ts" x="631" y="337" font-size="13" text-anchor="middle">S09</text>
+      <rect x="682" y="312" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#2b5470"/>
+      <text class="ts" x="725" y="337" font-size="13" text-anchor="middle">S10</text>
+    </g>
+  </g>
+
+  <!-- M4 -->
+  <g>
+    <circle cx="150" cy="422" r="7" fill="#7ab8c9"/>
+    <rect x="180" y="396" width="200" height="52" rx="8" fill="#132033" stroke="#2b5470"/>
+    <text class="ts" x="196" y="418" font-size="14" font-weight="700" fill="#7ab8c9">M4 熔断与系统保护</text>
+    <text class="ts ds" x="196" y="438" font-size="11.5">4 篇 · 状态机 + 系统维度</text>
+    <g>
+      <rect x="400" y="402" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#2b5470"/>
+      <text class="ts" x="443" y="427" font-size="13" text-anchor="middle">S11</text>
+      <rect x="494" y="402" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#2b5470"/>
+      <text class="ts" x="537" y="427" font-size="13" text-anchor="middle">S12</text>
+      <rect x="588" y="402" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#2b5470"/>
+      <text class="ts" x="631" y="427" font-size="13" text-anchor="middle">S13</text>
+      <rect x="682" y="402" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#2b5470"/>
+      <text class="ts" x="725" y="427" font-size="13" text-anchor="middle">S14</text>
+    </g>
+  </g>
+
+  <!-- M5 -->
+  <g>
+    <circle cx="150" cy="512" r="7" fill="#b0ac9b"/>
+    <rect x="180" y="486" width="200" height="52" rx="8" fill="#132033" stroke="#4a4a3a"/>
+    <text class="ts" x="196" y="508" font-size="14" font-weight="700" fill="#e0cf9e">M5 高级规则</text>
+    <text class="ts ds" x="196" y="528" font-size="11.5">4 篇 · 热点 / 集群 / 网关</text>
+    <g>
+      <rect x="400" y="492" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#4a4a3a"/>
+      <text class="ts" x="443" y="517" font-size="13" text-anchor="middle">S15</text>
+      <rect x="494" y="492" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#4a4a3a"/>
+      <text class="ts" x="537" y="517" font-size="13" text-anchor="middle">S16</text>
+      <rect x="588" y="492" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#4a4a3a"/>
+      <text class="ts" x="631" y="517" font-size="13" text-anchor="middle">S17</text>
+      <rect x="682" y="492" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#4a4a3a"/>
+      <text class="ts" x="725" y="517" font-size="13" text-anchor="middle">S18</text>
+    </g>
+  </g>
+
+  <!-- M6 -->
+  <g>
+    <circle cx="150" cy="602" r="7" fill="#d9ac6b"/>
+    <rect x="180" y="576" width="200" height="52" rx="8" fill="#132033" stroke="#5a4a33"/>
+    <text class="ts" x="196" y="598" font-size="14" font-weight="700" fill="#ffb347">M6 控制台与生产</text>
+    <text class="ts ds" x="196" y="618" font-size="11.5">4 篇 · 控制台 / 动态规则 / 日志</text>
+    <g>
+      <rect x="400" y="582" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#5a4a33"/>
+      <text class="ts" x="443" y="607" font-size="13" text-anchor="middle">S19</text>
+      <rect x="494" y="582" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#5a4a33"/>
+      <text class="ts" x="537" y="607" font-size="13" text-anchor="middle">S20</text>
+      <rect x="588" y="582" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#5a4a33"/>
+      <text class="ts" x="631" y="607" font-size="13" text-anchor="middle">S21</text>
+      <rect x="682" y="582" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#5a4a33"/>
+      <text class="ts" x="725" y="607" font-size="13" text-anchor="middle">S22</text>
+    </g>
+  </g>
+
+  <!-- M7 -->
+  <g>
+    <circle cx="150" cy="692" r="7" fill="#ffb347"/>
+    <rect x="180" y="666" width="200" height="52" rx="8" fill="#132033" stroke="#6b5230"/>
+    <text class="ts" x="196" y="688" font-size="14" font-weight="700" fill="#ffb347">M7 集成与实战</text>
+    <text class="ts ds" x="196" y="708" font-size="11.5">5 篇 · 注解 / SCA / 持久化</text>
+    <g>
+      <rect x="400" y="672" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#6b5230"/>
+      <text class="ts" x="443" y="697" font-size="13" text-anchor="middle">S23</text>
+      <rect x="494" y="672" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#6b5230"/>
+      <text class="ts" x="537" y="697" font-size="13" text-anchor="middle">S24</text>
+      <rect x="588" y="672" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#6b5230"/>
+      <text class="ts" x="631" y="697" font-size="13" text-anchor="middle">S25</text>
+      <rect x="682" y="672" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#6b5230"/>
+      <text class="ts" x="725" y="697" font-size="13" text-anchor="middle">S26</text>
+      <rect x="776" y="672" width="86" height="40" rx="20" fill="#0f1c2b" stroke="#6b5230"/>
+      <text class="ts" x="819" y="697" font-size="13" text-anchor="middle">S27</text>
+    </g>
+    <text class="ts ds" x="880" y="697" font-size="11.5" fill="#ffb347">终点</text>
+  </g>
+
+  <!-- 底部说明 -->
+  <rect x="60" y="752" width="1080" height="42" rx="8" fill="#0b1524" stroke="#1f3350"/>
+  <text class="ts ds" x="76" y="778" font-size="12">依赖主线：S00→S01→S02→S03 是骨架；M3/M4 是规则底座；S16 / S17 需先读 M3–M4；S26 必须在 S20 之后。</text>
+</svg>

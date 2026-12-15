@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 600" width="1140" height="600" role="img" aria-label="动态规则的推模式与拉模式">
+  <defs>
+    <linearGradient id="bgL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <marker id="arL" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#5a7da8"/>
+    </marker>
+    <style>
+      .t{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .d{fill:#8497b8}
+    </style>
+  </defs>
+  <rect width="1140" height="600" fill="url(#bgL)"/>
+  <text class="t" x="48" y="44" font-size="20" font-weight="700">规则从控制台到客户端的完整链路</text>
+  <text class="t d" x="48" y="68" font-size="12">依据官方 dynamic-rule-configuration 页「规则」「DataSource 扩展」自绘</text>
+
+  <!-- 三步链路 -->
+  <rect x="60" y="100" width="230" height="98" rx="9" fill="#0b1524" stroke="#3b6b7a"/>
+  <text class="t" x="175" y="128" font-size="10.5" text-anchor="middle">Sentinel Dashboard</text>
+  <text class="t d" x="175" y="150" font-size="9.5" text-anchor="middle">或 Config Center Dashboard</text>
+  <text class="t d" x="175" y="172" font-size="9" text-anchor="middle">① 写规则</text>
+
+  <rect x="380" y="100" width="250" height="98" rx="9" fill="#12303a" stroke="#4fd1c5" stroke-width="1.6"/>
+  <text class="t" x="505" y="128" font-size="10.5" text-anchor="middle">Config Center</text>
+  <text class="t d" x="505" y="150" font-size="9.5" text-anchor="middle">Nacos / ZooKeeper / Apollo</text>
+  <text class="t d" x="505" y="172" font-size="9" text-anchor="middle">唯一的规则真相来源</text>
+
+  <rect x="720" y="88" width="360" height="200" rx="9" fill="#0b1524" stroke="#2b5470"/>
+  <text class="t" x="740" y="112" font-size="10.5" fill="#7dd3c0">App 各机器实例</text>
+  <rect x="740" y="124" width="150" height="44" rx="6" fill="#132033" stroke="#3b6b7a"/>
+  <text class="t" x="815" y="142" font-size="9" text-anchor="middle">SentinelDataSource</text>
+  <text class="t d" x="815" y="158" font-size="8.5" text-anchor="middle">② 监听变更</text>
+  <rect x="912" y="124" width="150" height="44" rx="6" fill="#132033" stroke="#3b6b7a"/>
+  <text class="t" x="987" y="148" font-size="9" text-anchor="middle">RuleManager</text>
+  <path d="M894,146 L906,146" stroke="#5a7da8" stroke-width="1.4" fill="none" marker-end="url(#arL)"/>
+  <text class="t" x="740" y="192" font-size="9" fill="#ffb347">③ register2Property(ds.getProperty())</text>
+  <text class="t d" x="740" y="214" font-size="9">注册后，变更自动流进内存态规则</text>
+  <text class="t d" x="740" y="238" font-size="9">客户端重启 → 首次加载时从中心读一遍</text>
+  <text class="t d" x="740" y="260" font-size="9" fill="#7dd3c0">这才是「重启不丢规则」的原因</text>
+
+  <g stroke="#5a7da8" stroke-width="1.5" fill="none" marker-end="url(#arL)">
+    <path d="M292,149 L374,149"/>
+    <path d="M632,138 L714,138"/>
+  </g>
+  <text class="t d" x="333" y="140" font-size="9" text-anchor="middle">①</text>
+  <text class="t d" x="672" y="128" font-size="9" text-anchor="middle">②</text>
+
+  <!-- 推模式 -->
+  <rect x="60" y="322" width="500" height="126" rx="9" fill="#101c2e" stroke="#4fd1c5"/>
+  <text class="t" x="80" y="348" font-size="11.5" fill="#4fd1c5">推模式 Push-based</text>
+  <text class="t d" x="80" y="372" font-size="10">规则中心统一推送，客户端注册监听器时刻监听变化</text>
+  <text class="t d" x="80" y="394" font-size="10">实时性与一致性更好 —— 生产推荐</text>
+  <text class="t" x="80" y="418" font-size="9.5" fill="#ffb347">ZooKeeper / Redis / Nacos / Apollo / etcd</text>
+  <text class="t d" x="80" y="438" font-size="9">扩展方式：继承 AbstractDataSource，构造方法里挂监听器</text>
+
+  <!-- 拉模式 -->
+  <rect x="584" y="322" width="496" height="126" rx="9" fill="#101c2e" stroke="#ffb347"/>
+  <text class="t" x="604" y="348" font-size="11.5" fill="#ffb347">拉模式 Pull-based</text>
+  <text class="t d" x="604" y="372" font-size="10">客户端定期轮询拉取，规则中心可以是 RDBMS、文件、VCS</text>
+  <text class="t d" x="604" y="394" font-size="10">实现简单，但无法及时感知变更</text>
+  <text class="t" x="604" y="418" font-size="9.5" fill="#ffb347">动态文件数据源 / Consul / Eureka</text>
+  <text class="t d" x="604" y="438" font-size="9">扩展方式：继承 AutoRefreshDataSource，实现 readSource()</text>
+
+  <!-- 底部 -->
+  <rect x="60" y="470" width="1020" height="106" rx="8" fill="#0b1524" stroke="#1f3350"/>
+  <text class="t" x="80" y="494" font-size="11" fill="#4fd1c5">三种推送模式的分界（官方控制台页）</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="9.5" fill="#9fb2c9">
+    <text x="80" y="518">原始模式：控制台直接改客户端内存 —— 重启即失，只能调试</text>
+    <text x="80" y="538">Pull 模式：客户端定时拉配置中心 —— 有延迟，实现简单</text>
+    <text x="80" y="558">Push 模式：配置中心主动推 —— 秒级生效，生产推荐；集群流控必须用动态源</text>
+  </g>
+</svg>

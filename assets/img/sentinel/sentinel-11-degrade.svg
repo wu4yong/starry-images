@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" width="1120" height="600" role="img" aria-label="三种熔断策略的判定条件">
+  <defs>
+    <linearGradient id="bgC" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <style>
+      .t{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .d{fill:#8497b8}
+    </style>
+  </defs>
+  <rect width="1120" height="600" fill="url(#bgC)"/>
+  <text class="t" x="48" y="44" font-size="20" font-weight="700">三种熔断策略的判定条件</text>
+  <text class="t d" x="48" y="68" font-size="12">依据官方 circuit-breaking 页「熔断策略」与字段表自绘</text>
+
+  <!-- 慢调用比例 -->
+  <rect x="48" y="92" width="328" height="300" rx="10" fill="#0b1524" stroke="#4fd1c5"/>
+  <text class="t" x="68" y="120" font-size="12" fill="#4fd1c5">SLOW_REQUEST_RATIO 慢调用比例</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="10.5" fill="#9fb2c9">
+    <text x="68" y="148">① count = 慢调用临界 RT（ms）</text>
+    <text x="68" y="172">② RT &gt; count 的请求记为「慢调用」</text>
+    <text x="68" y="200">③ 统计窗口 statIntervalMs 内：</text>
+    <text x="84" y="222">请求数 &gt; minRequestAmount</text>
+    <text x="84" y="244">且 慢调用比例 &gt; slowRatioThreshold</text>
+    <text x="68" y="272">④ 熔断 timeWindow 秒</text>
+    <text x="68" y="296">⑤ 进入 HALF-OPEN 探测</text>
+  </g>
+  <text class="t" x="68" y="326" font-size="10.5" fill="#ffb347">grade 默认值就是它</text>
+  <text class="t d" x="68" y="350" font-size="10">三个量共同决定：RT 线 + 最小请求数 + 比例阈值</text>
+  <text class="t d" x="68" y="370" font-size="10">只配 count 不会触发，必须同时超最小请求数</text>
+
+  <!-- 异常比例 -->
+  <rect x="396" y="92" width="328" height="300" rx="10" fill="#0b1524" stroke="#7dd3c0"/>
+  <text class="t" x="416" y="120" font-size="12" fill="#7dd3c0">ERROR_RATIO 异常比例</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="10.5" fill="#9fb2c9">
+    <text x="416" y="148">① count = 异常比例阈值</text>
+    <text x="416" y="172">　 取值范围 [0.0, 1.0]</text>
+    <text x="416" y="196">　 代表 0% - 100%</text>
+    <text x="416" y="224">② 统计窗口 statIntervalMs 内：</text>
+    <text x="432" y="246">请求数 &gt; minRequestAmount</text>
+    <text x="432" y="268">且 异常比例 &gt; count</text>
+    <text x="416" y="296">③ 熔断 timeWindow 秒</text>
+    <text x="416" y="320">④ 进入 HALF-OPEN 探测</text>
+  </g>
+  <text class="t" x="416" y="350" font-size="10.5" fill="#ff8a9b">异常必须经 Tracer.trace(ex) 记录</text>
+  <text class="t d" x="416" y="370" font-size="10">BlockException 不算，被拦的请求不计入异常</text>
+
+  <!-- 异常数 -->
+  <rect x="744" y="92" width="328" height="300" rx="10" fill="#0b1524" stroke="#ff6b81"/>
+  <text class="t" x="764" y="120" font-size="12" fill="#ff8a9b">ERROR_COUNT 异常数</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="10.5" fill="#9fb2c9">
+    <text x="764" y="148">① count = 异常数阈值</text>
+    <text x="764" y="176">② 统计窗口 statIntervalMs 内</text>
+    <text x="780" y="198">异常数 &gt; count</text>
+    <text x="764" y="226">③ 熔断 timeWindow 秒</text>
+    <text x="764" y="250">④ 进入 HALF-OPEN 探测</text>
+  </g>
+  <text class="t" x="764" y="284" font-size="10.5" fill="#ffb347">注意：它不看比例、也不看 minRequestAmount</text>
+  <text class="t d" x="764" y="308" font-size="10">官方原文：当单位统计时长内的异常数目</text>
+  <text class="t d" x="764" y="326" font-size="10">超过阈值之后会自动进行熔断</text>
+  <text class="t d" x="764" y="352" font-size="10">低流量时最危险：总量少也能凑够异常数</text>
+
+  <!-- 字段表 -->
+  <rect x="48" y="412" width="1024" height="176" rx="10" fill="#101c2e" stroke="#6b5230"/>
+  <text class="t" x="68" y="438" font-size="12" fill="#ffb347">DegradeRule 字段（官方字段表，出自 basic-api-resource-rule / circuit-breaking）</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="10.5" fill="#9fb2c9">
+    <text x="68" y="464">resource            资源名</text>
+    <text x="560" y="464">grade               熔断策略，默认「慢调用比例」</text>
+    <text x="68" y="488">count               慢调用模式=临界 RT；异常模式=阈值</text>
+    <text x="560" y="488">timeWindow          熔断时长，单位 s</text>
+    <text x="68" y="512">minRequestAmount    最小请求数，默认 5（1.7.0 引入）</text>
+    <text x="560" y="512">statIntervalMs      统计时长，默认 1000ms（1.8.0 引入）</text>
+    <text x="68" y="536">slowRatioThreshold  慢调用比例阈值，仅慢调用模式有效（1.8.0）</text>
+    <text x="68" y="562" fill="#ff8a9b">同一个资源可以同时有多个降级规则（官方原文）</text>
+  </g>
+</svg>

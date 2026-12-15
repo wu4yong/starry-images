@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="1120" height="520" role="img" aria-label="规则的写入、查询与重启失效">
+  <defs>
+    <linearGradient id="bgJ" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <marker id="arJ" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#5a7da8"/>
+    </marker>
+    <style>
+      .t{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .d{fill:#8497b8}
+    </style>
+  </defs>
+  <rect width="1120" height="520" fill="url(#bgJ)"/>
+  <text class="t" x="48" y="44" font-size="20" font-weight="700">规则存在内存里：修改即刻生效，重启即刻消失</text>
+  <text class="t d" x="48" y="68" font-size="12">依据官方 basic-api-resource-rule 页「查询更改规则」「定制自己的持久化规则」自绘</text>
+
+  <!-- 三种写入 -->
+  <rect x="48" y="96" width="290" height="150" rx="10" fill="#0b1524" stroke="#2b5470"/>
+  <text class="t" x="68" y="122" font-size="11.5" fill="#4fd1c5">写入规则的三条路</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="10" fill="#9fb2c9">
+    <text x="68" y="150">① FlowRuleManager.loadRules(rules)</text>
+    <text x="68" y="172">② Dashboard 通过规则 API 推送</text>
+    <text x="68" y="194">③ DataSource 动态规则源</text>
+  </g>
+  <text class="t d" x="68" y="222" font-size="9.5">第 ② 种同样落到 ①，只是走 HTTP</text>
+
+  <!-- 内存态 -->
+  <rect x="380" y="96" width="240" height="150" rx="10" fill="#12303a" stroke="#4fd1c5" stroke-width="1.6"/>
+  <text class="t" x="500" y="126" font-size="12" text-anchor="middle" fill="#4fd1c5">RuleManager 内存态</text>
+  <text class="t d" x="500" y="152" font-size="9.5" text-anchor="middle">所有规则只在堆内存中</text>
+  <text class="t d" x="500" y="172" font-size="9.5" text-anchor="middle">修改后立即生效</text>
+  <text class="t" x="500" y="200" font-size="10" text-anchor="middle" fill="#ffb347">进程结束 → 全部丢失</text>
+  <text class="t d" x="500" y="222" font-size="9.5" text-anchor="middle">官方：如果应用重启，这个规则就会失效</text>
+
+  <!-- 查询 -->
+  <rect x="664" y="96" width="408" height="150" rx="10" fill="#0b1524" stroke="#1f3350"/>
+  <text class="t" x="684" y="122" font-size="11.5" fill="#7dd3c0">查询已加载的规则（需 transport 模块）</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="9.5" fill="#9fb2c9">
+    <text x="684" y="146">GET /getRules?type=flow|degrade|system</text>
+    <text x="684" y="166">GET /getParamRules　　　　热点参数规则</text>
+    <text x="684" y="186">GET /getParamRules?type=flow&amp;data=...</text>
+    <text x="684" y="206">GET /cnode?id=资源名　　　看 block / block(m)</text>
+  </g>
+  <text class="t d" x="684" y="232" font-size="9">例：http://localhost:8719/getRules?type=flow</text>
+
+  <g stroke="#5a7da8" stroke-width="1.5" fill="none" marker-end="url(#arJ)">
+    <path d="M340,171 L374,171"/>
+    <path d="M622,171 L658,171"/>
+  </g>
+
+  <!-- DataSource -->
+  <rect x="48" y="272" width="1024" height="110" rx="10" fill="#101c2e" stroke="#ffb347"/>
+  <text class="t" x="68" y="298" font-size="12" fill="#ffb347">官方给的兜底：实现 DataSource 接口，把规则存到外部</text>
+  <text class="t d" x="68" y="322" font-size="10.5">Node 上加载时从外部读一遍，之后靠监听/轮询同步变更——这才是生产形态</text>
+  <text class="t d" x="68" y="344" font-size="10.5">· 整合动态配置系统：ZooKeeper、Nacos　· 结合 RDBMS / NoSQL / VCS　· 配合 Dashboard</text>
+  <text class="t" x="68" y="368" font-size="10" fill="#7dd3c0">loadRules 只接受内存态对象 —— 这是它不能上生产的根本原因</text>
+
+  <!-- 五种规则 -->
+  <rect x="48" y="398" width="1024" height="90" rx="8" fill="#0b1524" stroke="#1f3350"/>
+  <text class="t" x="68" y="422" font-size="11" fill="#4fd1c5">五大规则各有一个 Manager（对应各自的 loadRules）</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="10" fill="#9fb2c9">
+    <text x="68" y="446">FlowRuleManager　　DegradeRuleManager　　SystemRuleManager</text>
+    <text x="68" y="468">AuthorityRuleManager　　ParamFlowRuleManager（+ GatewayRuleManager 网关专用）</text>
+  </g>
+</svg>

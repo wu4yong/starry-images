@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="1120" height="520" role="img" aria-label="QPS 阈值与线程数阈值的区别">
+  <defs>
+    <linearGradient id="bg8" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <style>
+      .t{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .d{fill:#8497b8}
+    </style>
+  </defs>
+  <rect width="1120" height="520" fill="url(#bg8)"/>
+  <text class="t" x="48" y="44" font-size="20" font-weight="700">grade = 1（QPS）与 grade = 0（线程数）</text>
+  <text class="t d" x="48" y="68" font-size="12">依据官方 flow-control 页「基于QPS/并发数的流量控制」自绘</text>
+
+  <!-- 左：QPS -->
+  <rect x="48" y="92" width="500" height="250" rx="10" fill="#0b1524" stroke="#2b5470"/>
+  <text class="t" x="68" y="118" font-size="12.5" fill="#4fd1c5">QPS：数「一秒内通过了多少次」</text>
+  <g stroke="#1f3350" stroke-width="1">
+    <line x1="80" y1="300" x2="520" y2="300"/>
+  </g>
+  <g fill="#4fd1c5">
+    <rect x="96" y="196" width="14" height="104"/>
+    <rect x="124" y="210" width="14" height="90"/>
+    <rect x="152" y="188" width="14" height="112"/>
+    <rect x="180" y="240" width="14" height="60"/>
+    <rect x="208" y="270" width="14" height="30"/>
+  </g>
+  <text class="t d" x="96" y="184" font-size="10.5">第 1 秒：20 次</text>
+  <text class="t d" x="226" y="264" font-size="10.5">被拦，不占计数</text>
+  <text class="t d" x="68" y="326" font-size="10.5">计数窗口：1 秒（或规则配置的统计窗口）</text>
+  <text class="t" x="68" y="200" font-size="0" fill="#000">.</text>
+  <text class="t d" x="330" y="200" font-size="10.5">阈值 count=20</text>
+  <line x1="80" y1="200" x2="520" y2="200" stroke="#ffb347" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <text class="t d" x="68" y="352" font-size="10.5">关注「单位时间内通过多少」，不关心请求何时结束</text>
+
+  <!-- 右：线程数 -->
+  <rect x="572" y="92" width="500" height="250" rx="10" fill="#0b1524" stroke="#2b5470"/>
+  <text class="t" x="592" y="118" font-size="12.5" fill="#7dd3c0">线程数：数「此刻有多少个调用还没返回」</text>
+  <g stroke="#243a5e" stroke-width="1.2" stroke-dasharray="4 5">
+    <line x1="640" y1="140" x2="640" y2="300"/>
+    <line x1="740" y1="140" x2="740" y2="300"/>
+    <line x1="840" y1="140" x2="840" y2="300"/>
+    <line x1="940" y1="140" x2="940" y2="300"/>
+  </g>
+  <g stroke="#7dd3c0" stroke-width="3" stroke-linecap="round">
+    <line x1="640" y1="170" x2="640" y2="290"/>
+    <line x1="740" y1="200" x2="740" y2="286"/>
+    <line x1="840" y1="230" x2="840" y2="292"/>
+  </g>
+  <g stroke="#3a4a63" stroke-width="3" stroke-linecap="round">
+    <line x1="940" y1="262" x2="940" y2="296"/>
+  </g>
+  <text class="t d" x="596" y="176" font-size="10.5">3 个线程仍在执行</text>
+  <text class="t d" x="896" y="252" font-size="10.5">新请求</text>
+  <text class="t" x="890" y="284" font-size="10.5" fill="#ff8a9b">立即拒绝</text>
+  <text class="t d" x="592" y="326" font-size="10.5">阈值 count = 允许同时存在的线程数</text>
+  <text class="t d" x="592" y="352" font-size="10.5">官方：不负责创建和管理线程池，只统计当前请求上下文线程数</text>
+
+  <!-- 区别条 -->
+  <rect x="48" y="368" width="1024" height="84" rx="8" fill="#101c2e" stroke="#6b5230"/>
+  <text class="t" x="68" y="394" font-size="12" fill="#ffb347">两者在压测时的表现完全不同</text>
+  <text class="t d" x="68" y="418" font-size="11">QPS 规则：只要每秒通过数没超，哪怕每个请求要 5 秒才返回，也一路放行 → 线程会被慢慢耗尽</text>
+  <text class="t d" x="68" y="440" font-size="11">线程数规则：慢请求会把并发顶到阈值，新请求立刻被拒 → 直接挡住上游被拖死，但吞吐会掉</text>
+
+  <!-- 底部 -->
+  <rect x="48" y="468" width="1024" height="36" rx="7" fill="#0b1524" stroke="#1f3350"/>
+  <text class="t d" x="66" y="491" font-size="11.5">官方硬规则：同一个资源可以对应多条限流规则，FlowSlot 会对该资源的所有规则依次遍历，直到有规则触发或遍历完毕。</text>
+</svg>

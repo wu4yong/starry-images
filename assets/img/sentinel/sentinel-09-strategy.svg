@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" role="img" aria-label="调用树、调用方与关联资源">
+  <defs>
+    <linearGradient id="bgA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <marker id="arA" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#5a7da8"/>
+    </marker>
+    <style>
+      .t{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .d{fill:#8497b8}
+    </style>
+  </defs>
+  <rect width="1120" height="560" fill="url(#bgA)"/>
+  <text class="t" x="48" y="44" font-size="20" font-weight="700">strategy 的三个维度</text>
+  <text class="t d" x="48" y="68" font-size="12">依据官方 flow-control 页「基于调用关系的流量控制」三小节自绘</text>
+
+  <!-- 调用树 -->
+  <rect x="48" y="92" width="500" height="300" rx="10" fill="#0b1524" stroke="#2b5470"/>
+  <text class="t" x="68" y="118" font-size="12" fill="#7dd3c0">链路限流：调用树</text>
+  <g>
+    <rect x="230" y="130" width="140" height="36" rx="18" fill="#12303a" stroke="#4fd1c5"/>
+    <text class="t" x="300" y="154" font-size="11" text-anchor="middle">machine-root（虚拟）</text>
+
+    <rect x="140" y="206" width="130" height="34" rx="17" fill="#132033" stroke="#7dd3c0"/>
+    <text class="t" x="205" y="228" font-size="11" text-anchor="middle">Entrance1</text>
+    <rect x="330" y="206" width="130" height="34" rx="17" fill="#132033" stroke="#7dd3c0"/>
+    <text class="t" x="395" y="228" font-size="11" text-anchor="middle">Entrance2</text>
+
+    <rect x="140" y="286" width="130" height="34" rx="17" fill="#1a2436" stroke="#3a4a63"/>
+    <text class="t" x="205" y="308" font-size="11" text-anchor="middle">DefaultNode(nodeA)</text>
+    <rect x="330" y="286" width="130" height="34" rx="17" fill="#1a2436" stroke="#3a4a63"/>
+    <text class="t" x="395" y="308" font-size="11" text-anchor="middle">DefaultNode(nodeA)</text>
+  </g>
+  <g stroke="#3f5f88" stroke-width="1.5" fill="none" marker-end="url(#arA)">
+    <path d="M270,166 L210,200"/>
+    <path d="M330,166 L390,200"/>
+    <path d="M205,240 L205,280"/>
+    <path d="M395,240 L395,280"/>
+  </g>
+  <text class="t d" x="68" y="344" font-size="10.5">同一个资源 nodeA 在每个入口下各有一份 DefaultNode</text>
+  <text class="t d" x="68" y="364" font-size="10.5">配 CHAIN + ref_identity=Entrance1 → 只统计 Entrance1 这条链</text>
+
+  <!-- 调用方 -->
+  <rect x="572" y="92" width="500" height="140" rx="10" fill="#0b1524" stroke="#2b5470"/>
+  <text class="t" x="592" y="118" font-size="12" fill="#4fd1c5">调用方限流：limitApp</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="10.5" fill="#9fb2c9">
+    <text x="592" y="142">caller1 ─┐</text>
+    <text x="592" y="162">caller2 ─┼─→ nodeA</text>
+    <text x="592" y="182">caller3 ─┘</text>
+  </g>
+  <text class="t d" x="740" y="142" font-size="10.5">default：不区分来源，总和对阈值</text>
+  <text class="t d" x="740" y="162" font-size="10.5">{origin}：只对指定来源计数</text>
+  <text class="t d" x="740" y="182" font-size="10.5">other：对除指定来源外的其余来源计数</text>
+  <text class="t" x="592" y="212" font-size="10.5" fill="#ffb347">生效顺序：{origin} &gt; other &gt; default</text>
+
+  <!-- 关联 -->
+  <rect x="572" y="252" width="500" height="140" rx="10" fill="#0b1524" stroke="#6b5230"/>
+  <text class="t" x="592" y="278" font-size="12" fill="#ffb347">关联限流：RELATE</text>
+  <g>
+    <rect x="600" y="300" width="120" height="40" rx="8" fill="#132033" stroke="#7dd3c0"/>
+    <text class="t" x="660" y="325" font-size="11" text-anchor="middle">read_db</text>
+    <rect x="800" y="300" width="120" height="40" rx="8" fill="#2a1b2e" stroke="#ff6b81"/>
+    <text class="t" x="860" y="325" font-size="11" text-anchor="middle">write_db</text>
+  </g>
+  <g stroke="#5a7da8" stroke-width="1.4" stroke-dasharray="4 4" fill="none">
+    <path d="M720,320 L794,320" marker-end="url(#arA)"/>
+    <path d="M794,332 L726,332" marker-end="url(#arA)"/>
+  </g>
+  <text class="t d" x="600" y="362" font-size="10.5">read_db 配策略=RELATE、ref=write_db</text>
+  <text class="t d" x="600" y="380" font-size="10.5">→ 写库频繁时，读请求被限流（保证写优先）</text>
+
+  <!-- 底部 -->
+  <rect x="48" y="412" width="1024" height="120" rx="8" fill="#101c2e" stroke="#1f3350"/>
+  <text class="t" x="68" y="438" font-size="12" fill="#4fd1c5">三个维度对应的字段组合</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="10.5" fill="#9fb2c9">
+    <text x="68" y="464">调用方：limitApp = default | {origin} | other</text>
+    <text x="68" y="486">链路　：strategy = RuleConstant.CHAIN　+　ref_identity = 入口资源名（由 ContextUtil.enter(name) 定义）</text>
+    <text x="68" y="508">关联　：strategy = RuleConstant.RELATE　+　ref_identity = 关联的另一个资源名</text>
+  </g>
+</svg>

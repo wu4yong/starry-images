@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 580" width="1120" height="580" role="img" aria-label="资源、规则、Entry、Context 四个概念的关系">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <marker id="ar3" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#5a7da8"/>
+    </marker>
+    <style>
+      .t{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .d{fill:#8497b8}
+    </style>
+  </defs>
+  <rect width="1120" height="580" fill="url(#bg3)"/>
+  <text class="t" x="52" y="46" font-size="21" font-weight="700">资源 · Entry · 规则 · Context 的关系</text>
+  <text class="t d" x="52" y="72" font-size="12.5">依据官方 introduction 与 basic-api-resource-rule 正文自绘</text>
+
+  <!-- 代码侧 -->
+  <rect x="52" y="100" width="300" height="200" rx="10" fill="#101c2e" stroke="#2b5470"/>
+  <text class="t" x="72" y="128" font-size="12.5" fill="#4fd1c5">你的业务代码</text>
+  <text class="t" x="72" y="160" font-size="11.5">SphU.entry("getUserById")</text>
+  <text class="t" x="72" y="182" font-size="11.5">// 业务逻辑</text>
+  <text class="t" x="72" y="204" font-size="11.5">entry.exit()</text>
+  <text class="t d" x="72" y="240" font-size="11">entry 与 exit 必须成对出现</text>
+  <text class="t d" x="72" y="260" font-size="11">否则抛 ErrorEntryFreeException</text>
+  <text class="t d" x="72" y="284" font-size="11">（官方 basic-api-resource-rule）</text>
+
+  <!-- 资源 -->
+  <rect x="430" y="130" width="260" height="140" rx="12" fill="#12303a" stroke="#4fd1c5" stroke-width="1.8"/>
+  <text class="t" x="560" y="162" font-size="15" text-anchor="middle" fill="#4fd1c5" font-weight="700">资源 resource</text>
+  <text class="t" x="560" y="190" font-size="11.5" text-anchor="middle">一段被保护的代码 / 服务 / 方法</text>
+  <text class="t d" x="560" y="214" font-size="11" text-anchor="middle">资源名 = 方法签名 / URL / 服务名</text>
+  <text class="t d" x="560" y="238" font-size="11" text-anchor="middle">资源名是规则与统计的唯一关联键</text>
+
+  <!-- Entry -->
+  <rect x="430" y="320" width="260" height="110" rx="12" fill="#132033" stroke="#7dd3c0"/>
+  <text class="t" x="560" y="350" font-size="14" text-anchor="middle" fill="#7dd3c0" font-weight="700">Entry（每次调用创建）</text>
+  <text class="t d" x="560" y="376" font-size="11" text-anchor="middle">创建时加载 Slot Chain</text>
+  <text class="t d" x="560" y="398" font-size="11" text-anchor="middle">exit() 时回写统计</text>
+  <text class="t d" x="560" y="418" font-size="11" text-anchor="middle">被拦截时抛 BlockException</text>
+
+  <!-- 规则 -->
+  <rect x="790" y="110" width="270" height="330" rx="10" fill="#101c2e" stroke="#6b5230"/>
+  <text class="t" x="810" y="138" font-size="12.5" fill="#ffb347">规则（内存态，可动态改）</text>
+  <g class="t">
+    <rect x="810" y="154" width="230" height="34" rx="6" fill="#1a2436" stroke="#3a4a63"/>
+    <text x="824" y="176" font-size="11.5">FlowRule 流量控制</text>
+    <rect x="810" y="196" width="230" height="34" rx="6" fill="#1a2436" stroke="#3a4a63"/>
+    <text x="824" y="218" font-size="11.5">DegradeRule 熔断降级</text>
+    <rect x="810" y="238" width="230" height="34" rx="6" fill="#1a2436" stroke="#3a4a63"/>
+    <text x="824" y="260" font-size="11.5">SystemRule 系统保护</text>
+    <rect x="810" y="280" width="230" height="34" rx="6" fill="#1a2436" stroke="#3a4a63"/>
+    <text x="824" y="302" font-size="11.5">AuthorityRule 来源访问</text>
+    <rect x="810" y="322" width="230" height="34" rx="6" fill="#1a2436" stroke="#3a4a63"/>
+    <text x="824" y="344" font-size="11.5">ParamFlowRule 热点参数</text>
+  </g>
+  <text class="t d" x="810" y="382" font-size="11">introduction 只说前三类；</text>
+  <text class="t d" x="810" y="402" font-size="11">basic-api-resource-rule 列出五类</text>
+  <text class="t" x="810" y="426" font-size="11" fill="#ff8a9b">规则默认只存内存，重启即失效</text>
+
+  <!-- Context -->
+  <rect x="52" y="340" width="300" height="120" rx="10" fill="#101c2e" stroke="#2b5470"/>
+  <text class="t" x="72" y="368" font-size="12.5" fill="#8fb4dd">Context（调用上下文）</text>
+  <text class="t d" x="72" y="392" font-size="11">ContextUtil.enter(name, origin)</text>
+  <text class="t d" x="72" y="414" font-size="11">origin = 调用来源，黑白名单据此判定</text>
+  <text class="t d" x="72" y="436" font-size="11">name = 入口资源名，链路限流据此划分</text>
+
+  <!-- 连线 -->
+  <g stroke="#3f5f88" stroke-width="1.6" fill="none" marker-end="url(#ar3)">
+    <path d="M352,190 L424,196"/>
+    <path d="M352,220 L424,330"/>
+    <path d="M690,190 L784,180"/>
+    <path d="M690,210 L784,250"/>
+    <path d="M690,230 L784,300"/>
+    <path d="M352,400 L424,400"/>
+  </g>
+
+  <!-- 底部：调用时序 -->
+  <rect x="52" y="496" width="1016" height="56" rx="8" fill="#0b1524" stroke="#1f3350"/>
+  <text class="t d" x="70" y="520" font-size="11.5">一次调用的顺序：进入 Entry → Slot Chain 依次执行（统计 → 各种规则判断）→ 全部通过则执行业务 → exit 回写结果</text>
+  <text class="t d" x="70" y="540" font-size="11.5">任何一环判定拦截，就不再往下走，直接抛 BlockException（或返回 false）——这就是「规则不生效」时最该看的位置</text>
+</svg>

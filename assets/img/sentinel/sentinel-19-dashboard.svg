@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" role="img" aria-label="控制台四大功能区与数据来源">
+  <defs>
+    <linearGradient id="bgK" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <marker id="arK" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#5a7da8"/>
+    </marker>
+    <style>
+      .t{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .d{fill:#8497b8}
+    </style>
+  </defs>
+  <rect width="1120" height="560" fill="url(#bgK)"/>
+  <text class="t" x="48" y="44" font-size="20" font-weight="700">控制台看到的每一样东西，都来自客户端主动上报</text>
+  <text class="t d" x="48" y="68" font-size="12">依据官方 控制台（dashboard）页「概述」「监控」「鉴权」自绘</text>
+
+  <!-- 控制台 -->
+  <rect x="48" y="96" width="330" height="332" rx="10" fill="#0b1524" stroke="#4fd1c5"/>
+  <text class="t" x="68" y="122" font-size="12" fill="#4fd1c5">Sentinel 控制台（单机部署）</text>
+
+  <rect x="68" y="138" width="290" height="58" rx="7" fill="#132033" stroke="#3b6b7a"/>
+  <text class="t" x="84" y="160" font-size="10.5">① 机器列表 / 健康状态</text>
+  <text class="t d" x="84" y="180" font-size="9">靠客户端心跳判断在线</text>
+
+  <rect x="68" y="206" width="290" height="58" rx="7" fill="#132033" stroke="#3b6b7a"/>
+  <text class="t" x="84" y="228" font-size="10.5">② 监控：单机 + 集群聚合</text>
+  <text class="t d" x="84" y="248" font-size="9">定时拉客户端监控 API，秒级</text>
+
+  <rect x="68" y="274" width="290" height="58" rx="7" fill="#2a2412" stroke="#ffb347"/>
+  <text class="t" x="84" y="296" font-size="10.5" fill="#ffb347">③ 规则管理 / 推送</text>
+  <text class="t d" x="84" y="316" font-size="9">默认原始模式：只改客户端内存</text>
+
+  <rect x="68" y="342" width="290" height="58" rx="7" fill="#132033" stroke="#3b6b7a"/>
+  <text class="t" x="84" y="364" font-size="10.5">④ 鉴权</text>
+  <text class="t d" x="84" y="384" font-size="9">1.5.0 AuthService / 1.6.0 登录</text>
+
+  <!-- 客户端 -->
+  <rect x="560" y="96" width="512" height="180" rx="10" fill="#0b1524" stroke="#2b5470"/>
+  <text class="t" x="580" y="122" font-size="11.5" fill="#7dd3c0">客户端（同一应用多实例）</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="9.5" fill="#9fb2c9">
+    <text x="580" y="148">sentinel-transport-simple-http（通信模块）</text>
+    <text x="580" y="170">-Dcsp.sentinel.dashboard.server=consoleIp:port</text>
+    <text x="580" y="192">-Dcsp.sentinel.api.port=8719（同机多应用必改）</text>
+    <text x="580" y="214">首次调用时才初始化并开始发心跳</text>
+  </g>
+  <text class="t" x="580" y="244" font-size="9.5" fill="#ffb347">客户端不引适配依赖 → 有访问量也不被统计</text>
+  <text class="t d" x="580" y="264" font-size="9.5">排查入口：${user.home}/logs/csp/sentinel-record.log.xxx</text>
+
+  <g stroke="#5a7da8" stroke-width="1.5" fill="none" marker-end="url(#arK)">
+    <path d="M560,180 L384,180"/>
+    <path d="M384,240 L554,240"/>
+  </g>
+
+  <!-- 两条时效 -->
+  <rect x="560" y="300" width="512" height="128" rx="10" fill="#2a1620" stroke="#ff6b81"/>
+  <text class="t" x="580" y="326" font-size="11.5" fill="#ff8a9b">两个容易被当成 bug 的时效限制</text>
+  <text class="t d" x="580" y="350" font-size="10">簇点链路：内存态，仅展示「启动后调用过」的资源</text>
+  <text class="t d" x="580" y="370" font-size="10">实时监控：仅存 5 分钟以内数据，持久化需自己拉监控接口</text>
+  <text class="t d" x="580" y="392" font-size="10">控制台与本机时间不一致 → 拉不到实时数据</text>
+  <text class="t d" x="580" y="414" font-size="10" fill="#ffb347">规则推送默认只改内存，重启即丢（下一篇细讲推拉模式）</text>
+
+  <!-- 底部 -->
+  <rect x="48" y="448" width="1024" height="88" rx="8" fill="#0b1524" stroke="#1f3350"/>
+  <text class="t" x="68" y="472" font-size="11" fill="#4fd1c5">官方定位（原文）</text>
+  <text class="t d" x="68" y="494" font-size="10">「Sentinel 控制台目前仅支持单机部署。Sentinel 控制台项目提供 Sentinel 功能全集示例，</text>
+  <text class="t d" x="68" y="512" font-size="10">不作为开箱即用的生产环境控制台，若希望在生产环境使用请自行进行定制和改造。」</text>
+</svg>

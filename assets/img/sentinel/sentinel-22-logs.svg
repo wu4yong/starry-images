@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 580" width="1140" height="580" role="img" aria-label="Sentinel 的三类日志与两类监控 API">
+  <defs>
+    <linearGradient id="bgN" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <style>
+      .t{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .d{fill:#8497b8}
+    </style>
+  </defs>
+  <rect width="1140" height="580" fill="url(#bgN)"/>
+  <text class="t" x="48" y="44" font-size="20" font-weight="700">日志分三类：运行日志、秒级指标、拦截日志</text>
+  <text class="t d" x="48" y="68" font-size="12">依据官方 metrics 页「历史资源数据」自绘</text>
+
+  <!-- 运行日志 -->
+  <rect x="48" y="96" width="330" height="120" rx="9" fill="#0b1524" stroke="#2b5470"/>
+  <text class="t" x="68" y="122" font-size="11.5" fill="#4fd1c5">① 运行日志</text>
+  <text class="t d" x="68" y="146" font-size="10">${user.home}/logs/csp/sentinel-record.log.xxx</text>
+  <text class="t d" x="68" y="168" font-size="9.5">看启动、SPI 加载、与控制台通信是否成功</text>
+  <text class="t d" x="68" y="190" font-size="9.5">接入控制台失败先查这个</text>
+  <text class="t d" x="68" y="208" font-size="9" fill="#ffb347">受 log.dir / log.use.pid 控制</text>
+
+  <!-- 秒级指标 -->
+  <rect x="404" y="96" width="400" height="120" rx="9" fill="#12303a" stroke="#4fd1c5" stroke-width="1.6"/>
+  <text class="t" x="424" y="122" font-size="11.5" fill="#4fd1c5">② 秒级指标日志（最重要）</text>
+  <text class="t d" x="424" y="146" font-size="9.5">${home}/logs/csp/${appName}-${pid}-metrics.log.${date}.xx</text>
+  <text class="t d" x="424" y="166" font-size="9.5">例：app-3518-metrics.log.2018-06-22.1</text>
+  <text class="t d" x="424" y="190" font-size="9.5">滚动策略：单文件 50MB，最多 6 个</text>
+  <text class="t d" x="424" y="208" font-size="9" fill="#ffb347">每行一个「秒 + 一个资源」的聚合</text>
+
+  <!-- 拦截日志 -->
+  <rect x="828" y="96" width="264" height="120" rx="9" fill="#2a1620" stroke="#ff6b81"/>
+  <text class="t" x="848" y="122" font-size="11.5" fill="#ff8a9b">③ 拦截日志</text>
+  <text class="t d" x="848" y="146" font-size="9.5">&lt;用户目录&gt;/logs/csp/sentinel-block.log</text>
+  <text class="t d" x="848" y="168" font-size="9.5">只有发生拦截才写；没有拦截就没有该文件</text>
+  <text class="t d" x="848" y="190" font-size="9.5">能看出「被谁拦、哪个 origin」</text>
+
+  <!-- metrics 八列 -->
+  <rect x="48" y="244" width="1044" height="184" rx="9" fill="#0b1524" stroke="#1f3350"/>
+  <text class="t" x="68" y="270" font-size="11.5" fill="#7dd3c0">metrics.log 一行的八个字段</text>
+  <text class="t" x="68" y="296" font-size="10" fill="#9fb2c9">1529573107000|2018-06-21 17:25:07|sayHello(java.lang.String,long)|10|3601|10|0|2</text>
+
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="9.5" fill="#8497b8">
+    <text x="68" y="326">1  时间戳</text>
+    <text x="68" y="346">2  日期时间</text>
+    <text x="68" y="366">3  资源名称</text>
+    <text x="68" y="386">4  每秒通过的请求数</text>
+    <text x="68" y="406">5  每秒被拦截的请求数</text>
+  </g>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="9.5" fill="#8497b8">
+    <text x="380" y="326">6  每秒结束的请求数（正常 + 异常）</text>
+    <text x="380" y="346">7  每秒异常数</text>
+    <text x="380" y="366">8  平均响应时间（ms）</text>
+    <text x="380" y="392" fill="#ffb347">第 4、5、6、7、8 列就是判断「规则到底生没生效」的原始数据</text>
+    <text x="380" y="412" fill="#ffb347">第 5 列持续大于 0 = 在被限流</text>
+  </g>
+
+  <!-- block.log -->
+  <rect x="48" y="448" width="516" height="110" rx="9" fill="#2a1620" stroke="#ff6b81"/>
+  <text class="t" x="68" y="472" font-size="10.5" fill="#ff8a9b">sentinel-block.log 格式</text>
+  <text class="t d" x="68" y="494" font-size="9">2014-06-20 16:35:10|1|sayHello(java.lang.String,long),FlowException,default,origin|61,0</text>
+  <text class="t d" x="68" y="514" font-size="9">时间 | 该秒第几个资源 | 资源名,异常类型,生效应用,origin | 拦截数量,0</text>
+  <text class="t d" x="68" y="534" font-size="9">FlowException 限流 / DegradeException 降级 / SystemException 系统保护</text>
+  <text class="t d" x="68" y="550" font-size="9" fill="#ffb347">最后一段「61,0」中 61 为拦截数，0 可忽略</text>
+
+  <!-- API -->
+  <rect x="588" y="448" width="504" height="110" rx="9" fill="#0b1524" stroke="#2b5470"/>
+  <text class="t" x="608" y="472" font-size="10.5" fill="#4fd1c5">实时监控 API（需 transport 模块）</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="9" fill="#9fb2c9">
+    <text x="608" y="494">GET /clusterNode　　所有簇点列表</text>
+    <text x="608" y="512">GET /cnode?id=xxx　簇点详情（支持模糊）</text>
+    <text x="608" y="530">GET /origin?id=xxx　调用者统计</text>
+    <text x="608" y="548">GET /tree　　　　　链路树；GET /metric 实时查询</text>
+  </g>
+</svg>

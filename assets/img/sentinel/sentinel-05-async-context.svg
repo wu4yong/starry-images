@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 540" width="1120" height="540" role="img" aria-label="异步调用下的 Context 与调用链关系">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <marker id="ar6" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#5a7da8"/>
+    </marker>
+    <style>
+      .t{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .d{fill:#8497b8}
+    </style>
+  </defs>
+  <rect width="1120" height="540" fill="url(#bg6)"/>
+  <text class="t" x="48" y="44" font-size="20" font-weight="700">SphU.asyncEntry 与 ContextUtil.runOnContext</text>
+  <text class="t d" x="48" y="68" font-size="12">依据官方 basic-api-resource-rule 页「方式五：异步调用支持」自绘</text>
+
+  <!-- 左：不用 runOnContext -->
+  <rect x="48" y="94" width="500" height="260" rx="10" fill="#0b1524" stroke="#3a4a63"/>
+  <text class="t" x="68" y="120" font-size="12" fill="#ff8a9b">不用 runOnContext：两条链平级</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#9fb2c9">
+    <text x="68" y="150">-parent</text>
+    <text x="96" y="176">---asyncResource</text>
+    <text x="96" y="202">---syncResource</text>
+  </g>
+  <text class="t d" x="68" y="232" font-size="10.5">asyncEntry 不会影响当前线程的 Context，</text>
+  <text class="t d" x="68" y="252" font-size="10.5">所以它和同线程的同步 entry 是兄弟，不是父子。</text>
+  <text class="t d" x="68" y="282" font-size="10.5">链路限流按调用路径统计时，这两条会被</text>
+  <text class="t d" x="68" y="302" font-size="10.5">算成两条不同的链路。</text>
+  <text class="t" x="68" y="330" font-size="10.5" fill="#ffb347">→ 异步回调里再调别的资源，需要手动切 Context</text>
+
+  <!-- 右：用 runOnContext -->
+  <rect x="572" y="94" width="500" height="260" rx="10" fill="#0b1524" stroke="#2b5470"/>
+  <text class="t" x="592" y="120" font-size="12" fill="#4fd1c5">用 ContextUtil.runOnContext：真嵌套</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#9fb2c9">
+    <text x="592" y="150">-parent</text>
+    <text x="620" y="176">---asyncInvocation</text>
+    <text x="648" y="202">-----handleResultForAsync</text>
+  </g>
+  <text class="t d" x="592" y="234" font-size="10.5">在异步回调里执行：</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="10.5" fill="#7dd3c0">
+    <text x="592" y="256">ContextUtil.runOnContext(</text>
+    <text x="612" y="276">entry.getAsyncContext(), () -&gt; { ... })</text>
+  </g>
+  <text class="t d" x="592" y="304" font-size="10.5">切换后，回调内创建的资源就挂在</text>
+  <text class="t d" x="592" y="324" font-size="10.5">异步资源下面，调用树才正确。</text>
+
+  <!-- 底部三条硬约束 -->
+  <rect x="48" y="376" width="1024" height="136" rx="8" fill="#101c2e" stroke="#6b5230"/>
+  <text class="t" x="68" y="402" font-size="12" fill="#ffb347">官方写死的三条约束（不是建议）</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="10.5" fill="#9fb2c9">
+    <text x="68" y="428">1. 热点参数 entry 传了 args，exit 必须带对应参数 —— 此时不能用 try-with-resources</text>
+    <text x="68" y="452">2. Tracer.trace(ex) 不能在 try-with-resources 的 catch 块里调用，否则异常数统计不准</text>
+    <text x="68" y="476">3. SphU.entry 与 exit 必须成对匹配，否则抛 ErrorEntryFreeException</text>
+  </g>
+</svg>

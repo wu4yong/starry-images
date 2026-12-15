@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 540" width="1120" height="540" role="img" aria-label="启动配置项的来源与优先级">
+  <defs>
+    <linearGradient id="bgM" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <marker id="arM" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#5a7da8"/>
+    </marker>
+    <style>
+      .t{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .d{fill:#8497b8}
+    </style>
+  </defs>
+  <rect width="1120" height="540" fill="url(#bgM)"/>
+  <text class="t" x="48" y="44" font-size="20" font-weight="700">同一项配在两处，JVM -D 说了算</text>
+  <text class="t d" x="48" y="68" font-size="12">依据官方 启动配置项 页「配置方式」自绘</text>
+
+  <!-- 三个来源 -->
+  <rect x="60" y="100" width="300" height="96" rx="9" fill="#12303a" stroke="#4fd1c5" stroke-width="1.6"/>
+  <text class="t" x="80" y="126" font-size="11" fill="#4fd1c5">① JVM -D 参数</text>
+  <text class="t d" x="80" y="148" font-size="9.5">-Dcsp.sentinel.dashboard.server=ip:port</text>
+  <text class="t" x="80" y="172" font-size="9.5" fill="#ffb347">优先级最高；project.name 只能这样配</text>
+
+  <rect x="60" y="212" width="300" height="96" rx="9" fill="#101c2e" stroke="#3b6b7a"/>
+  <text class="t" x="80" y="238" font-size="11" fill="#7dd3c0">② properties 文件（1.7.0+）</text>
+  <text class="t d" x="80" y="260" font-size="9.5">默认 classpath:sentinel.properties</text>
+  <text class="t d" x="80" y="282" font-size="9.5">改路径：-Dcsp.sentinel.config.file=...</text>
+
+  <rect x="60" y="324" width="300" height="96" rx="9" fill="#101c2e" stroke="#2b5470"/>
+  <text class="t" x="80" y="350" font-size="11" fill="#8497b8">③ 旧的 home 配置（1.7.0 以下）</text>
+  <text class="t d" x="80" y="372" font-size="9.5">${user_home}/logs/csp/${project.name}.properties</text>
+  <text class="t d" x="80" y="394" font-size="9.5">不含 project.name 与日志相关项</text>
+
+  <!-- 合并 -->
+  <rect x="440" y="212" width="180" height="96" rx="9" fill="#0b1524" stroke="#ffb347"/>
+  <text class="t" x="530" y="240" font-size="11" text-anchor="middle" fill="#ffb347">合并生效</text>
+  <text class="t d" x="530" y="264" font-size="9" text-anchor="middle">同项冲突 → 取 ①</text>
+  <text class="t d" x="530" y="284" font-size="9" text-anchor="middle">其余按来源覆盖</text>
+
+  <g stroke="#5a7da8" stroke-width="1.5" fill="none" marker-end="url(#arM)">
+    <path d="M364,148 L500,206"/>
+    <path d="M364,260 L434,260"/>
+    <path d="M364,372 L500,314"/>
+  </g>
+
+  <!-- 三组配置 -->
+  <rect x="680" y="100" width="380" height="120" rx="9" fill="#0b1524" stroke="#1f3350"/>
+  <text class="t" x="700" y="124" font-size="10.5" fill="#4fd1c5">基础（sentinel-core）</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="9" fill="#9fb2c9">
+    <text x="700" y="146">project.name　　应用名，默认取 main 类名</text>
+    <text x="700" y="164">csp.sentinel.app.type　默认 0（1.6.0）</text>
+    <text x="700" y="182">csp.sentinel.statistic.max.rt　默认 4900 ms（1.4.1）</text>
+    <text x="700" y="200">metric.file.single.size 50MB / total.count 6</text>
+  </g>
+
+  <rect x="680" y="236" width="380" height="120" rx="9" fill="#0b1524" stroke="#1f3350"/>
+  <text class="t" x="700" y="260" font-size="10.5" fill="#7dd3c0">日志</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="9" fill="#9fb2c9">
+    <text x="700" y="282">csp.sentinel.log.dir　默认 ${user.home}/logs/csp/（1.3.0）</text>
+    <text x="700" y="300">csp.sentinel.log.use.pid　默认 false（1.3.0）</text>
+    <text x="700" y="318">csp.sentinel.log.output.type　file / console（1.6.2）</text>
+    <text x="700" y="338" fill="#ffb347">单机多实例必须 use.pid=true</text>
+  </g>
+
+  <rect x="680" y="372" width="380" height="128" rx="9" fill="#0b1524" stroke="#1f3350"/>
+  <text class="t" x="700" y="396" font-size="10.5" fill="#ffb347">通信（sentinel-transport-common）</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="9" fill="#9fb2c9">
+    <text x="700" y="418">csp.sentinel.dashboard.server　必需，hostIp:port</text>
+    <text x="700" y="436">csp.sentinel.api.port　默认 8719，冲突自动下探</text>
+    <text x="700" y="454">csp.sentinel.heartbeat.interval.ms</text>
+    <text x="700" y="472">csp.sentinel.heartbeat.client.ip　多网卡环境用</text>
+    <text x="700" y="490">csp.sentinel.spi.classloader（1.7.0，context 用线程上下文）</text>
+  </g>
+
+  <!-- 底部 -->
+  <rect x="60" y="444" width="300" height="56" rx="8" fill="#2a2412" stroke="#ffb347"/>
+  <text class="t" x="80" y="466" font-size="10" fill="#ffb347">唯一「必需」项</text>
+  <text class="t d" x="80" y="486" font-size="9">csp.sentinel.dashboard.server</text>
+</svg>

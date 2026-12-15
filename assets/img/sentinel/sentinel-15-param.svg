@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 540" width="1100" height="540" role="img" aria-label="热点参数限流的参数分桶与例外项">
+  <defs>
+    <linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <marker id="arG" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#5a7da8"/>
+    </marker>
+    <style>
+      .t{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .d{fill:#8497b8}
+    </style>
+  </defs>
+  <rect width="1100" height="540" fill="url(#bgG)"/>
+  <text class="t" x="48" y="44" font-size="20" font-weight="700">按参数值分桶：paramIdx 决定取第几个参数</text>
+  <text class="t d" x="48" y="68" font-size="12">依据官方 parameter-flow-control 页「基本使用」「热点参数规则」自绘</text>
+
+  <!-- 调用 -->
+  <rect x="48" y="96" width="300" height="150" rx="10" fill="#0b1524" stroke="#2b5470"/>
+  <text class="t" x="68" y="122" font-size="11.5" fill="#4fd1c5">一次带参调用</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="10.5" fill="#9fb2c9">
+    <text x="68" y="148">SphU.entry(</text>
+    <text x="84" y="168">resourceName,</text>
+    <text x="84" y="188">EntryType.IN, 1,</text>
+    <text x="84" y="208">goodsId, userId   ← args</text>
+    <text x="68" y="228">);</text>
+  </g>
+  <text class="t d" x="68" y="238" font-size="9.5">索引：goodsId=0，userId=1</text>
+
+  <!-- 分桶 -->
+  <g>
+    <rect x="400" y="96" width="200" height="44" rx="8" fill="#12303a" stroke="#4fd1c5"/>
+    <text class="t" x="500" y="118" font-size="10.5" text-anchor="middle">paramIdx = 0</text>
+    <text class="t d" x="500" y="134" font-size="9.5" text-anchor="middle">按 goodsId 分桶统计</text>
+
+    <g>
+      <rect x="650" y="86" width="180" height="34" rx="6" fill="#0f2a22" stroke="#4fd1c5"/>
+      <text class="t" x="740" y="108" font-size="10" text-anchor="middle">goodsId=1001 → 5 QPS</text>
+      <rect x="650" y="128" width="180" height="34" rx="6" fill="#0f2a22" stroke="#4fd1c5"/>
+      <text class="t" x="740" y="150" font-size="10" text-anchor="middle">goodsId=1002 → 5 QPS</text>
+      <rect x="650" y="170" width="180" height="34" rx="6" fill="#2a2412" stroke="#ffb347"/>
+      <text class="t" x="740" y="192" font-size="10" text-anchor="middle" fill="#ffb347">goodsId=2001 → 10 QPS</text>
+      <text class="t d" x="844" y="192" font-size="9" fill="#ffb347">例外项</text>
+      <rect x="650" y="212" width="180" height="34" rx="6" fill="#0f2a22" stroke="#4fd1c5"/>
+      <text class="t" x="740" y="234" font-size="10" text-anchor="middle">… 其它值 → 5 QPS</text>
+    </g>
+  </g>
+  <g stroke="#5a7da8" stroke-width="1.5" fill="none" marker-end="url(#arG)">
+    <path d="M348,170 L394,130"/>
+    <path d="M600,120 L644,103"/>
+    <path d="M600,130 L644,145"/>
+    <path d="M600,140 L644,187"/>
+    <path d="M600,150 L644,229"/>
+  </g>
+
+  <!-- 依赖 -->
+  <rect x="48" y="272" width="300" height="76" rx="8" fill="#101c2e" stroke="#6b5230"/>
+  <text class="t" x="68" y="296" font-size="11" fill="#ffb347">必须先引依赖</text>
+  <text class="t d" x="68" y="318" font-size="10">sentinel-parameter-flow-control</text>
+  <text class="t d" x="68" y="336" font-size="10">不引则 ParamFlowRule 不生效</text>
+
+  <!-- 统计机制 -->
+  <rect x="380" y="272" width="320" height="76" rx="8" fill="#101c2e" stroke="#1f3350"/>
+  <text class="t" x="400" y="296" font-size="11" fill="#7dd3c0">统计机制（官方原文）</text>
+  <text class="t d" x="400" y="318" font-size="10">LRU 统计最近最常访问的热点参数</text>
+  <text class="t d" x="400" y="336" font-size="10">结合令牌桶算法做参数级别的流控</text>
+
+  <!-- 约束 -->
+  <rect x="732" y="272" width="320" height="76" rx="8" fill="#2a1620" stroke="#ff6b81"/>
+  <text class="t" x="752" y="296" font-size="11" fill="#ff8a9b">两条硬约束</text>
+  <text class="t d" x="752" y="318" font-size="10">entry 传了 args，exit 必须带同样的 args</text>
+  <text class="t d" x="752" y="336" font-size="10">例外项 / 集群维度：参数仅支持基本类型</text>
+
+  <!-- 底部 -->
+  <rect x="48" y="372" width="1004" height="140" rx="8" fill="#0b1524" stroke="#1f3350"/>
+  <text class="t" x="68" y="398" font-size="11.5" fill="#4fd1c5">ParamFlowRule 关键字段（官方表）</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="10" fill="#9fb2c9">
+    <text x="68" y="422">resource / count / paramIdx　 必填三项</text>
+    <text x="68" y="442">grade　默认 QPS　｜　durationInSec　默认 1s（1.6.0）</text>
+    <text x="68" y="462">controlBehavior　默认快速失败（1.6.0）　｜　maxQueueingTimeMs　默认 0ms（1.6.0）</text>
+    <text x="68" y="482">paramFlowItemList　例外项，不受 count 约束，仅支持基本类型与字符串</text>
+    <text x="68" y="502">clusterMode　默认 false　｜　clusterConfig　集群相关配置</text>
+  </g>
+</svg>

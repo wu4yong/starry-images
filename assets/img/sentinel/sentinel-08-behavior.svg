@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="1120" height="520" role="img" aria-label="三种流控效果的放行曲线">
+  <defs>
+    <linearGradient id="bg9" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <style>
+      .t{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .d{fill:#8497b8}
+    </style>
+  </defs>
+  <rect width="1120" height="520" fill="url(#bg9)"/>
+  <text class="t" x="48" y="44" font-size="20" font-weight="700">controlBehavior：三种放行方式</text>
+  <text class="t d" x="48" y="68" font-size="12">依据官方 flow-control 页「QPS 流量控制」三种手段自绘；纵轴为通过速率，横轴为时间</text>
+
+  <!-- 1 直接拒绝 -->
+  <rect x="48" y="92" width="328" height="230" rx="10" fill="#0b1524" stroke="#2b5470"/>
+  <text class="t" x="68" y="118" font-size="12" fill="#4fd1c5">直接拒绝 CONTROL_BEHAVIOR_DEFAULT</text>
+  <g stroke="#1f3350" stroke-width="1"><line x1="68" y1="286" x2="356" y2="286"/><line x1="68" y1="140" x2="68" y2="286"/></g>
+  <line x1="68" y1="180" x2="356" y2="180" stroke="#ffb347" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text class="t d" x="300" y="174" font-size="9.5">阈值</text>
+  <polyline points="68,286 108,180 148,180 188,180 228,180 268,180 308,180 348,180" fill="none" stroke="#4fd1c5" stroke-width="2.2"/>
+  <text class="t d" x="68" y="308" font-size="10">到阈值的瞬间就压平，超出部分抛 FlowException</text>
+
+  <!-- 2 冷启动 -->
+  <rect x="396" y="92" width="328" height="230" rx="10" fill="#0b1524" stroke="#2b5470"/>
+  <text class="t" x="416" y="118" font-size="12" fill="#7dd3c0">冷启动 CONTROL_BEHAVIOR_WARM_UP</text>
+  <g stroke="#1f3350" stroke-width="1"><line x1="416" y1="286" x2="704" y2="286"/><line x1="416" y1="140" x2="416" y2="286"/></g>
+  <line x1="416" y1="176" x2="704" y2="176" stroke="#ffb347" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <path d="M416,282 C460,278 500,250 540,214 C580,184 620,178 704,176" fill="none" stroke="#7dd3c0" stroke-width="2.2"/>
+  <text class="t d" x="416" y="308" font-size="10">从低水位缓慢爬升到阈值上限，给冷系统预热时间</text>
+
+  <!-- 3 匀速排队 -->
+  <rect x="744" y="92" width="328" height="230" rx="10" fill="#0b1524" stroke="#2b5470"/>
+  <text class="t" x="764" y="118" font-size="12" fill="#ffb347">匀速器 CONTROL_BEHAVIOR_RATE_LIMITER</text>
+  <g stroke="#1f3350" stroke-width="1"><line x1="764" y1="286" x2="1052" y2="286"/><line x1="764" y1="140" x2="764" y2="286"/></g>
+  <line x1="764" y1="190" x2="1052" y2="190" stroke="#ffb347" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <g fill="#ffb347">
+    <rect x="774" y="230" width="8" height="56"/><rect x="806" y="230" width="8" height="56"/>
+    <rect x="838" y="230" width="8" height="56"/><rect x="870" y="230" width="8" height="56"/>
+    <rect x="902" y="230" width="8" height="56"/><rect x="934" y="230" width="8" height="56"/>
+    <rect x="966" y="230" width="8" height="56"/><rect x="998" y="230" width="8" height="56"/>
+  </g>
+  <text class="t d" x="764" y="308" font-size="10">请求按固定间隔通过，对应漏桶算法</text>
+
+  <!-- 底注 -->
+  <rect x="48" y="344" width="1024" height="72" rx="8" fill="#101c2e" stroke="#6b5230"/>
+  <text class="t" x="68" y="370" font-size="12" fill="#ffb347">三条关键约束</text>
+  <text class="t d" x="68" y="392" font-size="11">① controlBehavior 只在「直接」策略下有效，官方字段表原话：不支持按调用关系限流</text>
+  <text class="t d" x="68" y="410" font-size="11">② 匀速器主要用于处理间隔性突发流量（官方举例：消息队列）—— 先攒一波，再用空闲期慢慢处理</text>
+
+  <rect x="48" y="432" width="1024" height="64" rx="8" fill="#0b1524" stroke="#1f3350"/>
+  <text class="t d" x="66" y="456" font-size="11">选型口诀（工程经验，非官方原文）：水位已知 → 直接拒绝；刚上线/低峰后迎高峰 → 冷启动；削峰填谷、允许排队 → 匀速器</text>
+  <text class="t d" x="66" y="478" font-size="11">匀速器有「最大排队等待时长」，超过仍会拒绝；这个上限在官方 FlowRule 字段表里没有列出，代码里对应 maxQueueingTimeMs</text>
+</svg>

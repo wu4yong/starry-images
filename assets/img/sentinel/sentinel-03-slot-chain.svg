@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 640" width="1160" height="640" role="img" aria-label="Sentinel 工作主流程 Slot Chain 各插槽职责">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <marker id="ar4" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#5a7da8"/>
+    </marker>
+    <style>
+      .t{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .d{fill:#8497b8}
+    </style>
+  </defs>
+  <rect width="1160" height="640" fill="url(#bg4)"/>
+  <text class="t" x="52" y="46" font-size="21" font-weight="700">Entry 创建之后的 Slot Chain</text>
+  <text class="t d" x="52" y="72" font-size="12.5">依据官方 basic-implementation 页正文与流程图重绘（官方原图链接已失效）</text>
+
+  <!-- 上行：构建与统计 -->
+  <text class="t" x="52" y="112" font-size="12" fill="#4fd1c5">① 构建调用树 + 统计</text>
+  <g>
+    <rect x="52" y="126" width="300" height="86" rx="10" fill="#12303a" stroke="#4fd1c5"/>
+    <text class="t" x="70" y="152" font-size="12.5" font-weight="700">NodeSelectorSlot</text>
+    <text class="t d" x="70" y="174" font-size="11">收集资源的路径，把调用路径</text>
+    <text class="t d" x="70" y="194" font-size="11">以树状结构存储，用于按调用路径限流降级</text>
+
+    <rect x="392" y="126" width="300" height="86" rx="10" fill="#12303a" stroke="#4fd1c5"/>
+    <text class="t" x="410" y="152" font-size="12.5" font-weight="700">ClusterBuilderSlot</text>
+    <text class="t" x="410" y="174" font-size="11">存储资源统计信息与调用者信息</text>
+    <text class="t d" x="410" y="194" font-size="11">RT / QPS / thread count，作多维度判断依据</text>
+
+    <rect x="732" y="126" width="300" height="86" rx="10" fill="#12303a" stroke="#4fd1c5"/>
+    <text class="t" x="750" y="152" font-size="12.5" font-weight="700">StatisticSlot</text>
+    <text class="t" x="750" y="174" font-size="11">记录、统计不同维度的 runtime 指标</text>
+    <text class="t d" x="750" y="194" font-size="11">pass / block / exception / rt 都在这里计数</text>
+  </g>
+  <g stroke="#3f5f88" stroke-width="1.6" fill="none" marker-end="url(#ar4)">
+    <path d="M352,169 L386,169"/>
+    <path d="M692,169 L726,169"/>
+    <path d="M1032,169 L1090,169 L1090,258 L96,258 L96,306"/>
+  </g>
+
+  <!-- 下行：规则判断 -->
+  <text class="t" x="52" y="292" font-size="12" fill="#ffb347">② 依规则判断（顺序有依赖：统计必须在规则之前）</text>
+  <g>
+    <rect x="52" y="306" width="196" height="92" rx="10" fill="#132033" stroke="#7dd3c0"/>
+    <text class="t" x="68" y="332" font-size="12" font-weight="700" fill="#7dd3c0">AuthoritySlot</text>
+    <text class="t d" x="68" y="354" font-size="10.5">按黑白名单与来源</text>
+    <text class="t d" x="68" y="372" font-size="10.5">做访问控制</text>
+
+    <rect x="268" y="306" width="196" height="92" rx="10" fill="#132033" stroke="#7dd3c0"/>
+    <text class="t" x="284" y="332" font-size="12" font-weight="700" fill="#7dd3c0">SystemSlot</text>
+    <text class="t d" x="284" y="354" font-size="10.5">按系统状态（如 load1）</text>
+    <text class="t d" x="284" y="372" font-size="10.5">控制总入口流量</text>
+
+    <rect x="484" y="306" width="196" height="92" rx="10" fill="#132033" stroke="#7dd3c0"/>
+    <text class="t" x="500" y="332" font-size="12" font-weight="700" fill="#7dd3c0">ParamFlowSlot</text>
+    <text class="t d" x="500" y="354" font-size="10.5">热点参数限流</text>
+    <text class="t d" x="500" y="372" font-size="10.5">（官方流程图中出现）</text>
+
+    <rect x="700" y="306" width="196" height="92" rx="10" fill="#132033" stroke="#ffb347"/>
+    <text class="t" x="716" y="332" font-size="12" font-weight="700" fill="#ffb347">FlowSlot</text>
+    <text class="t d" x="716" y="354" font-size="10.5">按限流规则 + 前面 slot</text>
+    <text class="t d" x="716" y="372" font-size="10.5">统计的状态做流量控制</text>
+
+    <rect x="916" y="306" width="196" height="92" rx="10" fill="#132033" stroke="#ff6b81"/>
+    <text class="t" x="932" y="332" font-size="12" font-weight="700" fill="#ff8a9b">DegradeSlot</text>
+    <text class="t d" x="932" y="354" font-size="10.5">按统计信息与预设规则</text>
+    <text class="t d" x="932" y="372" font-size="10.5">做熔断降级</text>
+  </g>
+  <g stroke="#3f5f88" stroke-width="1.6" fill="none" marker-end="url(#ar4)">
+    <path d="M248,352 L262,352"/>
+    <path d="M464,352 L478,352"/>
+    <path d="M680,352 L694,352"/>
+    <path d="M896,352 L910,352"/>
+  </g>
+
+  <!-- 结果分叉 -->
+  <g stroke="#3f5f88" stroke-width="1.6" fill="none" marker-end="url(#ar4)">
+    <path d="M1014,398 L1014,452 L620,452 L620,486"/>
+    <path d="M1014,452 L180,452 L180,486"/>
+  </g>
+  <rect x="470" y="486" width="300" height="44" rx="8" fill="#0f2a22" stroke="#4fd1c5"/>
+  <text class="t" x="620" y="514" font-size="12" text-anchor="middle" fill="#4fd1c5">全部通过 → 执行业务 → exit()</text>
+  <rect x="52" y="486" width="380" height="44" rx="8" fill="#2a1620" stroke="#ff6b81"/>
+  <text class="t" x="242" y="514" font-size="12" text-anchor="middle" fill="#ff8a9b">任一环拦截 → 抛 BlockException</text>
+
+  <!-- 扩展说明 -->
+  <rect x="820" y="486" width="292" height="92" rx="8" fill="#0b1524" stroke="#6b5230"/>
+  <text class="t" x="836" y="510" font-size="11" fill="#ffb347">SPI 扩展点（官方原文）</text>
+  <text class="t d" x="836" y="532" font-size="10.5">1.7.2 之前：SlotChainBuilder 是 SPI</text>
+  <text class="t d" x="836" y="552" font-size="10.5">1.7.2 起：ProcessorSlot 为 SPI</text>
+  <text class="t d" x="836" y="572" font-size="10.5">可自定义 slot 并编排顺序</text>
+
+  <rect x="52" y="592" width="1060" height="34" rx="7" fill="#0b1524" stroke="#1f3350"/>
+  <text class="t d" x="68" y="614" font-size="11.5">官方原文：FlowSlot「根据预设的限流规则以及前面 slot 统计的状态」判断 —— 顺序依赖是官方明写的，不是推断。</text>
+</svg>

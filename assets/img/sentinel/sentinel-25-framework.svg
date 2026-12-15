@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 640" width="1140" height="640" role="img" aria-label="Sentinel 框架适配矩阵与资源名规则">
+  <defs>
+    <linearGradient id="bgR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <style>
+      .t{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .d{fill:#8497b8}
+    </style>
+  </defs>
+  <rect width="1140" height="640" fill="url(#bgR)"/>
+  <text class="t" x="48" y="44" font-size="20" font-weight="700">五种埋点入口，决定了资源名长什么样</text>
+  <text class="t d" x="48" y="68" font-size="12">依据官方 Open-Source Integrations 页（英文版）自绘</text>
+
+  <!-- 列头 -->
+  <text class="t" x="70" y="108" font-size="10.5" fill="#4fd1c5">框架 / 场景</text>
+  <text class="t" x="330" y="108" font-size="10.5" fill="#4fd1c5">适配模块</text>
+  <text class="t" x="640" y="108" font-size="10.5" fill="#4fd1c5">资源名格式</text>
+
+  <!-- Servlet -->
+  <line x1="48" y1="124" x2="1092" y2="124" stroke="#1f3350"/>
+  <text class="t" x="70" y="150" font-size="10">Web Servlet</text>
+  <text class="t d" x="330" y="150" font-size="9">sentinel-web-servlet</text>
+  <text class="t d" x="640" y="150" font-size="9">URL 路径（需 UrlCleaner 归并）</text>
+  <text class="t d" x="640" y="170" font-size="8.5" fill="#8497b8">CommonFilter + /* 映射</text>
+
+  <!-- WebFlux -->
+  <line x1="48" y1="184" x2="1092" y2="184" stroke="#1f3350"/>
+  <text class="t" x="70" y="210" font-size="10">Spring WebFlux</text>
+  <text class="t d" x="330" y="210" font-size="9">sentinel-spring-webflux-adapter</text>
+  <text class="t d" x="640" y="210" font-size="9">WebFlux 路由 / 路径</text>
+  <text class="t d" x="640" y="230" font-size="8.5" fill="#ffb347">1.5.0 起支持，JDK 8+</text>
+
+  <!-- Dubbo -->
+  <line x1="48" y1="244" x2="1092" y2="244" stroke="#1f3350"/>
+  <text class="t" x="70" y="270" font-size="10">Dubbo</text>
+  <text class="t d" x="330" y="270" font-size="8.5">dubbo3-adapter（3.x，1.8.5+）</text>
+  <text class="t d" x="330" y="288" font-size="8.5">apache-dubbo-adapter（2.7.x，1.5.1+）</text>
+  <text class="t d" x="330" y="306" font-size="8.5">sentinel-dubbo-adapter（2.6.x 及更早）</text>
+  <text class="t d" x="640" y="270" font-size="9">接口：interfaceName</text>
+  <text class="t d" x="640" y="290" font-size="9">方法：interfaceName:methodSignature</text>
+  <text class="t d" x="640" y="310" font-size="8.5" fill="#8497b8">加依赖即自动生效，可 filter="-sentinel.dubbo.consumer.filter" 禁用</text>
+
+  <!-- gRPC -->
+  <line x1="48" y1="328" x2="1092" y2="328" stroke="#1f3350"/>
+  <text class="t" x="70" y="354" font-size="10">gRPC</text>
+  <text class="t d" x="330" y="354" font-size="9">sentinel-grpc-adapter</text>
+  <text class="t d" x="640" y="354" font-size="9">Client / Server Interceptor 拦截的服务方法</text>
+  <text class="t d" x="640" y="374" font-size="8.5" fill="#ff8a9b">当前只支持 unary 方法</text>
+
+  <!-- Reactor -->
+  <line x1="48" y1="392" x2="1092" y2="392" stroke="#1f3350"/>
+  <text class="t" x="70" y="418" font-size="10">Reactor</text>
+  <text class="t d" x="330" y="418" font-size="9">sentinel-reactor-adapter</text>
+  <text class="t d" x="640" y="418" font-size="9">transform(new SentinelReactorTransformer&lt;&gt;(resourceName))</text>
+  <text class="t d" x="640" y="438" font-size="8.5" fill="#ffb347">1.5.0 起支持，JDK 8+</text>
+
+  <!-- Gateway -->
+  <line x1="48" y1="456" x2="1092" y2="456" stroke="#1f3350"/>
+  <text class="t" x="70" y="482" font-size="10">Spring Cloud Gateway</text>
+  <text class="t d" x="330" y="482" font-size="9">sentinel-spring-cloud-gateway-adapter</text>
+  <text class="t d" x="640" y="482" font-size="9">routeId + 自定义 API 分组名</text>
+  <text class="t d" x="640" y="502" font-size="8.5" fill="#8497b8">基于 Reactor Adapter 实现</text>
+
+  <!-- Quarkus -->
+  <line x1="48" y1="520" x2="1092" y2="520" stroke="#1f3350"/>
+  <text class="t" x="70" y="546" font-size="10">Quarkus</text>
+  <text class="t d" x="330" y="546" font-size="9">sentinel-quarkus-adapter</text>
+  <text class="t d" x="640" y="546" font-size="9">JAX-RS 资源 / 方法</text>
+  <text class="t d" x="640" y="566" font-size="8.5" fill="#ffb347">1.8.0 起支持</text>
+
+  <!-- 底部 -->
+  <rect x="48" y="586" width="1044" height="42" rx="6" fill="#0b1524" stroke="#2b5470"/>
+  <text class="t d" x="68" y="612" font-size="9.5">Spring Cloud 场景下 Spring Web / WebFlux / RestTemplate / Feign / Gateway / Reactor / Zuul 由 Spring Cloud Alibaba 统一提供开箱支持（见 S24）</text>
+</svg>

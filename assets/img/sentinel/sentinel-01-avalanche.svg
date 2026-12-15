@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560" role="img" aria-label="调用链路中单个资源不稳定导致请求堆积">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <marker id="ar2" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#5a7da8"/>
+    </marker>
+    <marker id="ar2r" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#ff6b81"/>
+    </marker>
+    <style>
+      .t{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .d{fill:#8497b8}
+    </style>
+  </defs>
+  <rect width="1160" height="560" fill="url(#bg2)"/>
+  <text class="t" x="52" y="48" font-size="21" font-weight="700">一个资源不稳定，整条调用链开始堆积</text>
+  <text class="t d" x="52" y="74" font-size="12.5">依据官方 introduction 页「熔断降级」正文自绘（官方原图链接已失效）</text>
+
+  <!-- 入口层 -->
+  <g>
+    <rect x="60" y="150" width="150" height="52" rx="8" fill="#2a1b2e" stroke="#ff6b81"/>
+    <text class="t" x="135" y="182" font-size="13" text-anchor="middle">Service A</text>
+    <rect x="60" y="300" width="150" height="52" rx="8" fill="#2a1b2e" stroke="#ff6b81"/>
+    <text class="t" x="135" y="332" font-size="13" text-anchor="middle">Service B</text>
+  </g>
+
+  <!-- 中间层 -->
+  <g>
+    <rect x="400" y="104" width="150" height="52" rx="8" fill="#16233d" stroke="#2d4670"/>
+    <text class="t" x="475" y="136" font-size="13" text-anchor="middle">Service H</text>
+    <rect x="400" y="212" width="150" height="52" rx="8" fill="#2a1b2e" stroke="#ff6b81"/>
+    <text class="t" x="475" y="244" font-size="13" text-anchor="middle">Service G</text>
+    <rect x="400" y="320" width="150" height="52" rx="8" fill="#2a1b2e" stroke="#ff6b81"/>
+    <text class="t" x="475" y="352" font-size="13" text-anchor="middle">Service F</text>
+    <rect x="400" y="428" width="150" height="52" rx="8" fill="#16233d" stroke="#2d4670"/>
+    <text class="t" x="475" y="460" font-size="13" text-anchor="middle">Service I</text>
+  </g>
+
+  <!-- 末端层 -->
+  <g>
+    <rect x="820" y="80" width="150" height="52" rx="8" fill="#16233d" stroke="#2d4670"/>
+    <text class="t" x="895" y="112" font-size="13" text-anchor="middle">Service C</text>
+    <rect x="820" y="266" width="150" height="52" rx="8" fill="#4a1620" stroke="#ff4d6d" stroke-width="2"/>
+    <text class="t" x="895" y="298" font-size="13" text-anchor="middle" fill="#ff8a9b">Service D（变慢）</text>
+    <rect x="820" y="452" width="150" height="52" rx="8" fill="#16233d" stroke="#2d4670"/>
+    <text class="t" x="895" y="484" font-size="13" text-anchor="middle">Service E</text>
+  </g>
+
+  <!-- 连线：正常 -->
+  <g stroke="#3f5f88" stroke-width="1.6" fill="none" marker-end="url(#ar2)">
+    <path d="M210,170 L394,130"/>
+    <path d="M550,130 L814,106"/>
+    <path d="M210,320 L394,446"/>
+    <path d="M550,454 L814,478"/>
+    <path d="M210,170 L394,238"/>
+    <path d="M210,320 L394,346"/>
+  </g>
+  <!-- 连线：异常（红） -->
+  <g stroke="#ff6b81" stroke-width="1.8" fill="none" marker-end="url(#ar2r)">
+    <path d="M550,238 L814,286"/>
+    <path d="M550,346 L814,296"/>
+  </g>
+
+  <!-- 线程堆积示意 -->
+  <g fill="#ff8a9b" font-size="11.5" font-family="'JetBrains Mono',Consolas,monospace">
+    <rect x="620" y="196" width="180" height="24" rx="5" fill="#0f1b30" stroke="#7a3040"/>
+    <text x="630" y="213">并发线程数逐步堆积 →</text>
+    <rect x="620" y="330" width="180" height="24" rx="5" fill="#0f1b30" stroke="#7a3040"/>
+    <text x="630" y="347">新请求排队 →</text>
+  </g>
+
+  <!-- 结论条 -->
+  <rect x="52" y="510" width="1056" height="36" rx="7" fill="#0b1524" stroke="#1f3350"/>
+  <text class="t d" x="68" y="533" font-size="12">官方原文：调用链路中的某个资源出现不稳定，最终会导致请求发生堆积 —— 这就是熔断降级要解决的问题域。</text>
+</svg>

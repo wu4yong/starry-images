@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 660" width="1140" height="660" role="img" aria-label="限流不生效的排查决策树">
+  <defs>
+    <linearGradient id="bgT" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="100%" stop-color="#0d1a2e"/>
+    </linearGradient>
+    <marker id="arT" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#5a7da8"/>
+    </marker>
+    <style>
+      .t{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .d{fill:#8497b8}
+    </style>
+  </defs>
+  <rect width="1140" height="660" fill="url(#bgT)"/>
+  <text class="t" x="48" y="44" font-size="20" font-weight="700">「规则不生效」的六步排查树</text>
+  <text class="t d" x="48" y="68" font-size="12">按本系列各篇讲过的官方约束整理出的排查顺序</text>
+
+  <!-- 起点 -->
+  <rect x="430" y="96" width="280" height="54" rx="9" fill="#12303a" stroke="#4fd1c5" stroke-width="1.6"/>
+  <text class="t" x="570" y="130" font-size="11" text-anchor="middle">规则配了，但没被限流</text>
+
+  <!-- 1 -->
+  <rect x="60" y="184" width="240" height="76" rx="8" fill="#0b1524" stroke="#3b6b7a"/>
+  <text class="t" x="80" y="208" font-size="10" fill="#4fd1c5">① 资源存在吗</text>
+  <text class="t d" x="80" y="230" font-size="9">GET /cnode?id=资源名</text>
+  <text class="t d" x="80" y="248" font-size="9">或控制台「簇点链路」</text>
+
+  <!-- 2 -->
+  <rect x="330" y="184" width="240" height="76" rx="8" fill="#0b1524" stroke="#3b6b7a"/>
+  <text class="t" x="350" y="208" font-size="10" fill="#4fd1c5">② 规则加载了吗</text>
+  <text class="t d" x="350" y="230" font-size="9">GET /getRules?type=flow</text>
+  <text class="t d" x="350" y="248" font-size="9">或 /actuator/sentinel</text>
+
+  <!-- 3 -->
+  <rect x="600" y="184" width="240" height="76" rx="8" fill="#0b1524" stroke="#3b6b7a"/>
+  <text class="t" x="620" y="208" font-size="10" fill="#4fd1c5">③ 资源名对得上吗</text>
+  <text class="t d" x="620" y="230" font-size="9">SCG 前缀 / Dubbo 签名</text>
+  <text class="t d" x="620" y="248" font-size="9">Feign 的 GET:http://…</text>
+
+  <!-- 4 -->
+  <rect x="870" y="184" width="220" height="76" rx="8" fill="#0b1524" stroke="#3b6b7a"/>
+  <text class="t" x="890" y="208" font-size="10" fill="#4fd1c5">④ 窗口内有量吗</text>
+  <text class="t d" x="890" y="230" font-size="9">压到阈值了吗</text>
+  <text class="t d" x="890" y="248" font-size="9">cnode 的 pass 在涨吗</text>
+
+  <!-- 5 -->
+  <rect x="330" y="300" width="240" height="86" rx="8" fill="#2a2412" stroke="#ffb347"/>
+  <text class="t" x="350" y="324" font-size="10" fill="#ffb347">⑤ 依赖引全了吗</text>
+  <text class="t d" x="350" y="346" font-size="9">热点：parameter-flow-control</text>
+  <text class="t d" x="350" y="364" font-size="9">集群：cluster-client/server</text>
+  <text class="t d" x="350" y="380" font-size="9">监控：transport-simple-http</text>
+
+  <!-- 6 -->
+  <rect x="600" y="300" width="240" height="86" rx="8" fill="#2a2412" stroke="#ffb347"/>
+  <text class="t" x="620" y="324" font-size="10" fill="#ffb347">⑥ Slot 生效了吗</text>
+  <text class="t d" x="620" y="346" font-size="9">注解：SentinelResourceAspect</text>
+  <text class="t d" x="620" y="364" font-size="9">是否注册为 Bean</text>
+  <text class="t d" x="620" y="380" font-size="9">private / 同类调用不织入</text>
+
+  <!-- 结果 -->
+  <rect x="60" y="306" width="240" height="74" rx="8" fill="#2a1620" stroke="#ff6b81"/>
+  <text class="t" x="80" y="330" font-size="10" fill="#ff8a9b">资源不存在</text>
+  <text class="t d" x="80" y="352" font-size="9">写法错了：private、try-with-resources</text>
+  <text class="t d" x="80" y="370" font-size="9">或入口没走 Filter</text>
+
+  <rect x="870" y="306" width="220" height="74" rx="8" fill="#0f2a22" stroke="#4fd1c5"/>
+  <text class="t" x="890" y="330" font-size="10" fill="#7dd3c0">一切正常</text>
+  <text class="t d" x="890" y="352" font-size="9">只是流量没到阈值</text>
+  <text class="t d" x="890" y="370" font-size="9">降阈值验证一次</text>
+
+  <g stroke="#5a7da8" stroke-width="1.3" fill="none" marker-end="url(#arT)">
+    <path d="M500,152 L180,180"/>
+    <path d="M540,152 L450,180"/>
+    <path d="M600,152 L720,180"/>
+    <path d="M660,152 L980,180"/>
+    <path d="M330,262 L200,300"/>
+    <path d="M450,262 L450,296"/>
+    <path d="M720,262 L720,296"/>
+    <path d="M980,262 L980,300"/>
+  </g>
+
+  <!-- 底部两个关键指标 -->
+  <rect x="60" y="420" width="500" height="106" rx="8" fill="#0b1524" stroke="#2b5470"/>
+  <text class="t" x="80" y="446" font-size="10.5" fill="#4fd1c5">判定的唯一硬指标</text>
+  <text class="t d" x="80" y="470" font-size="9.5">cnode 的 blocked / 1m-block 在涨 → 规则确实生效了</text>
+  <text class="t d" x="80" y="492" font-size="9.5">sentinel-block.log 出现记录 → 拦截真实发生</text>
+  <text class="t d" x="80" y="514" font-size="9" fill="#ffb347">别用「看起来没被限」当结论，看计数</text>
+
+  <rect x="584" y="420" width="508" height="106" rx="8" fill="#0b1524" stroke="#1f3350"/>
+  <text class="t" x="604" y="446" font-size="10.5" fill="#ffb347">最容易忽略的一条</text>
+  <text class="t d" x="604" y="470" font-size="9.5">规则存在客户端内存，不在控制台数据库</text>
+  <text class="t d" x="604" y="492" font-size="9.5">控制台「有规则」≠ 客户端「有规则」</text>
+  <text class="t d" x="604" y="514" font-size="9" fill="#ff8a9b">重启一次应用，是检验这件事最快的方法</text>
+
+  <!-- 尾巴 -->
+  <text class="t d" x="60" y="570" font-size="9.5">这条排查链对应篇目：①S02/S03　②S18/S24　③S17/S24/S25　④S07　⑤S15/S16/S22　⑥S23</text>
+  <text class="t d" x="60" y="596" font-size="9.5">若六步都过了仍不符预期，检查是否为历史版本差异（1.6.0 前后 fallback 语义、1.7.0 properties 配置方式等）</text>
+</svg>
