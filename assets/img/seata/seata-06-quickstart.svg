@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="Seata 单机快速起步流程">
+  <defs>
+    <linearGradient id="bgq" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080d1a"/>
+      <stop offset="100%" stop-color="#101c38"/>
+    </linearGradient>
+    <marker id="aq" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#6a8ac9"/>
+    </marker>
+    <style>
+      .tq{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .dq{fill:#8497b8}
+    </style>
+  </defs>
+  <rect width="1200" height="620" fill="url(#bgq)"/>
+  <text class="tq" x="60" y="52" font-size="21" font-weight="700">单机起步五步：下载、解压、选 store、起 8091、验通</text>
+
+  <!-- step 1 -->
+  <rect x="60" y="96" width="330" height="140" rx="10" fill="#0d1628" stroke="#25395e"/>
+  <text class="tq" x="80" y="124" font-size="14">① 下载分发包</text>
+  <text class="tq dq" x="80" y="150" font-size="12">GitHub Releases 取 seata-server</text>
+  <text class="tq dq" x="80" y="172" font-size="12">解压后有两个目录：</text>
+  <text class="tq dq" x="80" y="194" font-size="12">seata-server/ 与 seata-namingserver/</text>
+  <text class="tq dq" x="80" y="216" font-size="12">两者是独立组件，不是同一进程</text>
+
+  <!-- step 2 -->
+  <rect x="450" y="96" width="330" height="140" rx="10" fill="#0d1628" stroke="#25395e"/>
+  <text class="tq" x="470" y="124" font-size="14">② 看 conf 目录</text>
+  <text class="tq dq" x="470" y="150" font-size="12">application.yml：实际生效配置</text>
+  <text class="tq dq" x="470" y="172" font-size="12">application.example.yml：完整示例</text>
+  <text class="tq dq" x="470" y="194" font-size="12">演示先用 file 模式，零外部依赖</text>
+  <text class="tq dq" x="470" y="216" font-size="12">生产换 db / redis / raft</text>
+
+  <!-- step 3 -->
+  <rect x="840" y="96" width="300" height="140" rx="10" fill="#0d1628" stroke="#25395e"/>
+  <text class="tq" x="860" y="124" font-size="14">③ 选 store 模式</text>
+  <text class="tq dq" x="860" y="150" font-size="12">file：不支持 HA，单机最快</text>
+  <text class="tq dq" x="860" y="172" font-size="12">db：五张表，HA 标配</text>
+  <text class="tq dq" x="860" y="194" font-size="12">redis：快，注意持久化</text>
+  <text class="tq dq" x="860" y="216" font-size="12">raft：存算一体</text>
+
+  <!-- step 4 -->
+  <rect x="450" y="300" width="330" height="150" rx="10" fill="#132a2a" stroke="#4fd1c5" stroke-width="1.6"/>
+  <text class="tq" x="470" y="328" font-size="14" fill="#4fd1c5">④ 启动 seata-server</text>
+  <text class="tq dq" x="470" y="354" font-size="12">sh bin/seata-server.sh -h 127.0.0.1</text>
+  <text class="tq dq" x="470" y="376" font-size="12">　　-p 8091 -m file</text>
+  <text class="tq dq" x="470" y="398" font-size="12">-h 必须是 IP 字面量，不可为主机名</text>
+  <text class="tq dq" x="470" y="420" font-size="12">-p 默认 8091（RPC + HTTP API 同端口）</text>
+  <text class="tq dq" x="470" y="442" font-size="12">未设 JVM_XMX 时脚本自动算堆</text>
+
+  <!-- step 5 -->
+  <rect x="840" y="300" width="300" height="150" rx="10" fill="#1b1a2e" stroke="#6a5acd"/>
+  <text class="tq" x="860" y="328" font-size="14" fill="#a99bff">⑤ 验证与接入</text>
+  <text class="tq dq" x="860" y="354" font-size="12">8091 端口能连通 = TC 起来了</text>
+  <text class="tq dq" x="860" y="376" font-size="12">2.4+ 控制台在 namingserver 8081</text>
+  <text class="tq dq" x="860" y="398" font-size="12">客户端配 tx-service-group</text>
+  <text class="tq dq" x="860" y="420" font-size="12">业务库建 undo_log</text>
+  <text class="tq dq" x="860" y="442" font-size="12">加一个 @GlobalTransactional 试跑</text>
+
+  <!-- 流程箭头 -->
+  <g stroke="#6a8ac9" stroke-width="1.6" fill="none" marker-end="url(#aq)">
+    <path d="M390,166 L446,166"/>
+    <path d="M780,166 L836,166"/>
+    <path d="M990,236 L990,270 L615,270 L615,296"/>
+    <path d="M780,375 L836,375"/>
+  </g>
+
+  <text class="tq dq" x="60" y="500" font-size="12.5">口径来源：官方《部署指南》与《快速启动》。Server 兼容 JDK 8 / 17 / 21 / 25（推荐 17+）；NamingServer 需 JDK 25+。</text>
+  <text class="tq dq" x="60" y="524" font-size="12.5">常见卡点：-h 写了主机名；store.mode=db 但没建表或没放 MySQL 驱动（≥2.5 直接放 lib/）。</text>
+  <text class="tq dq" x="60" y="548" font-size="12.5">file 模式只适合演示：官方标注「不支持 HA」，且单条全局会话上限受 store.file.maxGlobalSessionSize 约束。</text>
+</svg>

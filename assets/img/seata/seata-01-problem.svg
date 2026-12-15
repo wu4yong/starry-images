@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="本地事务与跨服务事务的边界对比">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080d1a"/>
+      <stop offset="100%" stop-color="#101c38"/>
+    </linearGradient>
+    <marker id="arw2" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#6a8ac9"/>
+    </marker>
+    <style>
+      .t2{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .d2{fill:#8497b8}
+      .ok{fill:#4fd1c5}
+      .bad{fill:#ff6b81}
+    </style>
+  </defs>
+  <rect width="1200" height="560" fill="url(#bg2)"/>
+
+  <text class="t2" x="60" y="58" font-size="24" font-weight="700">一个本地事务 vs 三个本地事务</text>
+
+  <!-- 左：单库 -->
+  <g>
+    <text class="t2 d2" x="60" y="100" font-size="14">① 单库：原子性由数据库保证</text>
+    <rect x="60" y="118" width="440" height="330" rx="12" fill="#0d1628" stroke="#25395e"/>
+    <rect x="110" y="150" width="340" height="54" rx="8" fill="#16233d" stroke="#2d4670"/>
+    <text class="t2" x="132" y="183" font-size="15">Service（一个应用）</text>
+    <rect x="110" y="240" width="340" height="54" rx="8" fill="#16233d" stroke="#2d4670"/>
+    <text class="t2" x="132" y="273" font-size="15">@Transactional</text>
+    <rect x="110" y="330" width="340" height="72" rx="8" fill="#132a2a" stroke="#2f6b63"/>
+    <text class="t2 ok" x="132" y="360" font-size="15">DB（唯一数据源）</text>
+    <text class="t2 d2" x="132" y="384" font-size="12.5">BEGIN → UPDATE ×N → COMMIT / ROLLBACK</text>
+    <g stroke="#6a8ac9" stroke-width="1.5" fill="none" marker-end="url(#arw2)">
+      <path d="M280,204 L280,236"/>
+      <path d="M280,294 L280,326"/>
+    </g>
+    <text class="t2 ok" x="60" y="482" font-size="13.5">失败任一步：数据库整体回滚，数据一致</text>
+  </g>
+
+  <!-- 右：三库 -->
+  <g>
+    <text class="t2 d2" x="620" y="100" font-size="14">② 跨服务：三个独立的本地事务</text>
+    <rect x="620" y="118" width="520" height="330" rx="12" fill="#0d1628" stroke="#25395e"/>
+    <rect x="650" y="146" width="150" height="44" rx="7" fill="#16233d" stroke="#2d4670"/>
+    <text class="t2" x="668" y="174" font-size="13.5">库存服务</text>
+    <rect x="650" y="212" width="150" height="44" rx="7" fill="#16233d" stroke="#2d4670"/>
+    <text class="t2" x="668" y="240" font-size="13.5">订单服务</text>
+    <rect x="650" y="278" width="150" height="44" rx="7" fill="#16233d" stroke="#2d4670"/>
+    <text class="t2" x="668" y="306" font-size="13.5">账户服务</text>
+
+    <rect x="880" y="146" width="220" height="44" rx="7" fill="#132a2a" stroke="#2f6b63"/>
+    <text class="t2 ok" x="898" y="174" font-size="13">stock DB · 已提交</text>
+    <rect x="880" y="212" width="220" height="44" rx="7" fill="#132a2a" stroke="#2f6b63"/>
+    <text class="t2 ok" x="898" y="240" font-size="13">order DB · 已提交</text>
+    <rect x="880" y="278" width="220" height="44" rx="7" fill="#2a1620" stroke="#7a2d3c"/>
+    <text class="t2 bad" x="898" y="306" font-size="13">account DB · 回滚</text>
+
+    <g stroke="#6a8ac9" stroke-width="1.5" fill="none" marker-end="url(#arw2)">
+      <path d="M800,168 L876,168"/>
+      <path d="M800,234 L876,234"/>
+      <path d="M800,300 L876,300"/>
+      <path d="M725,190 L725,208"/>
+      <path d="M725,256 L725,274"/>
+    </g>
+    <text class="t2 bad" x="620" y="482" font-size="13.5">第三步失败：前两步已提交，数据库无机制撤回</text>
+  </g>
+</svg>

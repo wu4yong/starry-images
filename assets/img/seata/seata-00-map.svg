@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="Seata 系列学习地图">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080d1a"/>
+      <stop offset="55%" stop-color="#0d1730"/>
+      <stop offset="100%" stop-color="#131f3d"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4fd1c5"/>
+      <stop offset="100%" stop-color="#7aa2ff"/>
+    </linearGradient>
+    <marker id="arw" markerWidth="10" markerHeight="10" refX="8" refY="3.2" orient="auto">
+      <path d="M0,0 L8,3.2 L0,6.4 z" fill="#5b7bbd"/>
+    </marker>
+    <style>
+      .t{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .dim{fill:#8497b8}
+      .box{fill:#101a30;stroke:#25395e;stroke-width:1.4;rx:10}
+      .lbl{font-size:15px;font-weight:600}
+      .sm{font-size:12.5px}
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="url(#bg)"/>
+  <g opacity="0.5">
+    <circle cx="120" cy="90" r="1.6" fill="#7aa2ff"/>
+    <circle cx="980" cy="70" r="1.2" fill="#4fd1c5"/>
+    <circle cx="1080" cy="540" r="1.4" fill="#7aa2ff"/>
+    <circle cx="210" cy="560" r="1.1" fill="#4fd1c5"/>
+    <circle cx="640" cy="42" r="1" fill="#8fb3ff"/>
+  </g>
+
+  <text class="t" x="60" y="66" font-size="30" font-weight="700" fill="url(#accent)">SEATA 学习地图</text>
+  <text class="t dim" x="60" y="94" font-size="14">39 讲 · 7 个模块 · 官方文档 v2.6</text>
+
+  <g>
+    <rect class="box" x="60" y="130" width="300" height="86" rx="10"/>
+    <text class="t lbl" x="82" y="160">M1 定位与模型</text>
+    <text class="t dim sm" x="82" y="184">SE00–SE04 · 5 讲</text>
+    <text class="t dim sm" x="82" y="204">先建立 TM/TC/RM 心智模型</text>
+
+    <rect class="box" x="450" y="130" width="300" height="86" rx="10"/>
+    <text class="t lbl" x="472" y="160">M2 部署</text>
+    <text class="t dim sm" x="472" y="184">SE05–SE10 · 6 讲</text>
+    <text class="t dim sm" x="472" y="204">把 TC 跑起来，连得上</text>
+
+    <rect class="box" x="840" y="130" width="300" height="86" rx="10"/>
+    <text class="t lbl" x="862" y="160">M3 配置体系</text>
+    <text class="t dim sm" x="862" y="184">SE11–SE16 · 6 讲</text>
+    <text class="t dim sm" x="862" y="204">server / client 配置项全解</text>
+
+    <rect class="box" x="60" y="300" width="300" height="86" rx="10"/>
+    <text class="t lbl" x="82" y="330">M4 客户端接入</text>
+    <text class="t dim sm" x="82" y="354">SE17–SE21 · 5 讲</text>
+    <text class="t dim sm" x="82" y="374">数据源代理与 RPC 传播</text>
+
+    <rect class="box" x="450" y="300" width="300" height="86" rx="10"/>
+    <text class="t lbl" x="472" y="330">M5 四种事务模式</text>
+    <text class="t dim sm" x="472" y="354">SE22–SE30 · 9 讲</text>
+    <text class="t dim sm" x="472" y="374">AT / TCC / Saga / XA</text>
+
+    <rect class="box" x="840" y="300" width="300" height="86" rx="10"/>
+    <text class="t lbl" x="862" y="330">M6 运维与可观测</text>
+    <text class="t dim sm" x="862" y="354">SE31–SE34 · 4 讲</text>
+    <text class="t dim sm" x="862" y="374">状态机、控制台、指标</text>
+
+    <rect class="box" x="450" y="470" width="300" height="86" rx="10"/>
+    <text class="t lbl" x="472" y="500">M7 实战</text>
+    <text class="t dim sm" x="472" y="524">SE35–SE38 · 4 讲</text>
+    <text class="t dim sm" x="472" y="544">复盘、故障手册、上线清单</text>
+  </g>
+
+  <g stroke="#5b7bbd" stroke-width="1.6" fill="none" marker-end="url(#arw)">
+    <path d="M360,173 L444,173"/>
+    <path d="M750,173 L834,173"/>
+    <path d="M990,220 L990,260 L800,260 L800,296"/>
+    <path d="M840,343 L754,343"/>
+    <path d="M450,343 L364,343"/>
+    <path d="M210,220 L210,260 L420,260 L420,296"/>
+    <path d="M600,390 L600,466"/>
+  </g>
+
+  <text class="t dim" x="60" y="606" font-size="12.5">读法：先 M1–M2 打通链路，再按模式挑 M5；M3 与 M4 是排错时最常回查的两块。</text>
+</svg>

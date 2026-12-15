@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="Seata 事务分组到 TC 集群的寻址链路">
+  <defs>
+    <linearGradient id="bgt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080d1a"/>
+      <stop offset="100%" stop-color="#101c38"/>
+    </linearGradient>
+    <marker id="at" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#6a8ac9"/>
+    </marker>
+    <style>
+      .tt{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .dt{fill:#8497b8}
+    </style>
+  </defs>
+  <rect width="1200" height="620" fill="url(#bgt)"/>
+  <text class="tt" x="60" y="52" font-size="21" font-weight="700">事务分组到 TC 实例：官方四步寻址链路</text>
+
+  <!-- 1 分组 -->
+  <rect x="60" y="100" width="240" height="150" rx="10" fill="#0d1628" stroke="#25395e"/>
+  <text class="tt" x="80" y="128" font-size="14">① 事务分组（逻辑）</text>
+  <text class="tt dt" x="80" y="156" font-size="12">seata.tx-service-group</text>
+  <text class="tt dt" x="80" y="178" font-size="12">= trade_tx_group</text>
+  <text class="tt dt" x="80" y="206" font-size="12">客户端自行定义的名字</text>
+  <text class="tt dt" x="80" y="228" font-size="12">不配则取 name + 后缀</text>
+
+  <!-- 2 映射 -->
+  <rect x="330" y="100" width="270" height="150" rx="10" fill="#0d1628" stroke="#25395e"/>
+  <text class="tt" x="350" y="128" font-size="14">② 查映射得集群名</text>
+  <text class="tt dt" x="350" y="156" font-size="12">service.vgroupMapping.</text>
+  <text class="tt dt" x="350" y="176" font-size="12">　trade_tx_group = default</text>
+  <text class="tt dt" x="350" y="204" font-size="12">存在配置中心里</text>
+  <text class="tt dt" x="350" y="226" font-size="12">值 = TC 集群的名称</text>
+
+  <!-- 3 拼服务名 -->
+  <rect x="630" y="100" width="250" height="150" rx="10" fill="#0d1628" stroke="#25395e"/>
+  <text class="tt" x="650" y="128" font-size="14">③ 拼服务名</text>
+  <text class="tt dt" x="650" y="156" font-size="12">前后缀 + 集群名</text>
+  <text class="tt dt" x="650" y="178" font-size="12">各注册中心实现不同</text>
+  <text class="tt dt" x="650" y="206" font-size="12">前提：Server 已注册</text>
+  <text class="tt dt" x="650" y="228" font-size="12">且 cluster 名一致</text>
+
+  <!-- 4 拉列表 -->
+  <rect x="910" y="100" width="230" height="150" rx="10" fill="#132a2a" stroke="#4fd1c5" stroke-width="1.6"/>
+  <text class="tt" x="930" y="128" font-size="14" fill="#4fd1c5">④ 拉实例列表</text>
+  <text class="tt dt" x="930" y="156" font-size="12">去注册中心按服务名</text>
+  <text class="tt dt" x="930" y="178" font-size="12">取得真实 TC 节点</text>
+  <text class="tt dt" x="930" y="206" font-size="12">随后建全局事务</text>
+  <text class="tt dt" x="930" y="228" font-size="12">Begin → XID</text>
+
+  <g stroke="#6a8ac9" stroke-width="1.6" fill="none" marker-end="url(#at)">
+    <path d="M300,175 L326,175"/>
+    <path d="M600,175 L626,175"/>
+    <path d="M880,175 L906,175"/>
+  </g>
+
+  <!-- 下半：两种接法对比 -->
+  <rect x="60" y="300" width="520" height="180" rx="10" fill="#0d1628" stroke="#25395e"/>
+  <text class="tt" x="80" y="328" font-size="14">接法 A：内置 file（开发）</text>
+  <text class="tt dt" x="80" y="356" font-size="12">service.vgroupMapping.my_test_tx_group = "default"</text>
+  <text class="tt dt" x="80" y="378" font-size="12">service.default.grouplist = "127.0.0.1:8091"</text>
+  <text class="tt dt" x="80" y="406" font-size="12">没有注册中心参与，直接读地址列表</text>
+  <text class="tt dt" x="80" y="428" font-size="12">官方标注：不推荐在正式环境使用</text>
+
+  <rect x="620" y="300" width="520" height="180" rx="10" fill="#132a2a" stroke="#4fd1c5" stroke-width="1.6"/>
+  <text class="tt" x="640" y="328" font-size="14" fill="#4fd1c5">接法 B：Nacos（生产）</text>
+  <text class="tt dt" x="640" y="356" font-size="12">seata.service.vgroup-mapping.trade_tx_group=default</text>
+  <text class="tt dt" x="640" y="378" font-size="12">seata.registry.nacos.application=seata-server</text>
+  <text class="tt dt" x="640" y="400" font-size="12">seata.registry.nacos.group=SEATA_GROUP</text>
+  <text class="tt dt" x="640" y="428" font-size="12">三个值都要与 Server 实际注册的一致</text>
+
+  <text class="tt dt" x="60" y="520" font-size="12.5">为什么多这一层：官方原文——分组可作为资源的逻辑隔离单位，某集群故障时只切换对应分组，把故障缩减到服务级别。</text>
+  <text class="tt dt" x="60" y="544" font-size="12.5">高可用三条件（官方）：store 非 file、注册中心非 file、各节点 cluster 名一致。</text>
+  <text class="tt dt" x="60" y="568" font-size="12.5">来源：官方《事务分组专题》《高可用部署》《FAQ》。</text>
+</svg>

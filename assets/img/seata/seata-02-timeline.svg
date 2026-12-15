@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-label="Seata 项目发展时间线">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080d1a"/>
+      <stop offset="100%" stop-color="#101c38"/>
+    </linearGradient>
+    <linearGradient id="ln" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4fd1c5"/>
+      <stop offset="100%" stop-color="#7aa2ff"/>
+    </linearGradient>
+    <style>
+      .t3{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .d3{fill:#8497b8}
+    </style>
+  </defs>
+  <rect width="1200" height="520" fill="url(#bg3)"/>
+
+  <text class="t3" x="60" y="56" font-size="23" font-weight="700">两条线：内部演进（2007–2019）与开源之后（2019–2023）</text>
+
+  <line x1="80" y1="180" x2="1120" y2="180" stroke="url(#ln)" stroke-width="2.2"/>
+  <g fill="#7aa2ff">
+    <circle cx="120" cy="180" r="6"/>
+    <circle cx="300" cy="180" r="6"/>
+    <circle cx="470" cy="180" r="6"/>
+    <circle cx="620" cy="180" r="6"/>
+    <circle cx="780" cy="180" r="6"/>
+    <circle cx="960" cy="180" r="6"/>
+  </g>
+
+  <g class="t3">
+    <text x="120" y="150" font-size="13" text-anchor="middle" fill="#4fd1c5">2007</text>
+    <text x="120" y="212" font-size="12.5" text-anchor="middle" class="d3">内部研发</text>
+    <text x="120" y="232" font-size="12.5" text-anchor="middle" class="d3">TXC / XTS</text>
+
+    <text x="300" y="150" font-size="13" text-anchor="middle" fill="#4fd1c5">2013</text>
+    <text x="300" y="212" font-size="12.5" text-anchor="middle" class="d3">云化输出</text>
+    <text x="300" y="232" font-size="12.5" text-anchor="middle" class="d3">GTS / DTX</text>
+
+    <text x="470" y="150" font-size="13" text-anchor="middle" fill="#4fd1c5">2019-01</text>
+    <text x="470" y="212" font-size="12.5" text-anchor="middle" class="d3">Fescar 开源</text>
+
+    <text x="620" y="150" font-size="13" text-anchor="middle" fill="#4fd1c5">2019-04</text>
+    <text x="620" y="212" font-size="12.5" text-anchor="middle" class="d3">更名 Seata</text>
+
+    <text x="780" y="150" font-size="13" text-anchor="middle" fill="#4fd1c5">2019-12</text>
+    <text x="780" y="212" font-size="12.5" text-anchor="middle" class="d3">1.0.0 GA</text>
+
+    <text x="960" y="150" font-size="13" text-anchor="middle" fill="#4fd1c5">2023-10-29</text>
+    <text x="960" y="212" font-size="12.5" text-anchor="middle" class="d3">进入 Apache</text>
+    <text x="960" y="232" font-size="12.5" text-anchor="middle" class="d3">孵化器</text>
+  </g>
+
+  <!-- 版本线 -->
+  <g>
+    <text class="t3 d3" x="60" y="300" font-size="13">2.x 版本线（GitHub Releases）</text>
+    <g>
+      <rect x="60" y="318" width="132" height="46" rx="7" fill="#16233d" stroke="#2d4670"/>
+      <text class="t3" x="126" y="338" font-size="12.5" text-anchor="middle">2.0.0</text>
+      <text class="t3 d3" x="126" y="356" font-size="11.5" text-anchor="middle">2023-11-24</text>
+
+      <rect x="205" y="318" width="132" height="46" rx="7" fill="#1b2a3d" stroke="#4fd1c5"/>
+      <text class="t3" x="271" y="338" font-size="12.5" text-anchor="middle">2.1.0</text>
+      <text class="t3 d3" x="271" y="356" font-size="11.5" text-anchor="middle">2024-08-05 · 包名迁移</text>
+
+      <rect x="350" y="318" width="132" height="46" rx="7" fill="#16233d" stroke="#2d4670"/>
+      <text class="t3" x="416" y="338" font-size="12.5" text-anchor="middle">2.2.0 / 2.3.0</text>
+      <text class="t3 d3" x="416" y="356" font-size="11.5" text-anchor="middle">2024-09 / 2025-03</text>
+
+      <rect x="495" y="318" width="132" height="46" rx="7" fill="#16233d" stroke="#2d4670"/>
+      <text class="t3" x="561" y="338" font-size="12.5" text-anchor="middle">2.4.0 / 2.5.0</text>
+      <text class="t3 d3" x="561" y="356" font-size="11.5" text-anchor="middle">2025-06 / 2025-07</text>
+
+      <rect x="640" y="318" width="132" height="46" rx="7" fill="#132a2a" stroke="#4fd1c5" stroke-width="1.8"/>
+      <text class="t3" x="706" y="338" font-size="12.5" text-anchor="middle" fill="#4fd1c5">2.6.0 基线</text>
+      <text class="t3 d3" x="706" y="356" font-size="11.5" text-anchor="middle">2026-01-28</text>
+
+      <rect x="785" y="318" width="132" height="46" rx="7" fill="#2a1620" stroke="#7a2d3c"/>
+      <text class="t3" x="851" y="338" font-size="12.5" text-anchor="middle" fill="#ff6b81">2.7.0 RC</text>
+      <text class="t3 d3" x="851" y="356" font-size="11.5" text-anchor="middle">2026-10-14 · prerelease</text>
+    </g>
+    <text class="t3 d3" x="60" y="410" font-size="12.5">注：官方文档《发布说明》页的「推荐版本」标记仍为 2.1.0，落后于文档站 v2.6 基线；选版本以 Releases 的 published_at 与 prerelease 标记为准。</text>
+    <text class="t3 d3" x="60" y="434" font-size="12.5">2.1.0 起包名从 io.seata 迁至 org.apache.seata，并保留 io.seata 兼容模块——这决定了旧教程代码能否直接编译。</text>
+  </g>
+</svg>

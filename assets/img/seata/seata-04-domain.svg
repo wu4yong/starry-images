@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="全局事务与分支事务的领域结构">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080d1a"/>
+      <stop offset="100%" stop-color="#101c38"/>
+    </linearGradient>
+    <marker id="a5" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#5b7bbd"/>
+    </marker>
+    <style>
+      .t5{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .d5{fill:#8497b8}
+    </style>
+  </defs>
+  <rect width="1200" height="620" fill="url(#bg5)"/>
+
+  <text class="t5" x="60" y="54" font-size="22" font-weight="700">Global Transaction 1 : N Branch Transaction</text>
+
+  <!-- 全局事务 -->
+  <rect x="70" y="92" width="1060" height="420" rx="14" fill="#0d1628" stroke="#4fd1c5" stroke-width="1.8"/>
+  <text class="t5" x="94" y="126" font-size="15" fill="#4fd1c5">Global Transaction（TC 持久化，状态机主体）</text>
+  <text class="t5 d5" x="94" y="150" font-size="12.5">标识：XID　状态：Begin / Commit / Rollback / TimeoutRollback …</text>
+
+  <!-- 分支 1 -->
+  <rect x="100" y="180" width="310" height="130" rx="10" fill="#12203a" stroke="#2d4670"/>
+  <text class="t5" x="120" y="208" font-size="13.5">Branch Transaction #1</text>
+  <text class="t5 d5" x="120" y="232" font-size="12">Branch ID：B1</text>
+  <text class="t5 d5" x="120" y="254" font-size="12">资源：stock 库 · product 表</text>
+  <text class="t5 d5" x="120" y="276" font-size="12">注册方：库存服务 RM</text>
+  <text class="t5 d5" x="120" y="298" font-size="12">一阶段本地事务已提交（AT）</text>
+
+  <!-- 分支 2 -->
+  <rect x="440" y="180" width="310" height="130" rx="10" fill="#12203a" stroke="#2d4670"/>
+  <text class="t5" x="460" y="208" font-size="13.5">Branch Transaction #2</text>
+  <text class="t5 d5" x="460" y="232" font-size="12">Branch ID：B2</text>
+  <text class="t5 d5" x="460" y="254" font-size="12">资源：order 库 · t_order 表</text>
+  <text class="t5 d5" x="460" y="276" font-size="12">注册方：订单服务 RM</text>
+  <text class="t5 d5" x="460" y="298" font-size="12">undo_log 已随本地事务提交</text>
+
+  <!-- 分支 3 -->
+  <rect x="780" y="180" width="310" height="130" rx="10" fill="#12203a" stroke="#2d4670"/>
+  <text class="t5" x="800" y="208" font-size="13.5">Branch Transaction #3</text>
+  <text class="t5 d5" x="800" y="232" font-size="12">Branch ID：B3</text>
+  <text class="t5 d5" x="800" y="254" font-size="12">资源：account 库 · t_account 表</text>
+  <text class="t5 d5" x="800" y="276" font-size="12">注册方：账户服务 RM</text>
+  <text class="t5 d5" x="800" y="298" font-size="12">回滚时按 B3 单独下发补偿</text>
+
+  <!-- 分组与发现 -->
+  <rect x="100" y="352" width="480" height="120" rx="10" fill="#0f1b30" stroke="#25395e"/>
+  <text class="t5" x="120" y="380" font-size="13.5">tx-service-group（事务分组）</text>
+  <text class="t5 d5" x="120" y="404" font-size="12">官方定义：seata 的资源逻辑，可按微服务需要自定义分组，每组取一个名字</text>
+  <text class="t5 d5" x="120" y="426" font-size="12">客户端用 service.vgroupMapping.{group} 映射到 TC 集群名</text>
+  <text class="t5 d5" x="120" y="450" font-size="12">分组是「客户端到 TC」的路由键，不参与事务状态机</text>
+
+  <rect x="620" y="352" width="470" height="120" rx="10" fill="#0f1b30" stroke="#25395e"/>
+  <text class="t5" x="640" y="380" font-size="13.5">服务发现（TC 地址来源）</text>
+  <text class="t5 d5" x="640" y="404" font-size="12">官方支持：eureka、nacos、consul、etcd、zookeeper、sofa、redis、file</text>
+  <text class="t5 d5" x="640" y="426" font-size="12">file 模式即本地配置文件指定地址，单机可用，不具高可用</text>
+  <text class="t5 d5" x="640" y="450" font-size="12">高可用要求：注册中心非 file + store 非 file（官方 FAQ）</text>
+
+  <g stroke="#5b7bbd" stroke-width="1.5" fill="none" marker-end="url(#a5)">
+    <path d="M255,180 L255,166"/>
+    <path d="M595,180 L595,166"/>
+    <path d="M935,180 L935,166"/>
+  </g>
+
+  <text class="t5 d5" x="70" y="558" font-size="12.5">依据：官方《领域模型概述》对 Global Transaction / Branch Transaction / 事务分组 / 服务发现的定义；官方 FAQ 第 2 条对高可用的说明。</text>
+  <text class="t5 d5" x="70" y="582" font-size="12.5">注：官方开发者指南的 domain/tm、domain/rm、domain/tc 三页目前正文为「欢迎认领补充此文档」，具体类名与字段以源码为准，不作为官方规范引用。</text>
+</svg>
