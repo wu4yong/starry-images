@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" font-family="'JetBrains Mono','SF Mono',Menlo,monospace">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080d1a"/>
+      <stop offset="100%" stop-color="#101c38"/>
+    </linearGradient>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8 z" fill="#4fd1c5"/>
+    </marker>
+    <marker id="ad" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8 z" fill="#8497b8"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="700" fill="url(#bg)"/>
+
+  <text x="60" y="56" fill="#4fd1c5" font-size="15" letter-spacing="3">BEAN LIFECYCLE</text>
+  <text x="60" y="94" fill="#dbe6f7" font-size="26" font-weight="700">一个单例 Bean 的完整生命周期</text>
+
+  <!-- row 1 -->
+  <rect x="60" y="130" width="230" height="96" rx="8" fill="#16233d" stroke="#2d4670"/>
+  <text x="80" y="162" fill="#4fd1c5" font-size="13">① 实例化</text>
+  <text x="80" y="190" fill="#dbe6f7" font-size="12">构造器 / 工厂方法</text>
+  <text x="80" y="212" fill="#8497b8" font-size="11">new 出对象，尚未注入</text>
+
+  <rect x="340" y="130" width="230" height="96" rx="8" fill="#16233d" stroke="#2d4670"/>
+  <text x="360" y="162" fill="#4fd1c5" font-size="13">② 属性填充</text>
+  <text x="360" y="190" fill="#dbe6f7" font-size="12">依赖注入</text>
+  <text x="360" y="212" fill="#8497b8" font-size="11">构造器参数 / setter / 字段</text>
+
+  <rect x="620" y="130" width="250" height="96" rx="8" fill="#16233d" stroke="#2d4670"/>
+  <text x="640" y="162" fill="#4fd1c5" font-size="13">③ Aware 回调</text>
+  <text x="640" y="190" fill="#dbe6f7" font-size="12">BeanNameAware</text>
+  <text x="640" y="212" fill="#8497b8" font-size="11">BeanFactory / ApplicationContextAware</text>
+
+  <line x1="294" y1="178" x2="334" y2="178" stroke="#4fd1c5" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="574" y1="178" x2="614" y2="178" stroke="#4fd1c5" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <path d="M745 232 L745 254 L300 254 L300 276" fill="none" stroke="#8497b8" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#ad)"/>
+
+  <!-- row 2 -->
+  <rect x="60" y="282" width="250" height="96" rx="8" fill="#16233d" stroke="#2d4670"/>
+  <text x="80" y="314" fill="#4fd1c5" font-size="13">④ BPP 前置</text>
+  <text x="80" y="342" fill="#dbe6f7" font-size="12">postProcessBefore</text>
+  <text x="80" y="364" fill="#8497b8" font-size="11">Initialization</text>
+
+  <rect x="340" y="282" width="330" height="96" rx="8" fill="#16233d" stroke="#4fd1c5"/>
+  <text x="360" y="312" fill="#4fd1c5" font-size="13">⑤ 初始化回调（三种，按此顺序）</text>
+  <text x="360" y="338" fill="#dbe6f7" font-size="12">@PostConstruct → afterPropertiesSet() → init-method</text>
+  <text x="360" y="362" fill="#f6c177" font-size="11">在单例创建锁内执行，勿访问其他 Bean</text>
+
+  <rect x="700" y="282" width="280" height="96" rx="8" fill="#16233d" stroke="#2d4670"/>
+  <text x="720" y="312" fill="#4fd1c5" font-size="13">⑥ BPP 后置</text>
+  <text x="720" y="338" fill="#dbe6f7" font-size="12">postProcessAfterInitialization</text>
+  <text x="720" y="362" fill="#8497b8" font-size="11">AOP 代理通常在此生成</text>
+
+  <line x1="314" y1="330" x2="334" y2="330" stroke="#4fd1c5" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="674" y1="330" x2="694" y2="330" stroke="#4fd1c5" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <path d="M990 330 L1030 330 L1030 400 L610 400" fill="none" stroke="#4fd1c5" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <!-- row 3 -->
+  <rect x="340" y="404" width="270" height="72" rx="8" fill="#0e1830" stroke="#4fd1c5"/>
+  <text x="360" y="436" fill="#4fd1c5" font-size="13">⑦ 就绪，可被使用</text>
+  <text x="360" y="460" fill="#8497b8" font-size="11">此时容器内引用的是代理对象</text>
+
+  <text x="660" y="446" fill="#8497b8" font-size="12">── 容器关闭 ──</text>
+  <line x1="790" y1="440" x2="830" y2="440" stroke="#8497b8" stroke-width="1.4" marker-end="url(#ad)"/>
+
+  <!-- row 4: destruction -->
+  <rect x="60" y="520" width="470" height="104" rx="8" fill="#1c1526" stroke="#b7791f"/>
+  <text x="80" y="552" fill="#f6c177" font-size="13">⑧ 销毁回调（三种，按此顺序）</text>
+  <text x="80" y="580" fill="#dbe6f7" font-size="12">@PreDestroy → destroy() → destroy-method</text>
+  <text x="80" y="604" fill="#8497b8" font-size="11">Lifecycle / SmartLifecycle 的 stop() 更早于此</text>
+
+  <path d="M440 476 L440 500 L295 500 L295 514" fill="none" stroke="#8497b8" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#ad)"/>
+
+  <rect x="580" y="520" width="400" height="104" rx="8" fill="#16233d" stroke="#2d4670"/>
+  <text x="600" y="552" fill="#4fd1c5" font-size="13">prototype 例外</text>
+  <text x="600" y="580" fill="#dbe6f7" font-size="12">容器不记录、不销毁</text>
+  <text x="600" y="604" fill="#8497b8" font-size="11">⑧ 不会发生，需自行清理</text>
+
+  <text x="60" y="668" fill="#8497b8" font-size="11">依据 Spring Framework 7.1 官方文档 Customizing the Nature of a Bean / Container Extension Points 绘制｜自绘</text>
+</svg>
