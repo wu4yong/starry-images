@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="Spring 家族项目与 Spring Framework 本体的边界">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080d1a"/>
+      <stop offset="100%" stop-color="#101c38"/>
+    </linearGradient>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#6a8ac9"/>
+    </marker>
+    <style>
+      .t{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .d{fill:#8497b8}
+      .ok{fill:#4fd1c5}
+      .warn{fill:#ffb86b}
+    </style>
+  </defs>
+  <rect width="1200" height="560" fill="url(#bg)"/>
+
+  <text class="t" x="60" y="46" font-size="24" font-weight="700">「Spring」的三种含义与边界</text>
+  <text class="t d" x="60" y="72" font-size="13">官方原文：The term "Spring" means different things in different contexts.</text>
+
+  <!-- Spring Framework 本体 -->
+  <rect x="50" y="92" width="1100" height="196" rx="14" fill="#0d1628" stroke="#25395e"/>
+  <text class="t ok" x="72" y="120" font-size="15" font-weight="700">Spring Framework 本体（本系列讲这个）</text>
+  <text class="t d" x="72" y="140" font-size="12">org.springframework:spring-*　23 个 artifact　独立仓库 spring-projects/spring-framework</text>
+
+  <g>
+    <rect x="72" y="156" width="330" height="54" rx="8" fill="#16233d" stroke="#2d4670"/>
+    <text class="t" x="90" y="180" font-size="14">spring-core</text>
+    <text class="t d" x="90" y="198" font-size="11.5">工具类 / Resource / 类型转换</text>
+
+    <rect x="422" y="156" width="330" height="54" rx="8" fill="#16233d" stroke="#2d4670"/>
+    <text class="t" x="440" y="180" font-size="14">spring-beans</text>
+    <text class="t d" x="440" y="198" font-size="11.5">BeanFactory / BeanDefinition</text>
+
+    <rect x="772" y="156" width="330" height="54" rx="8" fill="#16233d" stroke="#2d4670"/>
+    <text class="t" x="790" y="180" font-size="14">spring-context</text>
+    <text class="t d" x="790" y="198" font-size="11.5">ApplicationContext / 事件 / i18n</text>
+
+    <rect x="72" y="222" width="330" height="54" rx="8" fill="#16233d" stroke="#2d4670"/>
+    <text class="t" x="90" y="246" font-size="14">spring-aop</text>
+    <text class="t d" x="90" y="264" font-size="11.5">代理 / 切面织入</text>
+
+    <rect x="422" y="222" width="330" height="54" rx="8" fill="#16233d" stroke="#2d4670"/>
+    <text class="t" x="440" y="246" font-size="14">spring-tx · spring-jdbc</text>
+    <text class="t d" x="440" y="264" font-size="11.5">事务抽象 / 数据访问</text>
+
+    <rect x="772" y="222" width="330" height="54" rx="8" fill="#16233d" stroke="#2d4670"/>
+    <text class="t" x="790" y="246" font-size="14">spring-web · webmvc · webflux</text>
+    <text class="t d" x="790" y="264" font-size="11.5">Web 栈（不属于本系列）</text>
+  </g>
+
+  <!-- 连接 -->
+  <path d="M600,292 L600,330" stroke="#6a8ac9" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+  <text class="t warn" x="620" y="318" font-size="12.5">built on top of · 构建于其上</text>
+
+  <!-- Spring 家族 -->
+  <rect x="50" y="340" width="1100" height="150" rx="14" fill="#0b1322" stroke="#1e2f4d" stroke-dasharray="6 5"/>
+  <text class="t warn" x="72" y="368" font-size="15" font-weight="700">Spring 家族项目（各自独立仓库、独立 issue、独立发布节奏）</text>
+
+  <g>
+    <rect x="72" y="384" width="160" height="56" rx="8" fill="#141d2f" stroke="#2a3d5e"/>
+    <text class="t" x="152" y="408" font-size="13" text-anchor="middle">Spring Boot</text>
+    <text class="t d" x="152" y="426" font-size="10.5" text-anchor="middle">自动装配脚手架</text>
+
+    <rect x="248" y="384" width="160" height="56" rx="8" fill="#141d2f" stroke="#2a3d5e"/>
+    <text class="t" x="328" y="408" font-size="13" text-anchor="middle">Spring Cloud</text>
+    <text class="t d" x="328" y="426" font-size="10.5" text-anchor="middle">分布式组件</text>
+
+    <rect x="424" y="384" width="160" height="56" rx="8" fill="#141d2f" stroke="#2a3d5e"/>
+    <text class="t" x="504" y="408" font-size="13" text-anchor="middle">Spring Data</text>
+    <text class="t d" x="504" y="426" font-size="10.5" text-anchor="middle">数据访问抽象</text>
+
+    <rect x="600" y="384" width="160" height="56" rx="8" fill="#141d2f" stroke="#2a3d5e"/>
+    <text class="t" x="680" y="408" font-size="13" text-anchor="middle">Spring Security</text>
+    <text class="t d" x="680" y="426" font-size="10.5" text-anchor="middle">认证与授权</text>
+
+    <rect x="776" y="384" width="160" height="56" rx="8" fill="#141d2f" stroke="#2a3d5e"/>
+    <text class="t" x="856" y="408" font-size="13" text-anchor="middle">Spring Batch</text>
+    <text class="t d" x="856" y="426" font-size="10.5" text-anchor="middle">批处理</text>
+
+    <rect x="952" y="384" width="160" height="56" rx="8" fill="#141d2f" stroke="#2a3d5e"/>
+    <text class="t" x="1032" y="408" font-size="13" text-anchor="middle">Spring AI</text>
+    <text class="t d" x="1032" y="426" font-size="10.5" text-anchor="middle">模型接入</text>
+  </g>
+
+  <text class="t d" x="72" y="470" font-size="11.5">这些项目都不在 spring-framework 仓库里；版本号互不对应，映射关系查 Spring Boot 官方依赖版本表</text>
+
+  <text class="t d" x="60" y="528" font-size="11.5">依据 https://docs.spring.io/spring-framework/reference/overview.html 整理｜自绘</text>
+</svg>

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-label="Spring Framework 23 个模块的分层与依赖方向">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080d1a"/>
+      <stop offset="100%" stop-color="#101c38"/>
+    </linearGradient>
+    <marker id="up" markerWidth="9" markerHeight="9" refX="4" refY="1" orient="auto">
+      <path d="M4,0 L7.5,7 L0.5,7 z" fill="#6a8ac9"/>
+    </marker>
+    <style>
+      .t{font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace;fill:#dbe6f7}
+      .d{fill:#8497b8}
+      .ok{fill:#4fd1c5}
+      .box{fill:#16233d;stroke:#2d4670}
+    </style>
+  </defs>
+  <rect width="1200" height="660" fill="url(#bg)"/>
+
+  <text class="t" x="60" y="44" font-size="24" font-weight="700">模块分层与依赖方向</text>
+  <text class="t d" x="60" y="68" font-size="12.5">箭头 = 依赖方向（上层依赖下层）；官方明示主链 spring-context → spring-beans → spring-core</text>
+
+  <!-- L5 Web -->
+  <text class="t d" x="60" y="104" font-size="12">L5　Web（不属于本系列）</text>
+  <g>
+    <rect class="box" x="60" y="114" width="250" height="48" rx="7"/>
+    <text class="t" x="78" y="136" font-size="13">spring-web</text>
+    <text class="t d" x="78" y="152" font-size="10.5">HttpStatus / MediaType</text>
+
+    <rect class="box" x="326" y="114" width="250" height="48" rx="7"/>
+    <text class="t" x="344" y="136" font-size="13">spring-webmvc</text>
+    <text class="t d" x="344" y="152" font-size="10.5">DispatcherServlet（Servlet 栈）</text>
+
+    <rect class="box" x="592" y="114" width="250" height="48" rx="7"/>
+    <text class="t" x="610" y="136" font-size="13">spring-webflux</text>
+    <text class="t d" x="610" y="152" font-size="10.5">响应式（Reactor）</text>
+
+    <rect class="box" x="858" y="114" width="250" height="48" rx="7"/>
+    <text class="t" x="876" y="136" font-size="13">spring-websocket</text>
+    <text class="t d" x="876" y="152" font-size="10.5">STOMP / SockJS</text>
+  </g>
+
+  <!-- L4 Data -->
+  <text class="t d" x="60" y="196" font-size="12">L4　数据访问与消息</text>
+  <g>
+    <rect class="box" x="60" y="206" width="196" height="48" rx="7"/>
+    <text class="t" x="78" y="228" font-size="13">spring-tx</text>
+    <text class="t d" x="78" y="244" font-size="10.5">PlatformTransactionManager</text>
+
+    <rect class="box" x="272" y="206" width="196" height="48" rx="7"/>
+    <text class="t" x="290" y="228" font-size="13">spring-jdbc</text>
+    <text class="t d" x="290" y="244" font-size="10.5">JdbcTemplate</text>
+
+    <rect class="box" x="484" y="206" width="196" height="48" rx="7"/>
+    <text class="t" x="502" y="228" font-size="13">spring-orm</text>
+    <text class="t d" x="502" y="244" font-size="10.5">JPA / Hibernate</text>
+
+    <rect class="box" x="696" y="206" width="196" height="48" rx="7"/>
+    <text class="t" x="714" y="228" font-size="13">spring-r2dbc · oxm</text>
+    <text class="t d" x="714" y="244" font-size="10.5">响应式 JDBC / XML 映射</text>
+
+    <rect class="box" x="908" y="206" width="200" height="48" rx="7"/>
+    <text class="t" x="926" y="228" font-size="13">spring-jms · messaging</text>
+    <text class="t d" x="926" y="244" font-size="10.5">消息抽象</text>
+  </g>
+
+  <!-- L3 Context -->
+  <text class="t ok" x="60" y="290" font-size="12" font-weight="700">L3　容器实现与 AOP　← 本系列 M2 / M3 主战场</text>
+  <g>
+    <rect x="60" y="300" width="240" height="62" rx="8" fill="#132a2a" stroke="#2f6b63"/>
+    <text class="t ok" x="78" y="324" font-size="13.5" font-weight="700">spring-context</text>
+    <text class="t d" x="78" y="342" font-size="10.5">ApplicationContext / 事件 / i18n</text>
+
+    <rect x="316" y="300" width="240" height="62" rx="8" fill="#132a2a" stroke="#2f6b63"/>
+    <text class="t ok" x="334" y="324" font-size="13.5" font-weight="700">spring-aop · aspects</text>
+    <text class="t d" x="334" y="342" font-size="10.5">代理 / 切面</text>
+
+    <rect class="box" x="572" y="300" width="240" height="62" rx="8"/>
+    <text class="t" x="590" y="324" font-size="13">spring-instrument</text>
+    <text class="t d" x="590" y="342" font-size="10.5">加载期织入 agent</text>
+
+    <rect class="box" x="828" y="300" width="280" height="62" rx="8"/>
+    <text class="t" x="846" y="324" font-size="13">context-indexer · context-support</text>
+    <text class="t d" x="846" y="342" font-size="10.5">组件索引 / 缓存邮件调度集成</text>
+  </g>
+
+  <!-- L2 Beans -->
+  <text class="t d" x="60" y="396" font-size="12">L2　IoC 骨架与表达式</text>
+  <g>
+    <rect class="box" x="60" y="406" width="320" height="52" rx="7"/>
+    <text class="t" x="78" y="430" font-size="13">spring-beans</text>
+    <text class="t d" x="78" y="448" font-size="10.5">BeanFactory / BeanDefinition / 后处理器</text>
+
+    <rect class="box" x="396" y="406" width="320" height="52" rx="7"/>
+    <text class="t" x="414" y="430" font-size="13">spring-expression</text>
+    <text class="t d" x="414" y="448" font-size="10.5">SpEL</text>
+
+    <rect class="box" x="732" y="406" width="376" height="52" rx="7"/>
+    <text class="t" x="750" y="430" font-size="13">spring-test · spring-core-test</text>
+    <text class="t d" x="750" y="448" font-size="10.5">横向支撑所有层（M7）</text>
+  </g>
+
+  <!-- L1 Core -->
+  <text class="t d" x="60" y="492" font-size="12">L1　核心基础设施</text>
+  <g>
+    <rect class="box" x="60" y="502" width="480" height="52" rx="7"/>
+    <text class="t" x="78" y="526" font-size="13">spring-core</text>
+    <text class="t d" x="78" y="544" font-size="10.5">工具类 / Resource / ConversionService</text>
+  </g>
+
+  <!-- L0 jcl -->
+  <text class="t d" x="60" y="588" font-size="12">L0　日志桥接</text>
+  <g>
+    <rect x="60" y="598" width="480" height="44" rx="7" fill="#1a1a26" stroke="#3a3050"/>
+    <text class="t" x="78" y="618" font-size="13">spring-jcl</text>
+    <text class="t d" x="78" y="634" font-size="10.5">Commons Logging 桥接，所有模块都依赖它</text>
+  </g>
+
+  <!-- 依赖箭头 -->
+  <g stroke="#6a8ac9" stroke-width="1.6" fill="none" marker-end="url(#up)">
+    <path d="M300,406 L300,368"/>
+    <path d="M600,462 L600,368"/>
+    <path d="M300,502 L300,462"/>
+    <path d="M300,598 L300,558"/>
+  </g>
+
+  <text class="t d" x="700" y="580" font-size="11.5">官方：There is no single "spring-all" artifact</text>
+  <text class="t d" x="700" y="600" font-size="11.5">jar 名用连字符，模块名用点号（spring-core → requires spring.core）</text>
+  <text class="t d" x="700" y="620" font-size="11.5">依据 spring.io Artifacts 页 + 官方 Overview 整理｜自绘</text>
+</svg>
